@@ -1,0 +1,670 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\makeatletter\g@addto@macro{\UrlBreaks}{\do\_\do\.\do\:}\makeatother
+\sloppy\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}{Definition}
+\newcommand{\F}{\mathbb{F}_2}
+
+\title{Exact Ryu--Takayanagi for a HaPPY Network, Machine-Checked on QECLean\\[4pt]
+\large Stabilizer contraction, a certified boundary state, and a kernel-checked min-cut formula
+for all contiguous regions of the 13-tile hexagon network}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The HaPPY codes of Pastawski, Yoshida, Harlow and Preskill realise an exact, discrete
+Ryu--Takayanagi (RT) formula. In a network of perfect tensors, the entanglement entropy of a
+boundary region equals the number of legs cut by a minimal cut through the network. We
+formalise one complete instance of that statement, with the entropy taken to be the stabilizer
+entropy of the boundary state's stabilizer group, in Lean~4, on the definitions of the
+QECLean stabilizer-code library. The instance is the hexagon network of thirteen six-leg
+$[[5,1,3]]$ perfect tensors, with 42 boundary qubits and 18 internal edges.
+We prove four things. (i)~A stabilizer-contraction rule for arbitrary finite networks of
+integer-valued qubit tensors: a signed Pauli that fixes the product of the tile tensors, and whose $X$-part agrees on both ends of every
+internal edge and whose $Z$-part has even weight on every internal edge, restricts, with the same sign, to a Pauli that fixes the contracted state. (ii)~The
+contracted 42-qubit boundary state is nonzero, and the one-dimensional codespace of a QECLean
+stabilizer group, built from 42 certified boundary generators with their true signs, is
+spanned by that state. (iii)~For every one of the 1722 contiguous boundary regions, the
+stabilizer entropy $|A|-\log_2|S_A|$ of that group equals the minimum cut. (iv)~Several generic
+results: a counting theorem for region subgroups of any stabilizer group, the resulting rank
+formula for the entropy, independence of the entropy from generator phases, the complement
+symmetry $S(A)=S(A^c)$ for pure stabilizer states, and RT for the one-tile family of every size,
+for codes whose stabilizer group is perfect.
+Every theorem cited here is checked by Lean's kernel, with no \texttt{sorry} and no
+\texttt{native\_decide}, and depends only on \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The step from stabilizer entropy to the von Neumann entropy of the reduced
+density matrix is only half formalised, and RT for HaPPY tilings of growing radius is open.
+We state both as limitations.
+
+
+
+\end{abstract}
+
+\section{Introduction}
+
+The Ryu--Takayanagi formula~\cite{rt} states that the entanglement entropy of a boundary region
+in a holographic theory is the area of a minimal bulk surface. HaPPY codes~\cite{happy} are
+finite toy models in which a discrete version holds exactly. A negatively curved disk is tiled,
+a perfect tensor is placed on every tile, and the tensors are contracted along shared edges.
+For a connected boundary region $A$, the entropy of $A$ then equals the number of legs cut by a
+minimal cut~\cite[Theorem~2]{happy}. Harlow later showed how an RT formula follows from the
+error-correcting structure itself~\cite{harlow}. On paper, the HaPPY argument for stabilizer
+tiles combines three ingredients:
+\begin{enumerate}
+\item the stabilizer formula for entanglement entropy, $S(A)=|A|-\log_2|S_A|$, where $S_A$ is
+the subgroup of stabilizers supported in $A$~\cite{fattal,hamma}
+;
+\item a rule for which products of tile stabilizers survive contraction and act on the
+boundary state;
+\item a min-cut computation on the network graph.
+\end{enumerate}
+
+QECLean~\cite{qeclean} is a Lean~4 library with machine-checked definitions of Pauli groups,
+stabilizer groups and codes, code presentations, symplectic check matrices and code distance.
+It contains none of the three ingredients above: it has no tensor contraction, no entropy and
+no graphs or cuts. This paper builds the three ingredients on QECLean's own
+definitions, at QECLean's own pins, and assembles them into a kernel-checked RT theorem for one
+complete HaPPY network.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A generic \emph{stabilizer-contraction rule} for finite networks of integer-valued
+qubit tensors (Section~\ref{sec:contract}).
+\item The \emph{contracted HaPPY boundary state} of the 13-tile hexagon network, proved
+nonzero. Its 42 boundary generators are certified with their true signs, and the stabilizer
+group they generate has a one-dimensional codespace spanned by the state
+(Section~\ref{sec:state})
+
+.
+\item \emph{Exact RT for all 1722 contiguous boundary regions} of that network, with the
+stabilizer entropy of a QECLean stabilizer group on one side and an exhaustively defined
+minimum cut on the other (Section~\ref{sec:rt})
+.
+\item Generic stabilizer-entropy results for any QECLean stabilizer group: the region-subgroup
+counting theorem, the rank formula, phase independence, complement symmetry, the spectral half
+of the identification with von Neumann entropy (for any density matrix that satisfies the
+stabilizer-projector identity, which we do not prove for the reduced state), and RT for the
+one-tile family of every size, for codes whose stabilizer group is perfect
+(Section~\ref{sec:entropy}).
+\item A certificate-plus-bridge method that makes these kernel computations feasible. On the
+42-generator commutation check it is about 355 times faster than QECLean's
+\texttt{decide} route on the same statement, and it finishes an independence check that the \texttt{decide} route
+cannot complete on the test host (Section~\ref{sec:perf})
+.
+\end{enumerate}
+
+\paragraph{What is not claimed.} No new physics is claimed. The theorems formalised here are
+known on paper~\cite{happy,fattal}. Our RT statement is the kind of statement HaPPY's
+Theorem~2 proves on paper for connected regions, here checked exhaustively for one network. The entropy in our RT theorem is the stabilizer entropy,
+a defined quantity. We prove that any density matrix satisfying the stabilizer-projector
+identity has von Neumann entropy equal to it, but we do not prove that the reduced state of the
+boundary state satisfies that identity (Section~\ref{sec:limits}). The novelty claim is scoped
+in Section~\ref{sec:related} to exactly what our prior-art survey covers
+
+.
+
+\section{Background and definitions}\label{sec:background}
+
+\paragraph{QECLean.} We import, and do not re-derive, the QECLean definitions of
+\texttt{StabilizerGroup}, \texttt{StabilizerCode}, \texttt{Presentation}, the check matrix
+\texttt{checkMatrix}, the symplectic image \texttt{sympImage}, the independence predicate
+\texttt{rowsLinearIndependent} with its \texttt{RankCertificate}, the Pauli matrices
+\texttt{toMatrix}, the codespace, and the $[[5,1,3]]$ code \texttt{FiveQubit\_5\_1\_3} with its
+distance theorem. The project depends on QECLean
+v0.2.0 at commit \path{47876ae4e0e204e850ae30993d12a3c22c6e4511}, with QECLean's toolchain
+\path{leanprover/lean4:v4.36.0-rc2} and QECLean's mathlib pin
+\path{527b85abc1b6f08038d22339005d98d5233dc7e8}
+.
+
+\paragraph{Definitions we add.} QECLean has no notion of entropy, perfect tensor, graph, cut or
+tensor contraction, so these are defined here. A reader checking this work should read these
+definitions, because the theorems mean only what they say.
+
+\begin{definition}[stabilizer entropy~\cite{fattal}]
+For a stabilizer group $S$ on $n$ qubits and a region $A\subseteq\{0,\dots,n-1\}$, let
+$S_A=\{g\in S : g \text{ acts as } I \text{ on every qubit outside } A\}$, and
+$S(A)=|A|-\log_2|S_A|$ (in bits).
+\end{definition}
+
+
+In Lean the definition uses \texttt{Nat.log} and truncated subtraction. Both are exact here:
+the counting theorem below makes $|S_A|$ a power of two, and for every region of our RT theorem
+the soundness proof derives $\log_2|S_A|\le|A|$ exactly
+
+.
+
+\begin{definition}[perfect tensor, HaPPY Definition~2]
+A tensor $T$ with $n$ qubit legs is \emph{perfect} if, for every bipartition of the legs into
+$A$ and $A^c$ with $|A|\le|A^c|$, $T$ viewed as a map from $A$ to $A^c$ is proportional to an
+isometry, i.e.\ its Gram matrix $T^\dagger T$ is a positive multiple of the identity.
+\end{definition}
+
+
+The integer-entry version \texttt{Perfect} has a decision procedure; the complex-entry version
+\texttt{PerfectC} uses the conjugate transpose.
+
+\begin{definition}[minimum cut]
+For a boundary region $A$ of the 13-tile network, join every boundary leg in $A$ to a source
+node and every boundary leg in $A^c$ to a sink node. A \emph{partition} puts each tile on the
+source side or the sink side. It cuts an internal edge or a boundary leg when the two ends lie
+on different sides. Then \texttt{IsMinCut}$(A,c)$ holds when every one of the $2^{13}$
+partitions cuts at least $c$ legs and some partition cuts exactly $c$.
+\end{definition}
+
+
+\paragraph{Tensors and Paulis.} In Section~\ref{sec:contract}, a tensor on a finite leg set
+$\iota$ is a function $(\iota\to\F)\to\mathbb{Z}$, and for $x,z\in\F^\iota$ the Pauli
+$Z^zX^x$ acts by $(W_{x,z}f)(a)=(-1)^{z\cdot a}f(a+x)$.
+
+Contraction along a set $E$ of internal edges sums over one shared bit per edge. If each leg
+$l$ has a role, either boundary leg $b$ or an end of internal edge $k$, then
+$(\operatorname{contract}f)(y)=\sum_{w\in\F^E}f(\operatorname{assemble}(y,w))$.
+
+
+\section{Methods: certificates, bridges and the trusted base}\label{sec:methods}
+
+\paragraph{Everything is checked by the kernel.} All finite computations are run by Lean's
+kernel through \texttt{decide +kernel} or plain \texttt{decide}. No \texttt{native\_decide},
+\texttt{sorry}, \texttt{axiom}, \texttt{implemented\_by} or \texttt{extern} occurs in the
+project. Every
+\texttt{\#print axioms} line reports only the three standard axioms or a subset of them
+.
+
+\paragraph{Untrusted proposers, trusted checkers.} Large searches are done outside Lean, and
+their output is a certificate that a small Boolean checker verifies inside the kernel. A wrong
+certificate makes the checker return \texttt{false}, so the proposer is never trusted. Three
+kinds of certificate are used.
+\begin{itemize}
+\item \emph{Rank.} For a region's masked check matrix, a certificate names an independent row
+subset, checked by QECLean's own \texttt{RankCertificate}, and an XOR span certificate for the
+remaining rows. A passing check fixes mathlib's \texttt{Matrix.rank}; the Gauss--Jordan routine
+that proposes the certificates is untrusted.
+
+\item \emph{Min-cut.} A certificate gives a tile partition that cuts $c$ legs, and $c$
+edge-disjoint walks from the source to the sink. Edge-disjoint walks force every partition to
+cut at least as many legs as there are walks (a Menger-type lower bound, proved for this graph
+type), so a passing certificate proves \texttt{IsMinCut}$(A,c)$.
+
+
+\item \emph{Contraction.} For each boundary generator, a certificate lists tile stabilizers
+whose ordered product, signs tracked, meets the edge conditions of
+Theorem~\ref{thm:contract} and restricts to the generator with a stated sign.
+
+
+\end{itemize}
+
+\paragraph{Bridges to QECLean.} The checkers work on bitmasks, natural numbers whose bits are
+the $X$ and $Z$ parts of a Pauli string. Each checker has a soundness theorem that turns
+\texttt{true} into a statement about QECLean's definitions, not about the bitmasks. The mask
+encoding is proved to be QECLean's own row layout:
+
+The mask parity is QECLean's commutation:
+
+
+QECLean's check matrix of the mask elements, and its column-zeroed version for a region, are
+the bit matrices of the masks:
+
+
+The mask independence check gives QECLean's \texttt{rowsLinearIndependent}:
+
+QECLean's matrix of a mask is a phased, signed bit flip. The first bridge covers masks without
+$Y$ factors; the second covers all masks:
+
+
+The helper vectors equal QECLean's \texttt{F2Mask} definitions:
+
+
+\paragraph{Splitting large kernel computations.} One large decision procedure can exhaust
+memory, so the work is split into many small modules. The RT statement is checked in 42 row
+modules, one per starting leg. Each row module took between 0:45 and 2:16 wall time and between
+5.3 and 6.9\,GB of resident memory. The amplitude of the
+boundary state at the all-zero configuration is a sum of $2^{18}$ terms, one per assignment of
+the 18 internal edges. It is reindexed over $\mathbb{N}$ and split into 512 blocks of 512
+terms. numpy proposes each block value and the kernel re-checks every one
+
+.
+
+\paragraph{Builds.} The first-round project's full build ran 6901 jobs and ended with
+``Build completed successfully''. The extended project, which
+contains the first-round modules unchanged, ran a full build of 18791 jobs, exit status 0
+. Its axiom listing has 78 \texttt{\#print axioms} lines, every one of them standard
+.
+
+\section{The tile: a perfect tensor that is QECLean's five-qubit code}\label{sec:tile}
+
+The tile is the six-leg tensor of~\cite[eq.~(A.5)]{happy}, the $[[5,1,3]]$ encoding map with
+the logical leg as a sixth leg. We represent it as an integer-valued function on the 64 basis
+configurations.
+
+\begin{theorem}[the tile is perfect]
+The six-leg $[[5,1,3]]$ tensor is a perfect tensor. So is every nonzero complex multiple of it,
+including the normalised state, in the complex sense of Definition~2.
+\end{theorem}
+
+
+The integer check is decided by \texttt{perfectB}, which is proved equivalent to
+\texttt{Perfect}; integer perfectness implies complex perfectness, and complex perfectness is
+invariant under nonzero scaling:
+
+
+
+As a negative control, three Bell pairs on six legs are not perfect:
+
+
+\begin{proposition}[the tile is QECLean's code]
+On the five physical legs, the six tile generators are QECLean's \texttt{FiveQubit\_5\_1\_3}
+stabilizers $g_1,\dots,g_4$ and its logical $X$ and $Z$; on the logical leg they act as
+$I,I,I,I,X,Z$. The tile tensor, as a QECLean six-qubit vector, is nonzero and is fixed by
+QECLean's matrix of each of the six generators. The tile code's distance three is QECLean's own
+theorem \texttt{FiveQubit\_5\_1\_3.code\_has\_distance\_three}, cited rather than re-proved
+(our \texttt{tile\_code\_distance} is that theorem applied).
+\end{proposition}
+
+
+
+
+\section{The stabilizer-contraction rule}\label{sec:contract}
+
+\begin{proposition}[Pauli product rule]
+$W_{x_1,z_1}W_{x_2,z_2}=(-1)^{z_2\cdot x_1}W_{x_1+x_2,\,z_1+z_2}$.
+\end{proposition}
+
+Folding this rule over any list of Paulis that fix $f$ gives a signed Pauli $s\,W_{X,Z}$ that
+still fixes $f$, with the sign $s$ tracked exactly. A tile stabilizer placed on its own tile
+fixes the product tensor $\prod_t g_t$:
+
+
+
+\begin{theorem}[contraction rule]\label{thm:contract}
+Let a finite network assign every leg a role, boundary leg or end of an internal edge. Suppose
+the $X$-part of $W_{x,z}$ takes the same value on both ends of every internal edge (that is,
+$x=\operatorname{assemble}(x_b,x_e)$), and its $Z$-part has even weight on every internal edge.
+Then $\operatorname{contract}(W_{x,z}f)=W_{x_b,z_b}(\operatorname{contract}f)$, where $z_b$ is the
+$Z$-part on the boundary legs. Consequently, a signed Pauli that fixes $f$ restricts to a Pauli,
+with the same sign, that fixes $\operatorname{contract}f$.
+\end{theorem}
+
+
+The theorem is generic in the leg set, the boundary and the edge set: it holds for every finite
+network of integer-valued qubit tensors, not only for HaPPY networks.
+
+\section{The 13-tile boundary state}\label{sec:state}
+
+\paragraph{The network.} The hexagon network has 13 tiles with six legs each, so 78 legs in
+total. Each leg is either one of the 42 boundary legs or one of the 36 ends of the 18 internal
+edges, and each leg is used exactly once. The role map is tied to the boundary and edge data:
+
+
+The boundary state is the contraction of the 13 tile tensors along the 18 internal edges:
+
+
+\paragraph{Generators as tile products.} Each of the 42 boundary generators, written as a
+120-bit vector over $\F$, lies in the span of the 78 tile-generator rows (13 tiles $\times$ 6
+generators). Its 36 syndrome coordinates are zero, so the product agrees on both ends of every
+internal edge. Its other 84 coordinates are QECLean's symplectic vector of the generator. The
+tile rows are the generators of~\cite[eq.~(A.5)]{happy} placed on the tiles bit by bit:
+
+
+The same 42 generators, with phase $+1$, form a QECLean \texttt{Presentation} of a
+$[[42,0]]$ code: they are pairwise commuting and linearly independent by QECLean's predicates.
+
+
+\paragraph{True signs.} A kernel certificate for each generator turns Theorem~\ref{thm:contract}
+into QECLean's statement that the matrix of the signed generator maps the boundary state to
+itself, with the $Y$-phase $(-i)^{\#Y}$ accounted for:
+
+
+Of the 42 generators, 18 have sign $-1$ and 24 have sign $+1$, as recorded in the certified flag
+list. A numeric
+contraction in numpy, evaluated at the all-zero boundary configuration, agrees with all 42 signs
+. Flipping the
+sign of generator 0 makes the kernel reject its certificate.
+
+\begin{theorem}[the boundary state is nonzero]
+The boundary state $\psi_H$ has amplitude $-8$ at the all-zero boundary configuration; in
+particular $\psi_H\neq0$.
+\end{theorem}
+
+
+The numeric contraction gives the same value. Without this
+theorem every stabilizer claim about $\psi_H$ would hold trivially for the zero vector.
+
+\paragraph{A QECLean stabilizer group.} QECLean builds a stabilizer group from generators that
+commute pairwise and do not generate $-I$. Commutation follows from the phase-free check, since
+phases are central. The condition $-I\notin\langle L\rangle$ is not checked separately: it
+follows from $\psi_H\neq0$, since $-I$ would map $\psi_H$ to $-\psi_H$.
+
+
+
+
+
+\begin{theorem}[codespace dimension]
+For every QECLean stabilizer group $S$ on $n$ qubits, $\dim(\text{codespace})\cdot|S|=2^n$. For
+the group of the boundary state, $|S|=2^{42}$, so its codespace is one-dimensional and every
+codespace vector is a multiple of $\psi_H$.
+\end{theorem}
+
+
+
+
+
+\section{Stabilizer entropy: generic results}\label{sec:entropy}
+
+\begin{theorem}[counting theorem]
+For every QECLean stabilizer group $S$ on $n$ qubits and every region $A$,
+$|S_A|=2^{\dim V-\dim V'}$, where $V$ is QECLean's symplectic image of $S$ and $V'$ is its image
+under the map that zeroes the columns of $A$.
+\end{theorem}
+
+
+
+\begin{theorem}[rank formula]
+For every QECLean $[[n,0]]$ presentation and region $A$,
+$S(A)=|A|-(n-\operatorname{rank}M_A)$, where $M_A$ is the check matrix with the columns of $A$
+zeroed. Equivalently, $S(A)=|A|-\log_2|\{g\in S:\operatorname{support}(g)\subseteq A\}|$ in
+QECLean's \texttt{support} vocabulary.
+\end{theorem}
+
+
+
+
+\begin{theorem}[phases do not matter]
+Any stabilizer group generated by the same Pauli operators as a QECLean presentation, with
+arbitrary phases, has the same stabilizer entropy on every region.
+\end{theorem}
+
+
+
+
+\begin{theorem}[complement symmetry]
+For every QECLean $[[n,0]]$ code and every region $A$, $S(A)=S(A^c)$. The proof shows that the
+symplectic image of a pure stabilizer code equals its own symplectic orthogonal.
+\end{theorem}
+
+
+
+\begin{theorem}[von Neumann entropy, spectral half]
+Let $S_{\mathrm{vN}}(\rho)=\sum_i-\lambda_i\ln\lambda_i$ over the eigenvalues of a Hermitian
+matrix $\rho$. If $\operatorname{tr}\rho=1$ and $\rho^2=c\rho$ with $c>0$, then
+$S_{\mathrm{vN}}(\rho)=-\ln c$ and $\operatorname{rank}\rho\cdot c=1$. If moreover
+$c=|S_A|/2^{|A|}$ for a stabilizer group $S$ and region $A$, then
+$S_{\mathrm{vN}}(\rho)=S(A)\ln 2$.
+\end{theorem}
+
+
+
+
+\begin{theorem}[RT for the one-tile family, every size]
+Call a stabilizer group \emph{perfect} if only its identity element is supported on a region of
+at most half the qubits. For every $n$, every QECLean $[[n,0]]$ code whose group is perfect, and
+every region $A$, $S(A)$ is the minimum cut of the one-tile network. That minimum is taken over
+its two partitions (tile with $A$, tile with $A^c$), and its value is $\min(|A|,n-|A|)$.
+\end{theorem}
+
+
+
+
+\section{Exact Ryu--Takayanagi for the 13-tile network}\label{sec:rt}
+
+A contiguous region is a run of $1\le\ell\le41$ consecutive boundary legs starting at leg
+$0\le s\le41$, taken cyclically. There are $42\times41=1722$ such regions.
+
+
+\begin{theorem}[RT, phase-free presentation]\label{thm:rtP}
+For every start $s<42$ and every length $0<\ell<42$, the stabilizer entropy of the $[[42,0]]$
+presentation on the region of $\ell$ consecutive legs starting at $s$ is its minimum cut.
+\end{theorem}
+
+
+
+Each of the 1722 regions is certified separately, with a rank certificate for the entropy and
+a cut-plus-walks certificate for the minimum. The definition of $S(A)$ uses truncated natural
+subtraction, and the soundness proof derives the exact value, so no truncation hides in the
+statement.
+
+\begin{theorem}[RT for the contracted HaPPY state]\label{thm:rt}
+Let $\psi_H$ be the contraction of the 13 tile tensors along the 18 internal edges. Then
+$\psi_H\neq0$, and $\psi_H$ lies in the codespace of the QECLean stabilizer group generated by
+the 42 signed boundary generators, which have the same Pauli operators as the presentation of
+Theorem~\ref{thm:rtP}. For each of the 1722 contiguous boundary regions $A$, the stabilizer
+entropy of that group on $A$ equals the minimum cut of $A$.
+\end{theorem}
+
+Theorem~\ref{thm:rt} follows from Theorem~\ref{thm:rtP} by phase independence, since the signed
+group and the phase-free presentation have the same symplectic image
+.
+
+\section{Cost of the certificate route}\label{sec:perf}
+
+Table~\ref{tab:perf} compares QECLean's \texttt{decide} route with the certificate-plus-bridge
+route on identical Lean statements. Check time is Lean's own profiler total for elaboration,
+tactic execution, kernel type checking and typeclass inference, with import time excluded.
+Wall-clock figures are not reported, because the test host was shared and its load varied
+.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Statement (identical in both routes) & QECLean \texttt{decide} & certificate + bridge\\
+\midrule
+$[[5,1,3]]$ generators commute & 0.144 s & 0.034 s\\
+$[[5,1,3]]$ generators independent & 0.327 s & 0.043 s\\
+six tile generators commute & 0.376 s & 0.197 s\\
+42 boundary generators commute & 115.427 s & 0.325 s\\
+42 boundary generators independent & no result (see text) & 1.081 s\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\caption{Profiler check time on identical statements.}
+\label{tab:perf}
+\end{table}
+
+For pairwise commutation of the 42 generators, the certificate route is about 355 times faster
+(115.427 s against 0.325 s); measured in user CPU, the \texttt{decide} route took 114.54 s and
+107.44 s in two passes
+. For independence of the 42 generators, the
+\texttt{decide} route did not finish. In two runs, \texttt{lean} itself grew past 12\,GB of
+resident memory within 1:31 and 2:20 of wall time and was killed by the host's memory guard
+
+. That route ranges over $2^{42}$ coefficient
+vectors; we infer, but did not measure, that a larger machine would not rescue it. For the
+rank of each region's matrix there is no QECLean decision procedure to compare against, since
+\texttt{Matrix.rank} is not computable.
+
+\section{Related work and scope of the novelty claim}\label{sec:related}
+
+\paragraph{Formal quantum error correction.} QECLean~\cite{qeclean} formalises stabilizer
+codes, presentations, code families, and distance combinators; we build on it. Lean-QEC~\cite{leanqec}
+certifies code distance through a verified SAT reduction. QECert~\cite{qecert} formalises
+asymptotic QEC theory. In Coq, recent work verifies QEC programs with an assertion
+logic~\cite{qecprog}, and CoqQ, SQIR, QWIRE and QuantumLib formalise quantum programs and linear
+algebra. None of these contains entropy of stabilizer states, perfect tensors, tensor-network
+contraction or RT.
+
+\paragraph{Formal quantum information and tensor networks.} Two recent Lean papers use
+tensor networks for other purposes: certified spectral gaps of spin chains (arXiv:2611.11049) and
+a canonical form for tree decision diagrams (arXiv:2611.10842); neither treats stabilizer
+states, contraction rules for stabilizers, or RT. physlib~\cite{physlib} and Lean-QuantumInfo
+define von Neumann entropy and partial traces.
+Lean-QIT~\cite{leanqit} builds formal infrastructure for quantum information theory, and
+Lean-Quantum~\cite{leanquantum} formalises data processing for the sandwiched Rényi relative
+entropy. TNLean~\cite{tnlean}
+formalises matrix-product-state and PEPS theory, including graph-indexed PEPS contraction,
+cluster-state stabilizers, partial traces and von Neumann entropy. It is the nearest prior art
+for our contraction layer, but it has no rule that tile stabilizers pass through contraction to
+the boundary, and it uses a different Lean and mathlib pin. Isabelle's AFP has
+partial traces and max-flow min-cut theorems for flow networks, but no stabilizer entropy,
+perfect tensors or holographic codes.
+
+\paragraph{Earlier and contemporaneous Lean work on perfect tensors and HaPPY-style models.}
+Our repository sweep found four public Lean projects with substantive theorems near ours.
+Others state RT as an axiom, as \texttt{True}, or as an identity between real numbers for
+continuum areas; those are listed in the search record.
+\begin{itemize}
+\item \texttt{zblore/fc-ame-6-2} (October 2026) proves that a six-qubit absolutely maximally
+entangled (AME) state exists, with the prism graph state as witness, against the AME definitions of
+Google DeepMind's Formal Conjectures (Open Quantum Problem~35). Sibling projects resolve other AME
+cases, for example \texttt{zblore/fc-ame-4-2} (none exists for four qubits) and
+\texttt{KitaKen1/ame-11-10-lean}. A six-qubit AME state is a six-leg qubit perfect
+tensor~\cite{happy}, so perfectness of a six-leg qubit tensor at the tensor level was
+machine-checked before this work
+.
+\item \texttt{sneed-and-feed/adelic-spectral-zeta} (September 2026) proves that a five-qubit
+cycle-graph state is AME(5,2) (all one- and two-qubit reductions maximally mixed), and that an
+encoding map it calls the HaPPY encoding is an isometry. Beyond the central tensor, that map
+copies each boundary bit to three legs rather than contracting perfect tensors, and its
+tree-network ``contraction'' \texttt{holographicContract} is a fixed diagonal matrix that
+does not use its tensor argument. Its RT
+statements define the entropy as the minimal cut length times $\ln 2$, so they hold by
+definition and say nothing about the entropy of a state.
+\item \texttt{addison-jpg/pnp-general} (files committed on 24 November 2026, US Central time, shortly before this
+work began) proves stabilizer-level facts about the six-qubit perfect state and the five-qubit
+code, in a symplectic $\F$ model of Paulis up to phase. Every nonzero element of the
+six-generator group has weight at least four, every Pauli on three legs extends uniquely to a
+group element, and the group is Lagrangian. In a separate file it proves graph-only lemmas
+about an RT-style minimum-cut value (complement symmetry, submodularity, monogamy of mutual
+information). It also proves that the two reduced states of a bipartite pure state have equal
+von Neumann entropy, and that the Schmidt rank is at most the bond dimension when the amplitude
+matrix factors through a bond. The file states that the contraction of a general network is not
+formalised, and the repository's frontier file lists HaPPY beyond the stabilizer core as open
+.
+\item \texttt{kaplan196883/QIQT-H} states and proves a max-flow min-cut theorem for finite
+real-capacity networks and calls it exact RT; its files also contain \texttt{sorry}, and we did not
+check that theorem's axiom dependencies. Either way it is a statement about graphs, not about
+entropies of states. \texttt{0thernes/ultrametrica} contains a short proof, read by us but not
+built, of complement symmetry of a graph cut cost
+.
+\end{itemize}
+None of these defines a contraction of perfect tensors along the edges of a network with
+cycles, a stabilizer entropy or region-subgroup count, or proves that the entropy of a network
+state equals a minimum cut. We therefore claim no priority for perfectness of a six-leg tile
+(at the tensor or the stabilizer level), for graph-only min-cut lemmas, or for entropy
+symmetry of bipartite pure states. The commit dates, the files read and our reading of each are
+recorded in the search record of this paper
+.
+
+\paragraph{The novelty claim, scoped.} Within the reach of our prior-art search, we found no
+machine-checked formalisation of any of the following:
+(a)~a stabilizer-contraction rule for tensor networks;
+(b)~a contracted HaPPY boundary state and its certified stabilizers;
+(c)~the region-subgroup counting theorem or the rank formula for stabilizer entropy;
+(d)~an RT equality between the stabilizer entropy of a tensor-network state (the entropy
+$|A|-\log_2|S_A|$ of its stabilizer group) and a minimum cut.
+The search covered the following. We grepped every proof source file (\texttt{.lean}, \texttt{.v} or \texttt{.thy}) of QECLean, mathlib, physlib,
+TNLean, Lean-QuantumInfo, Formal Conjectures, CoqQ, SQIR, QWIRE, QuantumLib and the Isabelle AFP. We ran arXiv API
+queries (22 in all) over titles, abstracts and comments. Semantic Scholar answered two of our
+eight distinct queries; the rest, and every OpenAlex query, were refused by rate limits, so those two
+services are covered only by those two answers. We also cloned and grepped all 424 repositories returned by GitHub repository searches for quantum
+topics in Lean, Coq, Isabelle and Agda for the key terms;
+the 54 of them that mention stabilizers with entropy, or min-cuts, were searched further for a
+stabilizer-entropy or region-subgroup formalisation, with none found
+. Every search
+ran on 25 November 2026 against the then-current head of each repository. The search does not cover paper bodies outside arXiv
+metadata; code in repositories whose names, descriptions and READMEs never match our
+queries (GitHub's code search, which needs an account, was not used); other code hosts; or
+private repositories. These theorems are new only as far as that
+search reaches. The queries, hit counts and assessments are recorded in full
+.
+
+\section{Limitations and future work}\label{sec:limits}
+
+The first-round work recorded three open items: the contraction rule (item N), the von Neumann
+identification (item 3a(i)) and general RT (item 3d). Their status
+follows.
+
+\paragraph{Item N, the contraction rule: closed for this network.} In the first-round work, the RT
+theorem was about the QECLean state generated by 42 certified tile products, and the rule that
+such products stabilize the contracted state was a stated hypothesis. The second round of the work proved the rule
+for every finite network (Theorem~\ref{thm:contract}). It applied the rule to the 13-tile
+network with certified signs, proved the contracted state nonzero, and transferred RT to the
+group of that state (Theorem~\ref{thm:rt})
+
+. The rule is
+proved for integer-valued tensors with one qubit per leg, which covers the HaPPY tile. Networks
+with complex tile entries or higher bond dimension are not covered.
+
+\paragraph{Item 3a(i), stabilizer entropy versus von Neumann entropy: half open.} Our RT
+theorem is about the stabilizer entropy $|A|-\log_2|S_A|$. The spectral half of the
+identification is proved: a density matrix obeying $\rho^2=(|S_A|/2^{|A|})\rho$ with unit trace
+has von Neumann entropy $S(A)\ln2$
+. The missing
+half is that the reduced state
+$\rho_A=\operatorname{tr}_{A^c}|\psi_H\rangle\langle\psi_H|/\langle\psi_H|\psi_H\rangle$ equals
+$2^{-|A|}\sum_{g\in S_A}g|_A$ and so obeys that identity. That needs a partial trace over a
+subset of qubits, the pure-state projector identity, and the vanishing partial trace of
+non-identity Paulis. None of these exists in QECLean or mathlib at our pin. physlib and
+TNLean have partial traces, but on other pins. Until this closes, ``entropy''
+in our RT theorem means stabilizer entropy, and the paper does not claim a von Neumann RT
+formula.
+
+\paragraph{Item 3d, general RT: open.} RT is proved for one network, and for the one-tile family
+when the code's stabilizer group is perfect
+. It is not proved for HaPPY tilings of growing radius. Two things are missing. First, a
+symbolic description of a radius-$r$ tiling, giving its generator list and min-cut as functions
+of $r$, so that the statement can be written at all. Second, a formal version of HaPPY's
+greedy-geodesic argument~\cite[Theorem~2]{happy} for the region-subgroup size on a negatively
+curved tiling. Neither exists in our development.
+
+\paragraph{Other limits.}
+\begin{itemize}
+\item Only contiguous regions are covered: 1722 of the $2^{42}-2$ nonempty proper regions
+. HaPPY's own theorem also covers
+only connected regions~\cite[Theorem~2]{happy}.
+\item The perfectness decision procedure is integer-only. No tensor with genuinely complex
+(not real-multiple) entries is shown perfect; the HaPPY tile does not need one
+.
+\item The definitions we add (stabilizer entropy, perfect tensor, minimum cut, contraction,
+von Neumann entropy, and the one-tile cut) are part of the trusted statement. They are given in
+Section~\ref{sec:background} or in the theorem that uses them, and a reader must check them.
+\item The timing figures come from one shared host and are reported as CPU and profiler time
+.
+\end{itemize}
+
+\section{Artifact}\label{sec:artifact}
+The Lean sources are in the \texttt{lean/} directory of the repository that accompanies this paper.
+The build pins Lean \texttt{v4.36.0-rc2}, QECLean v0.2.0 at
+\texttt{47876ae4}, and QECLean's mathlib pin (\texttt{lean/lake-manifest.json}). The project sets the
+per-module option \texttt{weakLeanArgs = ["-j1"]}, which bounds memory and changes
+no build trace.
+
+\begin{thebibliography}{99}
+\bibitem{happy} F.~Pastawski, B.~Yoshida, D.~Harlow, J.~Preskill. Holographic quantum
+error-correcting codes: toy models for the bulk/boundary correspondence. JHEP 06 (2015) 149;
+arXiv:1503.06237.
+\bibitem{rt} S.~Ryu, T.~Takayanagi. Holographic derivation of entanglement entropy from AdS/CFT.
+Phys.\ Rev.\ Lett.\ 96 (2006) 181602; arXiv:hep-th/0603001.
+\bibitem{harlow} D.~Harlow. The Ryu--Takayanagi formula from quantum error correction.
+Commun.\ Math.\ Phys.\ (2017), doi:10.1007/s00220-017-2904-z; arXiv:1607.03901.
+\bibitem{fattal} D.~Fattal, T.~S.~Cubitt, Y.~Yamamoto, S.~Bravyi, I.~L.~Chuang. Entanglement in
+the stabilizer formalism. arXiv:quant-ph/0406168 (2004).
+\bibitem{hamma} A.~Hamma, R.~Ionicioiu, P.~Zanardi. Bipartite entanglement and entropic boundary
+law in lattice spin systems. Phys.\ Rev.\ A 71 (2005) 022315; arXiv:quant-ph/0409073.
+\bibitem{qeclean} S.~Jain, N.~Raveendran, A.~Albarghouthi. Specifying \& verifying quantum
+error-correcting codes. arXiv:2611.21236 (2026). Library QECLean v0.2.0, commit 47876ae4.
+\bibitem{leanqec} M.~Ehatamm, Y.~Lee, X.~Wu, R.~Tao. End-to-end formalization of quantum error
+correction. arXiv:2605.16523 (2026).
+\bibitem{qecert} K.~He, J.~Chen, E.~Xiong, Z.~Ni, L.~Zhang, X.~Wang. QECert: formal foundations
+for quantum error-correction theory in Lean. arXiv:2611.05047 (2026).
+\bibitem{qecprog} Q.~Huang, L.~Zhou, W.~Fang, M.~Zhao, M.~Ying. Efficient formal verification of
+quantum error correcting programs. Proc.\ ACM Program.\ Lang.\ 9 (PLDI) (2025) 1068--1093;
+arXiv:2504.07732.
+\bibitem{tnlean} S.~Lu, E.~Tjoa, J.~I.~Cirac. Multi-agent autoformalization of tensor network
+theory. arXiv:2607.07857 (2026). Library TNLean.
+\bibitem{leanqit} C.~Zhu et al. Lean-QIT: towards a formal infrastructure for quantum information
+theory. arXiv:2607.09632 (2026).
+\bibitem{leanquantum} K.~Kasaura et al. Lean-Quantum: toward AI-assisted formalization of quantum
+information. arXiv:2607.05492 (2026).
+\bibitem{physlib} physlib (PhysLean), Lean library, \url{https://github.com/leanprover-community/physlib}.
+\end{thebibliography}
+\end{document}

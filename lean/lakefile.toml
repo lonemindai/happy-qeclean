@@ -1,0 +1,15 @@
+name = "HappyQEC"
+version = "0.1.0"
+defaultTargets = ["HappyQEC"]
+
+[leanOptions]
+autoImplicit = false
+
+# QECLean pinned to the v0.2.0 release commit; its manifest pins mathlib.
+[[require]]
+name = "QEC"
+git = "https://github.com/QECLean/QECLean.git"
+rev = "47876ae4e0e204e850ae30993d12a3c22c6e4511"
+
+[[lean_lib]]
+name = "HappyQEC"
