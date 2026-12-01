@@ -1,0 +1,18 @@
+theorem	statement	axioms	Lean default	Lean paranoid	lean4lean	nanoda	con-leche	con-ron	verdict
+HappyChallenge.Obf4d88d6_r4.HappyQEC.Tiling.happyRTAt_zero	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyChallenge.Obf4d88d6_r4.HappyQEC.Tiling.step_counts	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyChallenge.Obf4d88d6_r4.HappyQEC.Tiling.patch_counts	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyChallenge.Obf4d88d6_r4.HappyQEC.Tiling.bLen_rec	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyChallenge.Obf4d88d6_r4.HappyQEC.Tiling.bLen_values	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyChallenge.Obf4d88d6_r4.HappyQEC.Tiling.patch_bnd_k	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyChallenge.Obf4d88d6_r4.HappyQEC.Tiling.patch_succ_extends	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyChallenge.Obf4d88d6_r4.HappyQEC.Tiling.legsPartition_all	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyChallenge.Obf4d88d6_r4.HappyQEC.Tiling.legsPartition_0	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyChallenge.Obf4d88d6_r4.HappyQEC.Tiling.earlierCount_le_three	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyChallenge.Obf4d88d6_r4.HappyQEC.Tiling.tilesOK_patch	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyChallenge.Obf4d88d6_r4.HappyQEC.Tiling.patch_1_eq_instrument	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyChallenge.Obf4d88d6_r4.HappyQEC.Tiling.patch_2_eq_instrument	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyChallenge.Obf4d88d6_r4.HappyQEC.Tiling.patch_3_eq_instrument	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyChallenge.Obf4d88d6_r4.HappyQEC.Tiling.patch_one_matches_parent	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyChallenge.Obf4d88d6_r4.HappyQEC.Tiling.legsPartition_1	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyChallenge.Obf4d88d6_r4.HappyQEC.Tiling.legsPartition_2	match	ok	accept	accept	accept	accept	accept	accept	PASS

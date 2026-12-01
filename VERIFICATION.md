@@ -1,0 +1,98 @@
+# Multi-kernel check of the HaPPY Lean theorems
+
+Result of 28 November 2026. **This is a partial result.** All six kernels finished for 17 of the 143 theorems; the other 126 are partial, not passes. No kernel that finished rejected anything. Bars 2, 3 and 4 of the check are **reported-not-met**, and every comparator run was unsandboxed. A re-run of those bars has not been delivered.
+
+**Scope against this repository.** The 143 theorems come from 7 pieces of work. 25 of them are declared at the inventoried file path in this repository's `lean/`; the other 118 are not in it at those paths. **The 25 in this repository (order 288f7234) were accepted by 4 of the 6 kernels. None of the 17 theorems that all six kernels accepted is in this repository at its inventoried path.** This count is by declaration name and path; it does not show that the files are identical to the checked ones.
+
+Below, the findings are quoted word for word from the check's own report. Left out of the quote: its retry notes, its inventory (bar 1) and bars 7 and 8, its evidence-pointer lines, and one paragraph about job scheduling on the host. Most evidence files and tools it names are not in this repository. The per-theorem verdict tables are, in [`multikernel/`](multikernel/).
+
+---
+
+- **Theorems checked:** 143, from the 7 delivered HaPPY orders in this run set.
+- **Sandbox disclosure (bar 3):** every `lake comparator --paranoid` run here used `--inadvisably-no-sandbox`, because bwrap is not installed on Abraham and this ticket has no sudo to install it. The project's build and export ran unsandboxed as the invoking user, and comparator prints "WARNING: Sandbox disabled, this run is not trustworthy." on each run. What that weakens: a hostile project could tamper with its own build or export. These projects are this seat's own delivered code, not outside input. The flag turns off isolation only; comparator still runs the statement match, the axiom check and the kernels, but by its own warning the run is not a trustworthy defence against a hostile project.
+- **Axioms (bar 5):** all 143 theorems use at most Lean's standard three (propext, Classical.choice, Quot.sound). Nothing beyond them.
+- **Disagreements:** none found. No kernel that finished rejected anything, no statement mismatched, and no extra axiom appeared. The saved logs do contain 8 lines saying a kernel "rejected the solution"; each matches a memory-guard kill of that kernel, so they are counted as kills, not verdicts (bar 6).
+- **All six kernels plus statement match:** only **17 of 143** (order bf4d88d6-r4; unsandboxed run, like all runs here). The other 126 are **partial, not passes**: memory ran out before every kernel could finish.
+  - 13 theorems: 5 of 6 kernels accepted.
+  - 25 theorems: 4 of 6 kernels accepted.
+  - 88 theorems: 3 of 6 kernels accepted in the six-kernel run; a later, separate run with only the default kernel accepted all 88 as well (kept apart, not added to the 3 of 6)
+- So for bar 3, the answer the brief asked for ("all agree, or a named disagreement") is only partly in hand: all kernels that finished agree, and the full six-way answer is missing for 126 theorems. **Bar 3 is reported-not-met** (same annotation).
+- **Separately, module replay (bar 4):** leanchecker itself accepted 135 of 136 modules in one project and 3 of 3 in the other. It gave no verdict on the last one (HappyQEC.Boundary), which was accepted only by a one-module copy of leanchecker's replay code. No module was rejected. **Bar 4 is reported-not-met** (Producer annotation, 2026-11-28; the bar's wording is unchanged).
+- **What the statement match does not show:** the challenge files were meant to be written from the reports' plain words. In fact the statement text of 125 of the 143 was copied from the delivered source signature, and 18 from Lean printed in the report. So the match shows that the delivered theorem says what that copied text says; it is not an independent second writing of the statement. The check of meaning is the side-by-side reading in CHALLENGE-FIDELITY.md, done by the same seat that wrote the theorems. **Bar 2 is reported-not-met** (Producer annotation, 2026-11-28; the bar's wording is unchanged).
+
+## The check, per order
+
+| order | theorems | statement match | axioms | Lean default | Lean paranoid | lean4lean | nanoda | con-leche | con-ron | result |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 25508675 | 13 | 13 match | 13 ok | accept | accept | accept | accept | accept | killed | partial 5/6 |
+| 288f7234 | 25 | 25 match | 25 ok | accept | accept | accept | accept | killed | killed | partial 4/6 |
+| bf4d88d6-r4 | 17 | 17 match | 17 ok | accept | accept | accept | accept | accept | accept | **pass 6/6** |
+| 5b4fd229 | 18 | 18 match | 18 ok | not reached | accept | accept | accept | killed | no verdict | partial 3/6 |
+| aa67a1c7-r2 | 16 | 16 match | 16 ok | not reached | accept | accept | accept | killed | no verdict | partial 3/6 |
+| 40aeb8dc-a | 32 | 32 match | 32 ok | not reached | accept | accept | accept | killed | no verdict | partial 3/6 |
+| 40aeb8dc-b | 22 | 22 match | 22 ok | not reached | accept | accept | accept | killed | no verdict | partial 3/6 |
+
+Source: tools/mk_verdict.py, evidence/delivery/comparator-digest.txt
+Where the kernel cells come from: comparator exports all of an order's theorems, with everything they depend on, into one file, and each kernel checks that whole file. So one kernel's "accepts" covers every theorem of that run. A memguard kill is not a kernel verdict. When memguard kills a kernel, comparator still prints "<kernel> kernel rejected the solution", so `tools/mk_verdict.py` reads memguard's kill log for the run window and writes KILLED, never REJECT and never PASS.
+
+## Bar 2 — challenge files and fidelity (reported-not-met)
+
+The files exist for all 143 theorems, but the statement text was not written from the reports' plain words: 125 were copied from the delivered source signatures and 18 from Lean printed in the reports.
+
+Six files under `work/happy-mk/Challenge/`, one per order, and `work/happy-core/Challenge/O25508675.lean` restate each theorem with `sorry` under `HappyChallenge.<order>.<name>`. Each file imports only the modules defining the constants in its statements. CHALLENGE-FIDELITY.md quotes, for each theorem, the report's plain-language line and gives one line on why the Lean statement matches it. Count: `tools/count_bars.py 2` gives theorems 143; complete 143; incomplete 0. A presubmit pass on 11-28 found that CHALLENGE-FIDELITY.md still showed "(challenge not generated yet)" for the 17 bf4d88d6-r4 theorems: it had been generated before their challenge file and not re-generated. It is re-generated now, and the count also requires each quoted statement to equal the one in the challenge file. The challenge files and comparator runs did not change. Two further limits: the challenge for `HappyQEC.contracted_from_tiles` names a proof term (`_proof_1`) from the delivered solution, so it is not self-contained; and some statements are a single named proposition (for example `LegsPartition`), whose meaning lives in the delivered definitions, not in the challenge file. (On resume I fixed this checker: its pattern ended a name with a word boundary, which never matches after a trailing `'`, so 3 primed names had been miscounted as missing. The challenge files did not change.)
+
+## Bar 3 — comparator --paranoid, six kernels (reported-not-met)
+
+All six kernels completed for 17 of 143 theorems; 13 have 5, 25 have 4, 88 have 3. No rejection, no mismatch.
+
+Command (tools/multikernel-check.sh): `lake comparator --config <order>.json --paranoid --inadvisably-no-sandbox`, in a cgroup capped at 12 GB, with every output line time-stamped in one comparator.log per run under evidence/comparator/. The four smaller orders 5b4fd229, aa67a1c7-r2, 40aeb8dc-a and 40aeb8dc-b were checked as one run (`Combined`, 88 theorems), split back per order by `tools/split_combined.py`. Toolchains: order 25508675 (project happy-core) was run on Lean v4.35.0 (comparator log header), the other six orders on v4.36.0-rc2.
+
+Combined history:
+- Attempt 1 never reached a kernel. A stale solution file did not build; it is archived in `evidence/comparator/Combined-attempt1`.
+- Attempt 2 (22:24 to 03:59): Lean paranoid accepts (00:54:29) and lean4lean accepts, having checked 68,269 declarations (03:02:35). memguard then killed nanoda (9,291 MB), con-leche (12,495 MB) and con-ron (12,564 MB) between 03:25 and 03:28, while the host had 850 to 1,531 MB available. The Lean default kernel started at 03:28:04 and died when the host restarted at 03:59. Archived in `evidence/comparator/Combined-attempt2` (verdict.tsv was re-made from the saved log; see RC-NOTE.txt).
+- Attempt 3: (04:43 to 12:03): Lean paranoid, lean4lean (68,269 declarations) and nanoda accept. memguard killed con-leche (11,574 MB) at 12:01:04. con-ron started at 12:01:06 and was stopped with the whole run by a SIGTERM from outside the script at 12:03:24 (exit 143; no memguard record; sender not identified), so it has no verdict. The Lean default kernel was not reached. Its log is `evidence/comparator/Combined/comparator.log`.
+
+- Default-kernel-only run (separate, not merged into the six-kernel verdicts): started 13:20 on 11-28; the kernel started at 13:38:06 and accepted at 16:13:37 (rc=0 after 10390 s, peak 7166820 KB). All 88 Combined theorems: statement match, axioms ok, Lean default accept (evidence/delivery/default-only-Combined.tsv). The other five kernels were not run in it (`DEFAULT_ONLY=1 tools/multikernel-check.sh`, same `--inadvisably-no-sandbox` flag).
+
+What the log shows per theorem: comparator prints one "Exporting #[…]" line naming every theorem of the run. It prints a "do not match" or "Illegal axiom" line on the first failure, before any kernel runs, and then one accept/reject line per kernel. There is no separate per-theorem match line: a theorem's "match" and "axioms ok" are inferred from the run reaching its kernels with that theorem named in the run. `verdict.tsv` turns this into one row per theorem with statement, axioms, six kernel cells and a verdict. Count: `tools/count_bars.py 3` gives orders 7; theorems 143; with a verdict row 143.
+
+Negative: a challenge with one constant changed (Challenge/NegConst.lean: `T513_perfect` with 6 legs changed to 5) is refused, with "Challenge and solution theorem statement do not match: 'HappyChallenge.O288f7234.HappyQEC.Tile.T513_perfect'" (evidence/negative/neg-const).
+Negative: a challenge with one inequality changed (Challenge/NegIneq.lean: `paths_le_cut` with `≤` changed to `<`) is refused, with "theorem statement do not match: 'HappyChallenge.O288f7234.HappyQEC.MinCut.paths_le_cut'" (evidence/negative/neg-ineq).
+Negative: a solution with an added axiom is refused, with "Illegal axiom detected: 'happy_multikernel_bogus'" (evidence/negative/neg-axiom).
+
+## Bar 4 — leanchecker replay of every module (reported-not-met)
+
+`tools/leanchecker-replay.sh` runs `LEAN_NUM_THREADS=1 leanchecker -v <module>` per module, saving the command line as the first line of each log.
+- happy-core (order 25508675): 3/3 modules rc=0 (evidence/delivery/leanchecker-happy-core-SUMMARY.txt).
+- happy-mk (all other orders): 125 of 126 calls rc=0 (evidence/delivery/leanchecker-happy-mk-SUMMARY.txt). The one failure was the call `leanchecker -v HappyQEC.Boundary`. leanchecker treats a module name as a prefix, so that call covers the parent and its 10 `Boundary.*` submodules in one process. It died with SIGSEGV (rc=139, 35 min, 6.98 GB peak, no memguard kill). That is a crash, not a kernel verdict. Follow-up (evidence/delivery/leanchecker-boundary-SUMMARY.txt): each of the 10 submodules was replayed alone through leanchecker, all rc=0. The parent, which the plain call cannot select alone, was replayed through `tools/replay-one.lean`, a verbatim copy of leanchecker's replay restricted to one module: rc=0 (327 s, 6.59 GB peak). replay-one also re-ran Base, Certs and Chunks0 to Chunks3 alone, all rc=0. Chunks4 to Chunks7 were not repeated through replay-one (they already have their own rc=0 leanchecker lines); I stopped that duplicate pass to free memory for the default-kernel run. The Chunks3 log is still named STOPPED-deliberately, but it records that this run finished (OK, exit 0; evidence/delivery/replay-one-Chunks3.log).
+- Second try of the crashed call: the same prefix call with an unlimited stack did not accept either (exit 139, evidence/delivery/leanchecker-retry-SUMMARY.txt); a crash is not a kernel rejection. This second try ran at the same time as the default-kernel-only run.
+- Single-module mode: `leanchecker --fresh -v HappyQEC.Boundary` (tools/boundary_fresh.sh) selects exactly that one module and replays it together with everything it imports into an empty environment: it ended with exit 124 and did not accept (evidence/delivery/leanchecker-fresh-SUMMARY.txt). 124 is the code `timeout` gives when its limit (7,743 s) fires, and the /usr/bin/time summary inside it is missing too. The file stamps give 7,612 s for the run; that 131 s gap is unexplained. The memory guard records no kill after 12:01 that day. The run printed no rejection, no error and no progress lines, so how far it got is not known (evidence/delivery/leanchecker-fresh.log). Bar 4 is short by this one module.
+- Total: happy-mk 135 of 136 modules with declarations accepted by leanchecker itself and 1 (the parent HappyQEC.Boundary) only by replay-one, happy-core 3 of 3; 0 rejected. Two index modules (HappyQEC, LeanLab) hold only imports. The plain prefix call crashed twice (above). Count: `tools/count_bars.py 4` gives missing 0, but it counts the replay-one line for the parent; counting leanchecker alone, 1 module is missing.
+
+## Bar 5 — axioms
+
+`#print axioms` for all 143 inventoried theorems: evidence/delivery/axioms-happy-mk.log (130) and axioms-happy-core.log (13). Every line lists a subset of {propext, Classical.choice, Quot.sound} or says "does not depend on any axioms". `tools/count_bars.py 5` gives standard three or fewer 143; problems 0.
+
+## Bar 6 — disagreements, kills, partial runs
+
+No kernel rejected anything and no statement mismatched. Every kernel that finished accepted. Each missing kernel cell is one of: a memguard kill; one outside SIGTERM (Combined con-ron, sender not identified, no memguard record); or a kernel that was never started because the run ended first (Lean default on Combined). These are reported as partial with completed counts:
+| run | kernel | what happened | size when stopped | host memory available |
+|---|---|---|---|---|
+| 25508675 (13 theorems) | con-ron | memguard kill, 11-27 15:55:34 | 11,937 MB | 1,389 MB |
+| 288f7234 (25) | con-leche | memguard kill, 11-27 19:27:49 | 12,482 MB | 1,366 MB |
+| 288f7234 (25) | con-ron | memguard kill, 11-27 19:28:34 | 11,966 MB | 1,432 MB |
+| Combined (88), attempt 3 | con-leche | memguard kill, 11-28 12:01:04 | 11,574 MB | 1,446 MB |
+| Combined (88), attempt 3 | con-ron | outside SIGTERM, 11-28 12:03:24 | not recorded | not recorded |
+| Combined (88), attempt 3 | Lean default | never started | | |
+
+Source: evidence/delivery/verdict-O5b4fd229.tsv, evidence/delivery/comparator-digest.txt
+In the four split verdict files of the Combined run the con-ron cell reads not-reached. It was started and then stopped (row above); either way it has no verdict. On 288f7234 comparator went on after the two kills and ran the Lean default kernel, which accepted at 19:50:20; the run as a whole ended in an error, and those 25 theorems are reported partial.
+
+Earlier stopped attempts, kept as evidence: 25508675 attempt 2 (con-leche killed at 9,469 MB while a build ran beside it; the run then ended with exit 143, a SIGTERM, at 12:46:56 while con-ron was running, and I have no record of who sent it) and Combined attempt 2 (nanoda, con-leche, con-ron killed; host restart). comparator printed "kernel rejected the solution" 8 times across all saved logs. `tools/rejects_vs_kills.py` matches all 8 to a memguard kill of that kernel's process within 10 s before the line (evidence/rejects-vs-kills.txt: unmatched 0; the matched memguard records are in evidence/delivery/memguard-kills-matched.jsonl).
+
+About the outside SIGTERM: my resume script runs its steps one after another, so the replay job whose log starts at 12:03:24 started because the comparator had just ended, not beside it. What sent the signal is still not identified.
+
+Other stops that were not kernel verdicts: the Boundary leanchecker SIGSEGV (bar 4), and an outside SIGTERM of the Boundary replay on 11-27 22:23 (re-run later).
+This ticket does not fix or work around any of it. How much memory the killed kernels would need to finish is not known. The kills came from the host guard (memguard), which acts when the whole host runs low on memory (1,366 to 1,446 MB available in the table), with the killed processes in the table at 11,574 to 12,482 MB, near the 12 GB cap of each run; earlier stopped attempts include kills at 9,291 and 9,469 MB. The host is shared with other work, so a quieter host might give a different result, though each run's own 12 GB cap would still apply.
+
+Negative: a run killed partway is reported partial with counts, not as a pass. A toy run SIGKILLed after three kernels came out as "PARTIAL(rc=137; kernels completed 3/6)" (evidence/negative/partial-kill-toy/verdict.tsv). The real kills above come out the same way.
