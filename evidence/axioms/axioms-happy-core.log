@@ -1,0 +1,40 @@
+2026-11-27T16:01:53-06:00
+TREE /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-core FILE /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-core/AxiomsInventory.lean
+'Happy.Perfect.perfectB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Happy.Perfect.perfectB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Happy.Perfect.perfectB_complete' depends on axioms: [propext, Quot.sound]
+'Happy.Perfect.T513_is_stabilizer_state' depends on axioms: [propext]
+'Happy.Perfect.T513_stabilizer_min_weight' depends on axioms: [propext]
+'Happy.Perfect.T513_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Happy.Perfect.Bell3_not_perfect' depends on axioms: [propext]
+'Happy.RT.paths_le_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Happy.RT.cutCertOK_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Happy.RT.contracted_complete' depends on axioms: [propext]
+'Happy.RT.entropy_no_truncation' depends on axioms: [propext, Quot.sound]
+'Happy.RT.certs_nonempty' does not depend on any axioms
+'Happy.RT.rt_all_contiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "lean /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-core/AxiomsInventory.lean"
+	User time (seconds): 0.33
+	System time (seconds): 0.90
+	Percent of CPU this job got: 2%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:51.76
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 478168
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1380
+	Minor (reclaiming a frame) page faults: 13202
+	Voluntary context switches: 4728
+	Involuntary context switches: 234
+	Swaps: 0
+	File system inputs: 819912
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+EXIT=0
+2026-11-27T16:02:45-06:00

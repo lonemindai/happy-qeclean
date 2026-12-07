@@ -1,0 +1,7 @@
+== unbroken copy
+$ count_bars.py 2  -> exit 0
+theorems 143; complete 143; incomplete 0
+== broken copy: one quoted challenge statement replaced by the placeholder
+$ count_bars.py 2  -> exit 1
+Obf4d88d6_r4 HappyQEC.Tiling.happyRTAt_zero: challenge=yes quote=yes why=yes same_statement=NO
+theorems 143; complete 142; incomplete 1

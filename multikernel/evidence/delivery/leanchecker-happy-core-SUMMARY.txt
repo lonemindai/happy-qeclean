@@ -1,0 +1,3 @@
+LeanLab.Happy.Perfect rc=0 replayed=1 wall=27s maxrss_kb=1339860 at=2026-11-27T12:05:59-06:00
+LeanLab.Happy.Data rc=0 replayed=1 wall=1s maxrss_kb=450152 at=2026-11-27T12:06:00-06:00
+LeanLab.Happy.RT rc=0 replayed=1 wall=746s maxrss_kb=1504268 at=2026-11-27T12:18:26-06:00

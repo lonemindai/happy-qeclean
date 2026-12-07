@@ -1,0 +1,1 @@
+leanchecker HappyQEC.Boundary(prefix,ulimit-s-unlimited) rc=139 replayed=0 wall=1782s maxrss_kb=5776556 at=2026-11-28T14:44:25-06:00

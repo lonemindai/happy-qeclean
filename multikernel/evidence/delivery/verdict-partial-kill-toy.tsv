@@ -1,0 +1,2 @@
+theorem	statement	axioms	Lean default	Lean paranoid	lean4lean	nanoda	con-leche	con-ron	verdict
+foo	match	ok	not-reached	accept	accept	accept	not-reached	not-reached	PARTIAL(rc=137; kernels completed 3/6)

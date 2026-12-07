@@ -1,0 +1,7 @@
+== unbroken copy
+$ count_bars.py 4  -> exit 0
+missing 0
+== broken copy: replay line of HappyQEC.MinCut removed
+$ count_bars.py 4  -> exit 1
+happy-mk HappyQEC.MinCut: NO REPLAY LINE
+missing 1

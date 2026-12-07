@@ -1,0 +1,7 @@
+== unbroken copy
+$ check_report_counts.py  -> exit 0
+orders 7; mismatches 0
+== broken copy: one con-leche cell in the report table changed from killed to accept
+$ check_report_counts.py  -> exit 1
+288f7234: report n=25 accepts=5 | verdict rows n=25 accepts=[4] : MISMATCH
+orders 7; mismatches 1

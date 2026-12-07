@@ -13,3 +13,11 @@ rev = "47876ae4e0e204e850ae30993d12a3c22c6e4511"
 
 [[lean_lib]]
 name = "HappyQEC"
+# one elaboration thread per lean process (bounds RAM; weak args do not change build traces)
+weakLeanArgs = ["-j1"]
+
+# negative-control PASS files (von Neumann, push, greedy), as a library so they get oleans
+[[lean_lib]]
+name = "Controls"
+globs = ["Controls.+"]
+weakLeanArgs = ["-j1"]

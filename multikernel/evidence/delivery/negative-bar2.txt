@@ -1,0 +1,7 @@
+== unbroken copy
+$ count_bars.py 2  -> exit 0
+theorems 143; complete 143; incomplete 0
+== broken copy: one "Why it matches" line removed
+$ count_bars.py 2  -> exit 1
+O25508675 Happy.Perfect.perfectB_iff: challenge=yes quote=yes why=NO same_statement=yes
+theorems 143; complete 142; incomplete 1

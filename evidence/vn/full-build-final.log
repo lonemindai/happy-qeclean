@@ -1,0 +1,226 @@
+2026-11-26T09:47:00-06:00
+lake build (full)
+⚠ [6378/6554] Replayed QEC.Foundations.Gates
+warning: QEC/Foundations/Gates.lean:368:6: `simp +decide [ Matrix.mulVec, dotProduct, mul_assoc, mul_comm, mul_left_comm,
+        Finset.mul_sum _ _ _, Finset.sum_mul ]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QEC/Foundations/Gates.lean:368:6: Try this:
+  [apply] simp +decide only [RCLike.star_def, mulVec_mulVec, SetLike.coe_mem, Unitary.star_mul_self_of_mem, one_mulVec]
+info: QEC/Foundations/Gates.lean:370:6: `exact
+  Finset.sum_comm.trans
+    (Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring)`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 368!
+⚠ [6380/6554] Replayed QEC.Foundations.Tensor
+warning: QEC/Foundations/Tensor.lean:109:2: `simp [mul_pow]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QEC/Foundations/Tensor.lean:109:2: Try this:
+  [apply] simp only [norm_def, Complex.norm_mul, Real.sqrt_eq_one]
+info: QEC/Foundations/Tensor.lean:110:2: `erw [Finset.sum_product]`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 109!
+warning: QEC/Foundations/Tensor.lean:392:15: `simp +decide [Matrix.mul_apply, Matrix.one_apply]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QEC/Foundations/Tensor.lean:393:4: `have h_unitary :
+  ∀ i : Fin n, ∑ x : QubitBasis, (starRingEnd ℂ) (G.val x (b₁ i)) * G.val x (b₂ i) = if b₁ i = b₂ i then 1 else 0 :=
+  by
+  intro i
+  have h_unitary :
+    ∑ x : QubitBasis, (starRingEnd ℂ) (G.val x (b₁ i)) * G.val x (b₂ i) = (star G.val * G.val) (b₁ i) (b₂ i) := by
+    simp +decide [Matrix.mul_apply]
+  have := G.2.2; aesop`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 392!
+warning: QEC/Foundations/Tensor.lean:392:15: `simp +decide [Matrix.mul_apply, Matrix.one_apply]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QEC/Foundations/Tensor.lean:403:4: `convert Finset.prod_congr rfl fun i _ => h_unitary i using 1`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 392!
+warning: QEC/Foundations/Tensor.lean:392:15: `simp +decide [Matrix.mul_apply, Matrix.one_apply]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QEC/Foundations/Tensor.lean:404:4: `on_goal 3 => exact Finset.univ`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 392!
+warning: QEC/Foundations/Tensor.lean:392:15: `simp +decide [Matrix.mul_apply, Matrix.one_apply]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QEC/Foundations/Tensor.lean:405:6: `rw [Finset.prod_sum]`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 392!
+warning: QEC/Foundations/Tensor.lean:392:15: `simp +decide [Matrix.mul_apply, Matrix.one_apply]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QEC/Foundations/Tensor.lean:406:6: `refine Finset.sum_bij (fun p _ => fun i _ => p i) ?_ ?_ ?_ ?_`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 392!
+warning: QEC/Foundations/Tensor.lean:392:15: `simp +decide [Matrix.mul_apply, Matrix.one_apply]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QEC/Foundations/Tensor.lean:409:8: `exact fun b => ⟨fun i => b i (Finset.mem_univ i), funext fun i => rfl⟩`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 392!
+warning: QEC/Foundations/Tensor.lean:392:15: `simp +decide [Matrix.mul_apply, Matrix.one_apply]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QEC/Foundations/Tensor.lean:410:8: `unfold tensorPowMatrix`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 392!
+warning: QEC/Foundations/Tensor.lean:392:15: `simp +decide [Matrix.mul_apply, Matrix.one_apply]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QEC/Foundations/Tensor.lean:412:6: `rw [Finset.prod_eq_zero (Finset.mem_univ (Classical.choose (Function.ne_iff.mp h)))]`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 392!
+warning: QEC/Foundations/Tensor.lean:414:13: `simp +decide [Matrix.mul_apply]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QEC/Foundations/Tensor.lean:415:4: `have h_GG_star :
+  ∀ i j : QubitBasis, ∑ k : QubitBasis, G.val i k * starRingEnd ℂ (G.val j k) = if i = j then 1 else 0 :=
+  by
+  have := G.2.2
+  intro i j; replace this := congr_fun (congr_fun this i) j
+  simp_all +decide [Matrix.mul_apply, Matrix.one_apply]`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 414!
+warning: QEC/Foundations/Tensor.lean:414:13: `simp +decide [Matrix.mul_apply]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QEC/Foundations/Tensor.lean:421:4: `have h_prod :
+  ∑ x : NQubitBasis n, (∏ k : Fin n, G.val (i k) (x k)) * (∏ k : Fin n, starRingEnd ℂ (G.val (j k) (x k))) =
+    ∏ k : Fin n, ∑ x : QubitBasis, G.val (i k) x * starRingEnd ℂ (G.val (j k) x) :=
+  by
+  simp +decide only [Finset.prod_sum, Finset.prod_mul_distrib]
+  refine Finset.sum_bij (fun x _ => fun k _ => x k) ?_ ?_ ?_ ?_ <;> simp +decide
+  · simp +decide [funext_iff]
+  · exact fun b => ⟨fun k => b k (Finset.mem_univ k), funext fun k => rfl⟩`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 414!
+warning: QEC/Foundations/Tensor.lean:427:72: `simp +decide` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QEC/Foundations/Tensor.lean:427:72: Try this:
+  [apply] simp +decide only [Finset.univ_pi_univ, Finset.mem_univ, exists_const, forall_const]
+info: QEC/Foundations/Tensor.lean:429:8: `exact fun b => ⟨fun k => b k (Finset.mem_univ k), funext fun k => rfl⟩`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 427!
+warning: QEC/Foundations/Tensor.lean:414:13: `simp +decide [Matrix.mul_apply]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QEC/Foundations/Tensor.lean:430:4: `convert h_prod using 1`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 414!
+warning: QEC/Foundations/Tensor.lean:414:13: `simp +decide [Matrix.mul_apply]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QEC/Foundations/Tensor.lean:431:6: `unfold tensorPowMatrix`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 414!
+warning: QEC/Foundations/Tensor.lean:414:13: `simp +decide [Matrix.mul_apply]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QEC/Foundations/Tensor.lean:434:8: `rw [Finset.prod_eq_zero (Finset.mem_univ (Classical.choose (Function.ne_iff.mp hij)))]`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 414!
+⚠ [6650/6960] Replayed HappyQEC.MinCut
+warning: HappyQEC/MinCut.lean:110:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: HappyQEC/MinCut.lean:119:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: HappyQEC/MinCut.lean:121:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: HappyQEC/MinCut.lean:130:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [6956/7248] Replayed HappyQEC.Bitmask
+warning: HappyQEC/Bitmask.lean:44:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: HappyQEC/Bitmask.lean:46:8: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: HappyQEC/Bitmask.lean:46:19: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [6960/7248] Replayed HappyQEC.Entropy
+warning: HappyQEC/Entropy.lean:60:70: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+⚠ [7052/7248] Replayed HappyQEC.Signs
+warning: HappyQEC/Signs.lean:38:41: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+⚠ [7058/7248] Replayed HappyQEC.Support
+warning: HappyQEC/Support.lean:22:24: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+⚠ [18757/18799] Replayed HappyQEC.PartialTrace
+warning: HappyQEC/PartialTrace.lean: imports `Mathlib.LinearAlgebra.Matrix.Hermitian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HappyQEC/PartialTrace.lean:122:8: This simp argument is unused:
+  QubitBasis
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: HappyQEC/PartialTrace.lean:184:51: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: HappyQEC/PartialTrace.lean:207:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: HappyQEC/PartialTrace.lean:207:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [18758/18799] Ran HappyQEC.PartialTrace:irArts
+warning: HappyQEC/PartialTrace.lean: imports `Mathlib.LinearAlgebra.Matrix.Hermitian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18759/18799] Replayed HappyQEC.StabProjector
+warning: HappyQEC/StabProjector.lean: imports `Mathlib.Analysis.RCLike.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18760/18799] Ran HappyQEC.StabProjector:irArts
+warning: HappyQEC/StabProjector.lean: imports `Mathlib.Analysis.RCLike.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18763/18799] Replayed HappyQEC.TN
+warning: HappyQEC/TN.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18764/18799] Ran HappyQEC.TN:irArts
+warning: HappyQEC/TN.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18789/18799] Replayed HappyQEC.Spectral
+warning: HappyQEC/Spectral.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HappyQEC/Spectral.lean:59:16: This simp argument is unused:
+  hc.ne'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [18790/18799] Ran HappyQEC.Spectral:irArts
+warning: HappyQEC/Spectral.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18797/18799] Built HappyQEC (115s)
+Build completed successfully (18799 jobs).
+	Command being timed: "lake build"
+	User time (seconds): 16.98
+	System time (seconds): 29.12
+	Percent of CPU this job got: 32%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:20.63
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6052360
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 55456
+	Minor (reclaiming a frame) page faults: 344141
+	Voluntary context switches: 261673
+	Involuntary context switches: 10206
+	Swaps: 0
+	File system inputs: 24258312
+	File system outputs: 14992
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+EXIT 0
+2026-11-26T09:49:21-06:00

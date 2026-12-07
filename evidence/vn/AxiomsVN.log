@@ -1,0 +1,73 @@
+2026-11-26T09:51:35-06:00
+LEAN_PATH=$(lake env printenv LEAN_PATH) /usr/bin/time -v $(lake env which lean) AxiomsVN.lean
+'HappyQEC.PartialTrace.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.join_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.join_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.ptrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.ptrace_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.ptrace_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.ptrace_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.trace_ptrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.ptrace_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.ptrace_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.embed_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.embed_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.card_out_configs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.ptrace_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.embed_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.IdOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.toMatrix_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.trace_pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.ptrace_pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.toMatrix_eq_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.idOff_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.zeroCols_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.idOff_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.idOff_of_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.restrict_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.StabProjector.pureDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.StabProjector.pureDensity_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.StabProjector.toMatrix_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.StabProjector.stabilizerSum_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.StabProjector.pureDensity_eq_stabilizerSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.VonNeumann.reducedState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.VonNeumann.reducedState_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.VonNeumann.regionElems' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.VonNeumann.card_regionElems' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.VonNeumann.ptrace_stabProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.VonNeumann.regionSum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.VonNeumann.vnEntropy_reducedState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.VonNeumann.vnEntropy_reducedState'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.HappyVN.happy_rt_vonNeumann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.HappyVN.happy_rt_vonNeumann_mincut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.HappyVN.isMinCut_unique' depends on axioms: [propext, Quot.sound]
+'HappyQEC.HappyVN.happy_vn_off_by_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.HappyVN.happy_vn_wrong_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "/home/openclaw/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean AxiomsVN.lean"
+	User time (seconds): 3.99
+	System time (seconds): 5.42
+	Percent of CPU this job got: 40%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:23.54
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6619184
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 9466
+	Minor (reclaiming a frame) page faults: 197605
+	Voluntary context switches: 18073
+	Involuntary context switches: 1474
+	Swaps: 0
+	File system inputs: 2511272
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+EXIT 0
+2026-11-26T09:51:59-06:00

@@ -1,0 +1,146 @@
+# repo-v1.1/lean/*.lean vs the multikernel project happy-mk (rebuilt as a whole in the six-kernel run); code = text with Lean comments stripped (tools/scrub_comments.py strip())
+ABSENT Axioms.lean
+ABSENT AxiomsNoMax.lean
+BYTE-IDENT Controls/GreedyPass.lean
+CODE-IDENT(comments differ) Controls/PushPass.lean
+BYTE-IDENT Controls/VNPass.lean
+BYTE-IDENT HappyQEC/Bitmask.lean
+BYTE-IDENT HappyQEC/Boundary/Base.lean
+BYTE-IDENT HappyQEC/Boundary/Certs.lean
+BYTE-IDENT HappyQEC/Boundary/Chunks0.lean
+BYTE-IDENT HappyQEC/Boundary/Chunks1.lean
+BYTE-IDENT HappyQEC/Boundary/Chunks2.lean
+BYTE-IDENT HappyQEC/Boundary/Chunks3.lean
+BYTE-IDENT HappyQEC/Boundary/Chunks4.lean
+BYTE-IDENT HappyQEC/Boundary/Chunks5.lean
+BYTE-IDENT HappyQEC/Boundary/Chunks6.lean
+BYTE-IDENT HappyQEC/Boundary/Chunks7.lean
+BYTE-IDENT HappyQEC/Boundary.lean
+BYTE-IDENT HappyQEC/Codespace.lean
+CODE-IDENT(comments differ) HappyQEC/Contracted.lean
+BYTE-IDENT HappyQEC/Data.lean
+BYTE-IDENT HappyQEC/Entropy.lean
+CODE-IDENT(comments differ) HappyQEC/F2Bridge.lean
+BYTE-IDENT HappyQEC/Family.lean
+CODE-IDENT(comments differ) HappyQEC/Greedy.lean
+BYTE-IDENT HappyQEC/GreedyAll.lean
+CODE-IDENT(comments differ) HappyQEC/GreedyHappy.lean
+BYTE-IDENT HappyQEC/GreedyLits.lean
+BYTE-IDENT HappyQEC/GreedyNeg.lean
+BYTE-IDENT HappyQEC/GreedyRows/G00.lean
+BYTE-IDENT HappyQEC/GreedyRows/G01.lean
+BYTE-IDENT HappyQEC/GreedyRows/G02.lean
+BYTE-IDENT HappyQEC/GreedyRows/G03.lean
+BYTE-IDENT HappyQEC/GreedyRows/G04.lean
+BYTE-IDENT HappyQEC/GreedyRows/G05.lean
+BYTE-IDENT HappyQEC/GreedyRows/G06.lean
+BYTE-IDENT HappyQEC/GreedyRows/G07.lean
+BYTE-IDENT HappyQEC/GreedyRows/G08.lean
+BYTE-IDENT HappyQEC/GreedyRows/G09.lean
+BYTE-IDENT HappyQEC/GreedyRows/G10.lean
+BYTE-IDENT HappyQEC/GreedyRows/G11.lean
+BYTE-IDENT HappyQEC/GreedyRows/G12.lean
+BYTE-IDENT HappyQEC/GreedyRows/G13.lean
+BYTE-IDENT HappyQEC/GreedyRows/G14.lean
+BYTE-IDENT HappyQEC/GreedyRows/G15.lean
+BYTE-IDENT HappyQEC/GreedyRows/G16.lean
+BYTE-IDENT HappyQEC/GreedyRows/G17.lean
+BYTE-IDENT HappyQEC/GreedyRows/G18.lean
+BYTE-IDENT HappyQEC/GreedyRows/G19.lean
+BYTE-IDENT HappyQEC/GreedyRows/G20.lean
+BYTE-IDENT HappyQEC/GreedyRows/G21.lean
+BYTE-IDENT HappyQEC/GreedyRows/G22.lean
+BYTE-IDENT HappyQEC/GreedyRows/G23.lean
+BYTE-IDENT HappyQEC/GreedyRows/G24.lean
+BYTE-IDENT HappyQEC/GreedyRows/G25.lean
+BYTE-IDENT HappyQEC/GreedyRows/G26.lean
+BYTE-IDENT HappyQEC/GreedyRows/G27.lean
+BYTE-IDENT HappyQEC/GreedyRows/G28.lean
+BYTE-IDENT HappyQEC/GreedyRows/G29.lean
+BYTE-IDENT HappyQEC/GreedyRows/G30.lean
+BYTE-IDENT HappyQEC/GreedyRows/G31.lean
+BYTE-IDENT HappyQEC/GreedyRows/G32.lean
+BYTE-IDENT HappyQEC/GreedyRows/G33.lean
+BYTE-IDENT HappyQEC/GreedyRows/G34.lean
+BYTE-IDENT HappyQEC/GreedyRows/G35.lean
+BYTE-IDENT HappyQEC/GreedyRows/G36.lean
+BYTE-IDENT HappyQEC/GreedyRows/G37.lean
+BYTE-IDENT HappyQEC/GreedyRows/G38.lean
+BYTE-IDENT HappyQEC/GreedyRows/G39.lean
+BYTE-IDENT HappyQEC/GreedyRows/G40.lean
+BYTE-IDENT HappyQEC/GreedyRows/G41.lean
+BYTE-IDENT HappyQEC/HappyState.lean
+BYTE-IDENT HappyQEC/HappyVN.lean
+CODE-IDENT(comments differ) HappyQEC/MinCut.lean
+CODE-IDENT(comments differ) HappyQEC/NetPush.lean
+BYTE-IDENT HappyQEC/Network.lean
+BYTE-IDENT HappyQEC/PartialTrace.lean
+BYTE-IDENT HappyQEC/Pure.lean
+CODE-IDENT(comments differ) HappyQEC/PushCount.lean
+CODE-IDENT(comments differ) HappyQEC/Pushing.lean
+CODE-IDENT(comments differ) HappyQEC/RT.lean
+BYTE-IDENT HappyQEC/RTAll.lean
+BYTE-IDENT HappyQEC/RTRows/R00.lean
+BYTE-IDENT HappyQEC/RTRows/R01.lean
+BYTE-IDENT HappyQEC/RTRows/R02.lean
+BYTE-IDENT HappyQEC/RTRows/R03.lean
+BYTE-IDENT HappyQEC/RTRows/R04.lean
+BYTE-IDENT HappyQEC/RTRows/R05.lean
+BYTE-IDENT HappyQEC/RTRows/R06.lean
+BYTE-IDENT HappyQEC/RTRows/R07.lean
+BYTE-IDENT HappyQEC/RTRows/R08.lean
+BYTE-IDENT HappyQEC/RTRows/R09.lean
+BYTE-IDENT HappyQEC/RTRows/R10.lean
+BYTE-IDENT HappyQEC/RTRows/R11.lean
+BYTE-IDENT HappyQEC/RTRows/R12.lean
+BYTE-IDENT HappyQEC/RTRows/R13.lean
+BYTE-IDENT HappyQEC/RTRows/R14.lean
+BYTE-IDENT HappyQEC/RTRows/R15.lean
+BYTE-IDENT HappyQEC/RTRows/R16.lean
+BYTE-IDENT HappyQEC/RTRows/R17.lean
+BYTE-IDENT HappyQEC/RTRows/R18.lean
+BYTE-IDENT HappyQEC/RTRows/R19.lean
+BYTE-IDENT HappyQEC/RTRows/R20.lean
+BYTE-IDENT HappyQEC/RTRows/R21.lean
+BYTE-IDENT HappyQEC/RTRows/R22.lean
+BYTE-IDENT HappyQEC/RTRows/R23.lean
+BYTE-IDENT HappyQEC/RTRows/R24.lean
+BYTE-IDENT HappyQEC/RTRows/R25.lean
+BYTE-IDENT HappyQEC/RTRows/R26.lean
+BYTE-IDENT HappyQEC/RTRows/R27.lean
+BYTE-IDENT HappyQEC/RTRows/R28.lean
+BYTE-IDENT HappyQEC/RTRows/R29.lean
+BYTE-IDENT HappyQEC/RTRows/R30.lean
+BYTE-IDENT HappyQEC/RTRows/R31.lean
+BYTE-IDENT HappyQEC/RTRows/R32.lean
+BYTE-IDENT HappyQEC/RTRows/R33.lean
+BYTE-IDENT HappyQEC/RTRows/R34.lean
+BYTE-IDENT HappyQEC/RTRows/R35.lean
+BYTE-IDENT HappyQEC/RTRows/R36.lean
+BYTE-IDENT HappyQEC/RTRows/R37.lean
+BYTE-IDENT HappyQEC/RTRows/R38.lean
+BYTE-IDENT HappyQEC/RTRows/R39.lean
+BYTE-IDENT HappyQEC/RTRows/R40.lean
+BYTE-IDENT HappyQEC/RTRows/R41.lean
+CODE-IDENT(comments differ) HappyQEC/Rank.lean
+CODE-IDENT(comments differ) HappyQEC/Signs.lean
+BYTE-IDENT HappyQEC/Spectral.lean
+BYTE-IDENT HappyQEC/StabProjector.lean
+BYTE-IDENT HappyQEC/Support.lean
+BYTE-IDENT HappyQEC/Symmetry.lean
+BYTE-IDENT HappyQEC/TN.lean
+CODE-IDENT(comments differ) HappyQEC/Tile.lean
+CODE-IDENT(comments differ) HappyQEC/TilePush.lean
+ABSENT HappyQEC/Tiling/Corner.lean
+CODE-IDENT(comments differ) HappyQEC/Tiling/InstrumentMatch.lean
+ABSENT HappyQEC/Tiling/NegControlNoMax.lean
+ABSENT HappyQEC/Tiling/NoMax.lean
+ABSENT HappyQEC/Tiling/NoMaxLemmas1.lean
+ABSENT HappyQEC/Tiling/NoMaxSmall1.lean
+CODE-IDENT(comments differ) HappyQEC/Tiling/Order.lean
+CODE-IDENT(comments differ) HappyQEC/Tiling/Partition.lean
+CODE-IDENT(comments differ) HappyQEC/Tiling/Patch.lean
+CODE-IDENT(comments differ) HappyQEC/Tiling/Statement.lean
+BYTE-IDENT HappyQEC/VonNeumann.lean
+DIFF HappyQEC.lean
+summary {'BYTE-IDENT': 117, 'CODE-IDENT(comments differ)': 19, 'DIFF': 1, 'ABSENT': 7} total 144

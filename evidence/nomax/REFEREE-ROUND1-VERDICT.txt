@@ -1,0 +1,63 @@
+VERDICT: NO GAP
+
+Files read (sha256 confirmed with `sha256sum`, matching review/round1/SHA256SUMS):
+- 11b6e1a3928611d8b00740cbc431c02152479e71092b4a620b9e14be8f3ee77e  STATEMENT.md
+- 86690eac8eb6eec267f0b6f59f42876d11278b75bff2a3e777e29605ffb63d36  PROOF.md
+
+Referee: independent cold read, 2026-11-27. Only STATEMENT.md, PROOF.md and SHA256SUMS were opened. I checked every step by hand, citations from my own knowledge of the standard sources (BH I.7.19, BH II.1.4(2), Thomassen 1992's theta-graph lemma, Coxeter's flag-transitivity of [6,4]). I did not open the two "cross-check" literature items (Bartholdi–Ceccherini-Silberstein Table 1, Davis 4.2.1/4.7.2), because the proof does not use them.
+
+## Per-part verdict
+
+- A1: OK. (i) M_e is the line through c and mid e, which contains the side [c, mid e] of a characteristic triangle, so σ_e is a conjugate of a generating reflection. (ii) In a regular hexagon the axis through an edge midpoint leaves through the midpoint of the opposite edge at a right angle. The pieces join at angle π and have fixed positive length, so their union is the whole line. (iii) Each open piece lies in the open tile (opposite sides lie on distinct lines), so walls meet the skeleton only at midpoints they cross perpendicularly. Relative interiors of edges are disjoint, so a wall meeting the relative interior of f is M_f. Local finiteness (at most 3 walls per tile) is correct.
+- A2: OK. Each kite has angles π/2 (at x), π/2, π/2 (at the midpoints) and π/3 (at c). Two right angles meet at each mid e_i, so the outer sides are straight segments of the M_{e_i}. The union is a simple quadrilateral with angles π/3, hence convex, hence the intersection of its side half-planes (F2), and that is K_x. The only vertex of T in it is x. (The step "simple polygon with all angles < π is convex" is standard but not stated; see Minor 2.)
+- A3: OK. (≥): an edge meets only its own wall and crosses it, so sides change only there, and each separating wall needs a distinct path edge. (≤): induction on N, using y ∉ K_x. N is finite because separating walls meet the compact segment [x, y]. The case N = 0 gives y ∈ K_x, so y = x.
+- A4: OK. The direct consequence of A3 with A1(iii) holds, and bipartiteness follows.
+- A5: OK. Opposite edges at v lie on one line ℓ, since two right angles make π. M and M′ are perpendicular to ℓ at distinct points, so they are disjoint (F2). The side bookkeeping is correct: U lies on v's side of M′, so U ∩ U′ = ∅.
+- A6: OK. Two opposite pairs; at most one per pair descends (A5); every neighbour moves by exactly ±1 (A4).
+- B1: OK. I re-derived the incidence counts and the algebra: L/2 + V_int − 2F = 1 and 6F = Σ i_D + 4V_int give 3L − 2Σ i_D − 2V_int = 6. Sanity checks: one hexagon gives 6·1 = 6; two hexagons sharing an edge give 8 − 2 = 6. The remark i_D ∈ {1, 2, 3} is correct (justification compressed; see Minor 3).
+- B2: OK.
+  - Choice of a, b and P: P ∩ B = {a, b} is justified by the tiling intersection property. a and b lie on ∂B, and a ≠ b.
+  - θ-curve: int B is open, connected, closed in H² ∖ θ, and its frontier is Q₁ ∪ Q₂, so it is exactly the face bounded by Q₁ ∪ Q₂. The bounded one of the other two faces gives D, a closed disc and a union of tiles disjoint from int B.
+  - Q-interior vertices: locally the two sectors cut out by Q belong to the two distinct faces whose closure contains x. These are int B and D's face. So i_D = 4 − i_B ≥ 2. This is exactly where the hypothesis i_B ≤ 2 enters.
+  - P-interior vertices: two consecutive vertices with i_D = 1 share their unique tile, because the boundary edge between them lies in exactly one tile of D. Three in a row would give four consecutive sides of one hexagon, which a path of length 2 shortcuts. This contradicts that γ is a geodesic.
+  - Run bound: blocks of three sum to ≤ 1; with n = 3k + ρ the sum is ≤ k + ρ ≤ k + (ρ + 4)/3 because ρ ≤ 2; and (n + 4)/3 = (p + 3)/3.
+  - Final inequality: 6 ≤ 2 + (p + 3)/3 − (q − 1) gives q ≤ p/3 − 2 < p. I checked this. The case p = 1 (n = 0) is covered uniformly.
+  - Conclusion d_B = d_T: correct.
+- C1: OK. The recipe counts at an old boundary vertex are k + 1 + (2 − k) + 1 = 4, in cyclic order. A new vertex lies in 2 ring tiles exactly when it is the outer end of a radial edge (the six vertices of each ring hexagon are distinct). The ring is a cyclic chain of discs glued along boundary arcs; its inner boundary is a copy of ∂X_r. So X_{r+1} is a disc. The argument is terse; see Minor 5.
+- C2: OK. The development is well defined. An isometry from a regular hexagon to a tile is fixed by an oriented edge, or by a vertex plus an edge at it. E_i gets the same target tile from both ends: the tile across ι_r(u_i u_{i+1}) from the image of the old hexagon on that edge. The radial-edge gluings agree: E_{i−1}'s radial edge at u_i goes to the edge its image tile shares with the next tile at ι(u_i), and that next tile is V_i's or E_i's target. Local isomorphism holds at old and new vertices. Injectivity is not claimed here, correctly.
+- C3: OK. ι_r is a local isometry onto convex sectors (angles π/2, π, 2π), so ι_r ∘ (an X_r-geodesic) is a local geodesic in H². F4 (BH I.7.19, connected and finitely many shapes) gives the X_r-geodesic. By BH II.1.4(2), a local geodesic in a CAT(0) space is a geodesic. Hence ι_r preserves distances. The local-ball claim needs BH I.7.39, which is not cited; see Minor 6.
+- C4: OK. Induction: injectivity of ι_r gives the tile counts at vertices, so the new tiles of B_{r+1} are exactly the 4 − k(u_i) tiles at the boundary images, which are the images of the ring tiles. There is no circularity: C3 for r + 1 uses only C1 and C2 for r + 1. The identification of interior corners (item 5) with images of non-boundary vertices, and of boundary corners with ∂B_r carrying ≤ 2 tiles, holds.
+- D: OK. B2 applies to B_r by C4, so d_r = d_T on the vertices of B_r. A6 gives two successors in T. Since v is interior, all four edges at v lie in Γ_r. So d_r(u, w) = d_r(u, v) + 1 for at least two neighbours w.
+- Statement fidelity: OK.
+  - The Theorem (any vertex u ≠ v, at least two strict successors) implies `NoInteriorMax r` exactly as defined in STATEMENT items 2 and 4–6. A boundary corner is never interior, so u ≠ v.
+  - The mosaic is B_r of item 2. d_r is distance in Γ_r, i.e. inside the mosaic. "Interior" uses item 5's definition (all four T-tiles in B_r), and C4 matches it to the topological interior.
+  - The case r = 0 is vacuous.
+  - Recipe form (3) ≅ geometric form (2) is proved in C4, for the recipe as worded in STATEMENT item 3.
+
+## Gaps
+
+None found.
+
+## Minor issues (wording or omitted routine detail; no new mathematics needed)
+
+1. A1(i): "so σ_e is one of the generating reflections of [6,4] (F1), up to conjugacy by flag-transitivity" is muddled. The intended statement: by flag-transitivity, (c, mid e, an endpoint of e) is a characteristic triangle, i.e. the image g·Δ₀ of the fixed one, so σ_e = g s g⁻¹ for a generator s, which is a symmetry.
+2. A2: "So K is a convex quadrilateral" needs one sentence: K is a simple closed polygon (four kites fitted around x with angles summing to 2π), and a simple polygon in H² with all interior angles < π is convex.
+3. B1: three routine topological facts are asserted rather than argued:
+   - a vertex not on ∂D is a topological interior point of D (invariance of domain), so its four tiles are in D;
+   - an edge of D lies in one tile of D iff it is on ∂D;
+   - in the remark after B1, an edge at x that is not a boundary edge has both adjacent tiles in D or neither, so the D-tiles at x form one sector, giving i_D ∈ {1, 2, 3}.
+4. B2: "The interior of B is connected, disjoint from these arcs, and its boundary lies in them, so it is the face bounded by Q₁ ∪ Q₂" compresses a clopen-in-the-face argument. Also, F3 is stated for the plane; the proof should say H² ≅ ℝ². The step "near x the only arc is Q, with int B on one side and the face of D on the other" should say why the two local sectors lie in two distinct faces: each of the two faces whose frontier contains x must meet a small disc at x.
+5. C1:
+   - The induction hypothesis should state explicitly that the k(u_i) old hexagons at u_i form a sector whose two extreme edges are the boundary edges u_{i−1}u_i and u_i u_{i+1}. This is used when E_{i−1} and E_i are placed.
+   - "An annulus whose inner boundary circle is glued to ∂X_r" deserves a line on why the cyclic chain is an annulus and not, say, a Möbius band. Radial edges are glued inner end to inner end, and each vertex tile's two radial edges meet only at u_i.
+   - The parenthetical about the instrument check is evidence, not proof, and is correctly labelled so.
+6. C2 and C3:
+   - C2: "in the same cyclic order" should fix the direction: the first remaining tile is the one across ι_r(u_{i−1}u_i).
+   - C3 uses local isometry across interior edges, which follows from local isomorphism at the edge's endpoints but is not stated.
+   - "a small ball of X_r is a sector of angle …" is the ε(x)-neighbourhood theorem for M_κ-complexes with finitely many shapes (BH I.7.39), not cited. The radius has to be below ε(x).
+   - F4 needs connectedness for the intrinsic metric to be finite. C3 does supply it ("connected by C1").
+7. Not verified (not used by the proof): the cross-check claims in Part A (Bartholdi–Ceccherini-Silberstein Table 1; Davis Thm 6.4.3, Lemma 4.2.1(iv), Lemma 4.7.2; the Coxeter presentation with m = 3 and m = ∞). These are outside the logical chain. The same goes for:
+   - STATEMENT item 3's assertion that the recipe equals `vertex_tiling` in tools/wall3_rt.py and Lean `HappyQEC.Tiling.patch r`;
+   - the file:line anchors (growth.tex, AdSCFT24.tex, PRIOR-ART.md, REPORT.md).
+
+   I was barred from reading those files. Whether the Lean or Python patch agrees with the recipe as worded in item 3 is a separate check.

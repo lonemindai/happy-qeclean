@@ -1,0 +1,7 @@
+== unbroken copy
+$ count_bars.py 5  -> exit 0
+theorems 143; standard three or fewer 143; problems 0
+== broken copy: sorryAx added to one axiom line
+$ count_bars.py 5  -> exit 1
+HappyQEC.Tile.mulVec_opOfMask: [Classical.choice, Quot.sound, propext, sorryAx] EXTRA ['sorryAx']
+theorems 143; standard three or fewer 142; problems 1

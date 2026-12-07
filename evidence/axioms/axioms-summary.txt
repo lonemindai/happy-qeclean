@@ -1,0 +1,46 @@
+axiom logs: ['repo-v1.1/evidence/axioms/axioms-happy-core.log', 'repo-v1.1/evidence/axioms/axioms-happy-mk.log', 'repo-v1.1/evidence/axioms/axioms-nomax.log', 'repo-v1.1/evidence/vn/AxiomsVN.log']
+declarations with an axiom line: 219
+union of axioms used: ['Classical.choice', 'Quot.sound', 'propext']
+paper \decl names (distinct): 137 with an axiom line: 96
+without an axiom line (definitions, or lemmas not in the #print axioms lists):
+   HappyQEC.Boundary.chunks_all
+   HappyQEC.Boundary.happyGroup
+   HappyQEC.Boundary.negFlags
+   HappyQEC.Boundary.psiH_zero_eq
+   HappyQEC.Boundary.trueGens_comm
+   HappyQEC.Boundary.vecH_mem_codespace
+   HappyQEC.Family.IsPerfectStab
+   HappyQEC.Greedy.Net.absorbable
+   HappyQEC.HappyState.MaskOK
+   HappyQEC.HappyState.psiH
+   HappyQEC.HappyState.role_spec
+   HappyQEC.MinCut.IsMinCut
+   HappyQEC.Spectral.vnEntropy
+   HappyQEC.TN.W
+   HappyQEC.TN.W_W
+   HappyQEC.TN.W_emb_prodTensor
+   HappyQEC.TN.contract
+   HappyQEC.TN.fixes_foldRows
+   HappyQEC.Tile.Perfect
+   HappyQEC.Tile.PerfectC
+   HappyQEC.Tile.T513
+   HappyQEC.Tile.perfectB_iff
+   HappyQEC.Tile.perfectC_of_perfect
+   HappyQEC.Tile.perfectC_smul
+   HappyQEC.Tiling.HappyRTAllRadii
+   HappyQEC.Tiling.NoInteriorMax
+   HappyQEC.Tiling.bdyGroup
+   HappyQEC.Tiling.happyRTAllRadii_iff
+   HappyQEC.Tiling.patch
+   HappyQEC.Tiling.vpatch
+   HappyQEC.VonNeumann.vnEntropy_reducedState'
+   HappyQEC.checkMatrix_map_elemOfMask
+   HappyQEC.commute_iff_sympB
+   HappyQEC.pairwise_commute_of_allCommuteB
+   HappyQEC.presentation
+   HappyQEC.regionSet
+   HappyQEC.rowMask_opOfMask
+   HappyQEC.rowsLinearIndependent_of_check
+   HappyQEC.stabEntropy
+   HappyQEC.vecOf_eq_chainOfMask
+   HappyQEC.zeroColsMat_map_elemOfMask

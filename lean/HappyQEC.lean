@@ -1,4 +1,4 @@
--- HappyQEC: the HaPPY [[5,1,3]] tensor network on top of QECLean (pinned v0.2.0).
+-- HappyQEC v1.1: union of every delivered HaPPY module (orders 288f7234, 5b4fd229, aa67a1c7-r2, bf4d88d6-r4, 40aeb8dc-a, 40aeb8dc-b, wall3-nomax)
 import HappyQEC.Bitmask
 import HappyQEC.Rank
 import HappyQEC.Entropy
@@ -13,3 +13,33 @@ import HappyQEC.Tile
 import HappyQEC.Support
 import HappyQEC.F2Bridge
 import HappyQEC.Network
+import HappyQEC.TN
+import HappyQEC.HappyState
+import HappyQEC.Boundary
+import HappyQEC.Spectral
+import HappyQEC.Family
+import HappyQEC.Codespace
+import HappyQEC.Pure
+import HappyQEC.PartialTrace
+import HappyQEC.StabProjector
+import HappyQEC.VonNeumann
+import HappyQEC.HappyVN
+import HappyQEC.Greedy
+import HappyQEC.GreedyLits
+import HappyQEC.GreedyHappy
+import HappyQEC.GreedyAll
+import HappyQEC.GreedyNeg
+import HappyQEC.Pushing
+import HappyQEC.TilePush
+import HappyQEC.NetPush
+import HappyQEC.PushCount
+import HappyQEC.Tiling.Patch
+import HappyQEC.Tiling.Partition
+import HappyQEC.Tiling.Order
+import HappyQEC.Tiling.Statement
+import HappyQEC.Tiling.InstrumentMatch
+import HappyQEC.Tiling.Corner
+import HappyQEC.Tiling.NoMax
+import HappyQEC.Tiling.NoMaxSmall1
+import HappyQEC.Tiling.NoMaxLemmas1
+import HappyQEC.Tiling.NegControlNoMax

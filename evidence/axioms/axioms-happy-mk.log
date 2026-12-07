@@ -1,0 +1,157 @@
+2026-11-27T18:11:51-06:00
+TREE /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk FILE /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/AxiomsInventory.lean
+'HappyQEC.Tile.mulVec_opOfMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.rt_all_contiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.happy_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.legs_partition' does not depend on any axioms
+'HappyQEC.tileRows_layout' depends on axioms: [propext]
+'HappyQEC.contracted_from_tiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tile.T513_is_stabilizer_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tile.T513_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tile.T513_perfectC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tile.tile_matches_fiveQubit' depends on axioms: [propext]
+'HappyQEC.Tile.tile_code_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tile.Bell3_not_perfect' depends on axioms: [propext]
+'HappyQEC.card_regionSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.card_regionSet_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.stabEntropy_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.regionSet_eq_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.stabEntropy_eq_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.rank_of_certRankB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.stabEntropy_any_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.stabEntropy_boundary_any_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.stabEntropy_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.sympImage_lagrangian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.MinCut.paths_le_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.MinCut.cutCertOK_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.regionOK_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Boundary.happyGroup_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.TN.contract_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.TN.contract_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.HappyState.maskOK_fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.HappyState.mulVec_opOfMask_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Boundary.certs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Boundary.psiH_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Boundary.vecH_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Boundary.trueGens_no_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Boundary.happy_rt_contracted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.finrank_codespace_mul_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Pure.card_elems_happyGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Pure.happy_codespace_dim_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Pure.happy_state_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Spectral.vnEntropy_eq_stabEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Spectral.vnEntropy_of_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Family.rt_one_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Family.stabEntropy_one_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.trace_ptrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.ptrace_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.ptrace_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.ptrace_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.ptrace_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.ptrace_pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PartialTrace.restrict_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.StabProjector.pureDensity_eq_stabilizerSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.VonNeumann.vnEntropy_reducedState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.VonNeumann.vnEntropy_reducedState'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.VonNeumann.ptrace_stabProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.VonNeumann.regionSum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.HappyVN.happy_rt_vonNeumann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.HappyVN.happy_rt_vonNeumann_mincut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.HappyVN.happy_vn_off_by_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.HappyVN.happy_vn_wrong_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.happyRTAt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.step_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.patch_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.bLen_rec' depends on axioms: [propext, Quot.sound]
+'HappyQEC.Tiling.bLen_values' does not depend on any axioms
+'HappyQEC.Tiling.patch_bnd_k' depends on axioms: [propext, Quot.sound]
+'HappyQEC.Tiling.patch_succ_extends' depends on axioms: [propext, Quot.sound]
+'HappyQEC.Tiling.legsPartition_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.legsPartition_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.earlierCount_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.tilesOK_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.patch_1_eq_instrument' depends on axioms: [propext]
+'HappyQEC.Tiling.patch_2_eq_instrument' depends on axioms: [propext]
+'HappyQEC.Tiling.patch_3_eq_instrument' depends on axioms: [propext]
+'HappyQEC.Tiling.patch_one_matches_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Pushing.sympOrthogonal_sympImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Pushing.sympOrthogonal_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Pushing.push_iff_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Pushing.push_iff_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Pushing.trivial_iff_allPush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Pushing.trivial_iff_stabEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Pushing.trivial_iff_reducedState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Pushing.perfect_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Pushing.perfect_iff_reducedState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Pushing.perfect_iff_vnEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Pushing.perfect_push_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Pushing.perfect_iff_allPush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.TilePush.card_elems_tileGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.TilePush.vecT513_mem_codespace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.TilePush.tile_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.TilePush.tile_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.TilePush.tile_push_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.TilePush.tile_reducedState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.TilePush.tile_vnEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.NetPush.net_push_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.NetPush.net_push_stab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.NetPush.net_allPush_iff_mincut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.NetPush.net_isometry_iff_mincut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.NetPush.net_isometric_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.NetPush.net_short_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.NetPush.net_long_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.NetPush.card_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PushCount.net_push_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PushCount.card_pushSpace_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PushCount.pushSpace_eq_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.PushCount.mem_pushSpace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.NetPush.cutVal_isMinCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Greedy.Net.step_wf' depends on axioms: [propext, Quot.sound]
+'HappyQEC.Greedy.Net.greedy_reach' depends on axioms: [propext, Quot.sound]
+'HappyQEC.Greedy.Net.greedy_stuck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Greedy.Net.stuck_unique' depends on axioms: [propext, Quot.sound]
+'HappyQEC.Greedy.Net.greedy_eq_of_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Greedy.Net.greedy_least' depends on axioms: [propext, Quot.sound]
+'HappyQEC.Greedy.Net.greedy_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Greedy.Net.cut_separates' depends on axioms: [propext]
+'HappyQEC.Greedy.Net.cutSize_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Greedy.Net.greedy_cut_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.GreedyHappy.happyNet_internal'' does not depend on any axioms
+'HappyQEC.GreedyHappy.happyNet_bdy'' does not depend on any axioms
+'HappyQEC.GreedyHappy.cut_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.GreedyHappy.greedyOK_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.GreedyHappy.greedy_eq_mincut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.GreedyHappy.greedy_partition_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.GreedyHappy.greedy_any_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.GreedyHappy.greedy_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.GreedyHappy.greedy_rows' depends on axioms: [propext]
+'HappyQEC.GreedyHappy.strict_not_mincut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.GreedyHappy.strict_count' depends on axioms: [propext]
+'HappyQEC.GreedyHappy.strictBad_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.legsPartition_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.legsPartition_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "lean /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/AxiomsInventory.lean"
+	User time (seconds): 2.56
+	System time (seconds): 2.50
+	Percent of CPU this job got: 88%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:05.76
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6801256
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1723
+	Minor (reclaiming a frame) page faults: 206585
+	Voluntary context switches: 5242
+	Involuntary context switches: 250
+	Swaps: 0
+	File system inputs: 370880
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+EXIT=0
+2026-11-27T18:11:56-06:00

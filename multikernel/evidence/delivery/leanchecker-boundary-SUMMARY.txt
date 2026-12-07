@@ -1,0 +1,16 @@
+leanchecker HappyQEC.Boundary.Base rc=0 ok_lines=1 wall=13s maxrss_kb=6418152 at=2026-11-27T19:59:58-06:00
+leanchecker HappyQEC.Boundary.Certs rc=0 ok_lines=1 wall=208s maxrss_kb=6669132 at=2026-11-27T20:03:26-06:00
+leanchecker HappyQEC.Boundary.Chunks0 rc=0 ok_lines=1 wall=588s maxrss_kb=7241084 at=2026-11-27T20:13:14-06:00
+leanchecker HappyQEC.Boundary.Chunks1 rc=0 ok_lines=1 wall=866s maxrss_kb=7241656 at=2026-11-27T20:27:40-06:00
+leanchecker HappyQEC.Boundary.Chunks2 rc=0 ok_lines=1 wall=926s maxrss_kb=6786212 at=2026-11-27T20:43:06-06:00
+leanchecker HappyQEC.Boundary.Chunks3 rc=0 ok_lines=1 wall=978s maxrss_kb=7140260 at=2026-11-27T20:59:24-06:00
+leanchecker HappyQEC.Boundary.Chunks4 rc=0 ok_lines=1 wall=1037s maxrss_kb=5642680 at=2026-11-27T21:16:41-06:00
+leanchecker HappyQEC.Boundary.Chunks5 rc=0 ok_lines=1 wall=649s maxrss_kb=6297112 at=2026-11-27T21:27:30-06:00
+leanchecker HappyQEC.Boundary.Chunks6 rc=0 ok_lines=1 wall=895s maxrss_kb=6133816 at=2026-11-27T21:42:25-06:00
+leanchecker HappyQEC.Boundary.Chunks7 rc=0 ok_lines=1 wall=1527s maxrss_kb=7249252 at=2026-11-27T22:07:52-06:00
+replay-one HappyQEC.Boundary.Base rc=0 ok_lines=1 wall=121s maxrss_kb=7128232 at=2026-11-27T22:09:53-06:00
+replay-one HappyQEC.Boundary.Certs rc=0 ok_lines=1 wall=394s maxrss_kb=7653140 at=2026-11-27T22:16:27-06:00
+replay-one HappyQEC.Boundary rc=0 ok_lines=1 wall=327s maxrss_kb=6590340 at=2026-11-28T04:43:20-06:00
+replay-one HappyQEC.Boundary.Chunks0 rc=0 ok_lines=1 wall=1075s maxrss_kb=8466872 at=2026-11-28T12:21:19-06:00
+replay-one HappyQEC.Boundary.Chunks1 rc=0 ok_lines=1 wall=2222s maxrss_kb=8829132 at=2026-11-28T12:58:21-06:00
+replay-one HappyQEC.Boundary.Chunks2 rc=0 ok_lines=1 wall=1051s maxrss_kb=6490788 at=2026-11-28T13:15:52-06:00

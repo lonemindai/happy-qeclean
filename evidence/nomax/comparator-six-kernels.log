@@ -1,0 +1,333 @@
+# multikernel-check 2026-11-27T12:49:30-06:00
+# project /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-wall3-nomax/lean/mk
+# config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-wall3-nomax/lean/mk/comparator-wall3.json sha256 130e55b47ed55266606a0154dc8aab064dcba516b8f6c0e8e43c7a7d3aa5ba57
+# toolchain leanprover--lean4---v4.36.0-rc2 (Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release))
+# cmd lake comparator --config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-wall3-nomax/lean/mk/comparator-wall3.json --paranoid --inadvisably-no-sandbox
+# memmax 9500M timeout 21600s
+12:49:30 WARNING: Sandbox disabled, this run is not trustworthy.
+12:49:31 Resolving dependencies
+12:49:31 Building Challenge.Wall3
+12:49:32 ⚠ [1053/1199] Replayed HappyQEC.Tiling.Patch
+12:49:32 warning: HappyQEC/Tiling/Patch.lean: imports `Mathlib.Data.List.Rotate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:32 ⚠ [1054/1199] Ran HappyQEC.Tiling.Patch:irArts
+12:49:32 warning: HappyQEC/Tiling/Patch.lean: imports `Mathlib.Data.List.Rotate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 ⚠ [1433/1475] Replayed HappyQEC.Tiling.Partition
+12:49:33 warning: HappyQEC/Tiling/Partition.lean: imports `Mathlib.Algebra.Group.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 warning: HappyQEC/Tiling/Partition.lean: imports `Mathlib.Data.Multiset.AddSub` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 warning: HappyQEC/Tiling/Partition.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 warning: HappyQEC/Tiling/Partition.lean: imports `Mathlib.Algebra.Order.Group.Multiset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 ⚠ [1434/1475] Ran HappyQEC.Tiling.Partition:irArts
+12:49:33 warning: HappyQEC/Tiling/Partition.lean: imports `Mathlib.Algebra.Group.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 warning: HappyQEC/Tiling/Partition.lean: imports `Mathlib.Data.Multiset.AddSub` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 warning: HappyQEC/Tiling/Partition.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 warning: HappyQEC/Tiling/Partition.lean: imports `Mathlib.Algebra.Order.Group.Multiset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 ⚠ [1495/1715] Replayed HappyQEC.Tiling.Order
+12:49:33 warning: HappyQEC/Tiling/Order.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 warning: HappyQEC/Tiling/Order.lean: imports `Mathlib.Data.Finset.Range` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 ⚠ [1496/1715] Ran HappyQEC.Tiling.Order:irArts
+12:49:33 warning: HappyQEC/Tiling/Order.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 warning: HappyQEC/Tiling/Order.lean: imports `Mathlib.Data.Finset.Range` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 ⚠ [1803/2007] Replayed HappyQEC.Tiling.Corner
+12:49:33 warning: HappyQEC/Tiling/Corner.lean: imports `Mathlib.Data.Nat.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 warning: HappyQEC/Tiling/Corner.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 warning: HappyQEC/Tiling/Corner.lean: imports `Mathlib.Data.List.Chain` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 warning: HappyQEC/Tiling/Corner.lean: imports `Mathlib.Data.List.GetD` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 warning: HappyQEC/Tiling/Corner.lean:303:31: Unused tactic linter: `exact lt_of_lt_of_le h1 (hg _)` does not change the goal.
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:33 warning: HappyQEC/Tiling/Corner.lean:305:14: Unused tactic linter: `(apply ne_of_gt; exact lt_of_lt_of_le h1 (hg _))` does not change the goal.
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:33 warning: HappyQEC/Tiling/Corner.lean:306:14: Unused tactic linter: `exact h01` does not change the goal.
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:33 warning: HappyQEC/Tiling/Corner.lean:307:14: Unused tactic linter: `exact h01.symm` does not change the goal.
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:33 warning: HappyQEC/Tiling/Corner.lean:317:30: Unused tactic linter: `(apply wne) <;> omega` does not change the goal.
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:33 warning: HappyQEC/Tiling/Corner.lean:320:31: Unused tactic linter: `exact lt_of_lt_of_le h0 (hg _)` does not change the goal.
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:33 warning: HappyQEC/Tiling/Corner.lean:321:31: Unused tactic linter: `exact lt_of_lt_of_le h1 (hg _)` does not change the goal.
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:33 warning: HappyQEC/Tiling/Corner.lean:322:14: Unused tactic linter: `exact h01` does not change the goal.
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:33 warning: HappyQEC/Tiling/Corner.lean:336:30: Unused tactic linter: `(apply wne) <;> omega` does not change the goal.
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:33 warning: HappyQEC/Tiling/Corner.lean:339:31: Unused tactic linter: `exact lt_of_lt_of_le h0 (hg _)` does not change the goal.
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:33 warning: HappyQEC/Tiling/Corner.lean:340:31: Unused tactic linter: `exact lt_of_lt_of_le h1 (hg _)` does not change the goal.
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:33 warning: HappyQEC/Tiling/Corner.lean:341:14: Unused tactic linter: `exact h01` does not change the goal.
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:33 warning: HappyQEC/Tiling/Corner.lean:305:31: this tactic is never executed
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+12:49:33 warning: HappyQEC/Tiling/Corner.lean:317:44: this tactic is never executed
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+12:49:33 warning: HappyQEC/Tiling/Corner.lean:336:44: this tactic is never executed
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+12:49:33 ⚠ [1804/2007] Ran HappyQEC.Tiling.Corner:irArts
+12:49:33 warning: HappyQEC/Tiling/Corner.lean: imports `Mathlib.Data.Nat.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 warning: HappyQEC/Tiling/Corner.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 warning: HappyQEC/Tiling/Corner.lean: imports `Mathlib.Data.List.Chain` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 warning: HappyQEC/Tiling/Corner.lean: imports `Mathlib.Data.List.GetD` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 ⚠ [2212/2221] Replayed HappyQEC.Tiling.NoMax
+12:49:33 warning: HappyQEC/Tiling/NoMax.lean: imports `Mathlib.Combinatorics.SimpleGraph.Metric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 warning: HappyQEC/Tiling/NoMax.lean:239:36: This simp argument is unused:
+12:49:33   decide_eq_true_eq
+12:49:33 
+12:49:33 Hint: Omit it from the simp argument list.
+12:49:33   [apply] simp only [List.contains_iff_mem]
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+12:49:33 ⚠ [2213/2221] Ran HappyQEC.Tiling.NoMax:irArts
+12:49:33 warning: HappyQEC/Tiling/NoMax.lean: imports `Mathlib.Combinatorics.SimpleGraph.Metric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:33 ⚠ [2216/2221] Replayed HappyQEC.Tiling.NoMaxLemmas1
+12:49:33 warning: HappyQEC/Tiling/NoMaxLemmas1.lean:98:61: This simp argument is unused:
+12:49:33   Bool.and_eq_false_imp
+12:49:33 
+12:49:33 Hint: Omit it from the simp argument list.
+12:49:33   [apply] simp only [hv4, beq_self_eq_true, Bool.not_true, Bool.false_or, List.all_eq_true, Bool.or_eq_true,
+12:49:33     Bool.not_eq_eq_eq_not, Bool.not_true, decide_eq_true_eq] at this
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+12:49:33 warning: HappyQEC/Tiling/NoMaxLemmas1.lean:99:6: This simp argument is unused:
+12:49:33   decide_eq_true_eq
+12:49:33 
+12:49:33 Hint: Omit it from the simp argument list.
+12:49:33   [apply] simp only [hv4, beq_self_eq_true, Bool.not_true, Bool.false_or, List.all_eq_true, Bool.or_eq_true,
+12:49:33     Bool.not_eq_eq_eq_not, Bool.not_true, Bool.and_eq_false_imp] at this
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+12:49:33 warning: HappyQEC/Tiling/NoMaxLemmas1.lean:101:15: This simp argument is unused:
+12:49:33   Bool.or_eq_true
+12:49:33 
+12:49:33 Hint: Omit it from the simp argument list.
+12:49:33   [apply] simp only [beq_iff_eq, Bool.not_eq_eq_eq_not, Bool.not_true, decide_eq_false_iff_not] at h2
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+12:49:33 warning: HappyQEC/Tiling/NoMaxLemmas1.lean:101:44: This simp argument is unused:
+12:49:33   Bool.not_eq_eq_eq_not
+12:49:33 
+12:49:33 Hint: Omit it from the simp argument list.
+12:49:33   [apply] simp only [Bool.or_eq_true, beq_iff_eq, Bool.not_true, decide_eq_false_iff_not] at h2
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+12:49:33 warning: HappyQEC/Tiling/NoMaxLemmas1.lean:101:67: This simp argument is unused:
+12:49:33   Bool.not_true
+12:49:33 
+12:49:33 Hint: Omit it from the simp argument list.
+12:49:33   [apply] simp only [Bool.or_eq_true, beq_iff_eq, Bool.not_eq_eq_eq_not, decide_eq_false_iff_not] at h2
+12:49:33 
+12:49:33 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+12:49:33 ⚠ [2220/2221] Replayed Challenge.Wall3
+12:49:33 warning: Challenge/Wall3.lean:15:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:24:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:33:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:42:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:52:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:62:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:72:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:82:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:94:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:107:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:118:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:131:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:140:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:152:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:162:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:172:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:181:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:195:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:205:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:214:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:223:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:235:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:247:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:258:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:267:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:277:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:288:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:298:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:308:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:318:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:329:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:340:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:354:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:373:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:387:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:401:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:412:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:422:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:432:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:442:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:452:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:462:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:472:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:482:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:492:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:502:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:512:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:522:8: declaration uses `sorry`
+12:49:33 warning: Challenge/Wall3.lean:532:8: declaration uses `sorry`
+12:49:33 Build completed successfully (2221 jobs).
+12:49:35 Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HappyChallenge.Wall3.HappyQEC.Tiling.mod_ne_of_lt, HappyChallenge.Wall3.HappyQEC.Tiling.wc_lt, HappyChallenge.Wall3.HappyQEC.Tiling.wc_ge, HappyChallenge.Wall3.HappyQEC.Tiling.ringCorners_length, HappyChallenge.Wall3.HappyQEC.Tiling.outerOf_ringOf_length, HappyChallenge.Wall3.HappyQEC.Tiling.cornerL_cons_cons, HappyChallenge.Wall3.HappyQEC.Tiling.cornerL_cons, HappyChallenge.Wall3.HappyQEC.Tiling.outer_corners, HappyChallenge.Wall3.HappyQEC.Tiling.inward_corners, HappyChallenge.Wall3.HappyQEC.Tiling.ringCorners_head, HappyChallenge.Wall3.HappyQEC.Tiling.ring_chain, HappyChallenge.Wall3.HappyQEC.Tiling.wne, HappyChallenge.Wall3.HappyQEC.Tiling.ring_shape, HappyChallenge.Wall3.HappyQEC.Tiling.cornerL_append_left, HappyChallenge.Wall3.HappyQEC.Tiling.cornerL_append_right, HappyChallenge.Wall3.HappyQEC.Tiling.succ_mod_ne, HappyChallenge.Wall3.HappyQEC.Tiling.radial_all, HappyChallenge.Wall3.HappyQEC.Tiling.tied_step, HappyChallenge.Wall3.HappyQEC.Tiling.tied_zero, HappyChallenge.Wall3.HappyQEC.Tiling.vpatch_tied, HappyChallenge.Wall3.HappyQEC.Tiling.noInteriorMax_of_lemmas, HappyChallenge.Wall3.HappyQEC.Tiling.adj_graphOf, HappyChallenge.Wall3.HappyQEC.Tiling.dist_eq_of_certOK, HappyChallenge.Wall3.HappyQEC.Tiling.VPatch.skel_eq, HappyChallenge.Wall3.HappyQEC.Tiling.nomaxOK_sound, HappyChallenge.Wall3.HappyQEC.Tiling.tilesAt_eq_zero_of_tied, HappyChallenge.Wall3.HappyQEC.Tiling.nomaxOK_1, HappyChallenge.Wall3.HappyQEC.Tiling.noInteriorMax_1, HappyChallenge.Wall3.HappyQEC.Tiling.mem_nbrsOf_of_adj, HappyChallenge.Wall3.HappyQEC.Tiling.adj_of_mem_nbrsOf, HappyChallenge.Wall3.HappyQEC.Tiling.noCommonTile_iff, HappyChallenge.Wall3.HappyQEC.Tiling.cert_endpoints, HappyChallenge.Wall3.HappyQEC.Tiling.cert_facts, HappyChallenge.Wall3.HappyQEC.Tiling.skelBipartite_of_lemmasOK, HappyChallenge.Wall3.HappyQEC.Tiling.hasOpposite_of_lemmasOK, HappyChallenge.Wall3.HappyQEC.Tiling.oppNotBothCloser_of_lemmasOK, HappyChallenge.Wall3.HappyQEC.Tiling.lemmasOK_1, HappyChallenge.Wall3.HappyQEC.Tiling.skelBipartite_1, HappyChallenge.Wall3.HappyQEC.Tiling.hasOpposite_1, HappyChallenge.Wall3.HappyQEC.Tiling.oppNotBothCloser_1, HappyChallenge.Wall3.HappyQEC.Tiling.noInteriorMax_1_via_lemmas, HappyChallenge.Wall3.HappyQEC.Tiling.ctrl4_boundary0, HappyChallenge.Wall3.HappyQEC.Tiling.ctrl4_interior2, HappyChallenge.Wall3.HappyQEC.Tiling.ctrl4_cert, HappyChallenge.Wall3.HappyQEC.Tiling.ctrl4_adj2, HappyChallenge.Wall3.HappyQEC.Tiling.ctrl4_not_noInteriorMax, HappyChallenge.Wall3.HappyQEC.Tiling.ctrl4_checker_rejects, HappyChallenge.Wall3.HappyQEC.Tiling.certs1bad_differs, HappyChallenge.Wall3.HappyQEC.Tiling.nomaxOK_1_bad, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge.Wall3
+12:49:35 Building Solution.Wall3
+12:49:36 ⚠ [1053/1285] Replayed HappyQEC.Tiling.Patch
+12:49:36 warning: HappyQEC/Tiling/Patch.lean: imports `Mathlib.Data.List.Rotate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 ⚠ [1054/1285] Ran HappyQEC.Tiling.Patch:irArts
+12:49:36 warning: HappyQEC/Tiling/Patch.lean: imports `Mathlib.Data.List.Rotate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 ⚠ [1433/1589] Replayed HappyQEC.Tiling.Partition
+12:49:36 warning: HappyQEC/Tiling/Partition.lean: imports `Mathlib.Algebra.Group.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 warning: HappyQEC/Tiling/Partition.lean: imports `Mathlib.Data.Multiset.AddSub` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 warning: HappyQEC/Tiling/Partition.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 warning: HappyQEC/Tiling/Partition.lean: imports `Mathlib.Algebra.Order.Group.Multiset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 ⚠ [1434/1589] Ran HappyQEC.Tiling.Partition:irArts
+12:49:36 warning: HappyQEC/Tiling/Partition.lean: imports `Mathlib.Algebra.Group.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 warning: HappyQEC/Tiling/Partition.lean: imports `Mathlib.Data.Multiset.AddSub` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 warning: HappyQEC/Tiling/Partition.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 warning: HappyQEC/Tiling/Partition.lean: imports `Mathlib.Algebra.Order.Group.Multiset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 ⚠ [1495/1589] Replayed HappyQEC.Tiling.Order
+12:49:36 warning: HappyQEC/Tiling/Order.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 warning: HappyQEC/Tiling/Order.lean: imports `Mathlib.Data.Finset.Range` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 ⚠ [1496/1589] Ran HappyQEC.Tiling.Order:irArts
+12:49:36 warning: HappyQEC/Tiling/Order.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 warning: HappyQEC/Tiling/Order.lean: imports `Mathlib.Data.Finset.Range` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 ⚠ [1803/1839] Replayed HappyQEC.Tiling.Corner
+12:49:36 warning: HappyQEC/Tiling/Corner.lean: imports `Mathlib.Data.Nat.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 warning: HappyQEC/Tiling/Corner.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 warning: HappyQEC/Tiling/Corner.lean: imports `Mathlib.Data.List.Chain` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 warning: HappyQEC/Tiling/Corner.lean: imports `Mathlib.Data.List.GetD` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:36 warning: HappyQEC/Tiling/Corner.lean:303:31: Unused tactic linter: `exact lt_of_lt_of_le h1 (hg _)` does not change the goal.
+12:49:36 
+12:49:36 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:36 warning: HappyQEC/Tiling/Corner.lean:305:14: Unused tactic linter: `(apply ne_of_gt; exact lt_of_lt_of_le h1 (hg _))` does not change the goal.
+12:49:36 
+12:49:36 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:36 warning: HappyQEC/Tiling/Corner.lean:306:14: Unused tactic linter: `exact h01` does not change the goal.
+12:49:36 
+12:49:36 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:36 warning: HappyQEC/Tiling/Corner.lean:307:14: Unused tactic linter: `exact h01.symm` does not change the goal.
+12:49:36 
+12:49:37 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:37 warning: HappyQEC/Tiling/Corner.lean:317:30: Unused tactic linter: `(apply wne) <;> omega` does not change the goal.
+12:49:37 
+12:49:37 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:37 warning: HappyQEC/Tiling/Corner.lean:320:31: Unused tactic linter: `exact lt_of_lt_of_le h0 (hg _)` does not change the goal.
+12:49:37 
+12:49:37 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:37 warning: HappyQEC/Tiling/Corner.lean:321:31: Unused tactic linter: `exact lt_of_lt_of_le h1 (hg _)` does not change the goal.
+12:49:37 
+12:49:37 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:37 warning: HappyQEC/Tiling/Corner.lean:322:14: Unused tactic linter: `exact h01` does not change the goal.
+12:49:37 
+12:49:37 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:37 warning: HappyQEC/Tiling/Corner.lean:336:30: Unused tactic linter: `(apply wne) <;> omega` does not change the goal.
+12:49:37 
+12:49:37 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:37 warning: HappyQEC/Tiling/Corner.lean:339:31: Unused tactic linter: `exact lt_of_lt_of_le h0 (hg _)` does not change the goal.
+12:49:37 
+12:49:37 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:37 warning: HappyQEC/Tiling/Corner.lean:340:31: Unused tactic linter: `exact lt_of_lt_of_le h1 (hg _)` does not change the goal.
+12:49:37 
+12:49:37 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:37 warning: HappyQEC/Tiling/Corner.lean:341:14: Unused tactic linter: `exact h01` does not change the goal.
+12:49:37 
+12:49:37 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+12:49:37 warning: HappyQEC/Tiling/Corner.lean:305:31: this tactic is never executed
+12:49:37 
+12:49:37 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+12:49:37 warning: HappyQEC/Tiling/Corner.lean:317:44: this tactic is never executed
+12:49:37 
+12:49:37 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+12:49:37 warning: HappyQEC/Tiling/Corner.lean:336:44: this tactic is never executed
+12:49:37 
+12:49:37 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+12:49:37 ⚠ [1804/1839] Ran HappyQEC.Tiling.Corner:irArts
+12:49:37 warning: HappyQEC/Tiling/Corner.lean: imports `Mathlib.Data.Nat.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:37 warning: HappyQEC/Tiling/Corner.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:37 warning: HappyQEC/Tiling/Corner.lean: imports `Mathlib.Data.List.Chain` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:37 warning: HappyQEC/Tiling/Corner.lean: imports `Mathlib.Data.List.GetD` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:37 ⚠ [2212/2221] Replayed HappyQEC.Tiling.NoMax
+12:49:37 warning: HappyQEC/Tiling/NoMax.lean: imports `Mathlib.Combinatorics.SimpleGraph.Metric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:37 warning: HappyQEC/Tiling/NoMax.lean:239:36: This simp argument is unused:
+12:49:37   decide_eq_true_eq
+12:49:37 
+12:49:37 Hint: Omit it from the simp argument list.
+12:49:37   [apply] simp only [List.contains_iff_mem]
+12:49:37 
+12:49:37 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+12:49:37 ⚠ [2213/2221] Ran HappyQEC.Tiling.NoMax:irArts
+12:49:37 warning: HappyQEC/Tiling/NoMax.lean: imports `Mathlib.Combinatorics.SimpleGraph.Metric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+12:49:37 ⚠ [2216/2221] Replayed HappyQEC.Tiling.NoMaxLemmas1
+12:49:37 warning: HappyQEC/Tiling/NoMaxLemmas1.lean:98:61: This simp argument is unused:
+12:49:37   Bool.and_eq_false_imp
+12:49:37 
+12:49:37 Hint: Omit it from the simp argument list.
+12:49:37   [apply] simp only [hv4, beq_self_eq_true, Bool.not_true, Bool.false_or, List.all_eq_true, Bool.or_eq_true,
+12:49:37     Bool.not_eq_eq_eq_not, Bool.not_true, decide_eq_true_eq] at this
+12:49:37 
+12:49:37 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+12:49:37 warning: HappyQEC/Tiling/NoMaxLemmas1.lean:99:6: This simp argument is unused:
+12:49:37   decide_eq_true_eq
+12:49:37 
+12:49:37 Hint: Omit it from the simp argument list.
+12:49:37   [apply] simp only [hv4, beq_self_eq_true, Bool.not_true, Bool.false_or, List.all_eq_true, Bool.or_eq_true,
+12:49:37     Bool.not_eq_eq_eq_not, Bool.not_true, Bool.and_eq_false_imp] at this
+12:49:37 
+12:49:37 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+12:49:37 warning: HappyQEC/Tiling/NoMaxLemmas1.lean:101:15: This simp argument is unused:
+12:49:37   Bool.or_eq_true
+12:49:37 
+12:49:37 Hint: Omit it from the simp argument list.
+12:49:37   [apply] simp only [beq_iff_eq, Bool.not_eq_eq_eq_not, Bool.not_true, decide_eq_false_iff_not] at h2
+12:49:37 
+12:49:37 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+12:49:37 warning: HappyQEC/Tiling/NoMaxLemmas1.lean:101:44: This simp argument is unused:
+12:49:37   Bool.not_eq_eq_eq_not
+12:49:37 
+12:49:37 Hint: Omit it from the simp argument list.
+12:49:37   [apply] simp only [Bool.or_eq_true, beq_iff_eq, Bool.not_true, decide_eq_false_iff_not] at h2
+12:49:37 
+12:49:37 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+12:49:37 warning: HappyQEC/Tiling/NoMaxLemmas1.lean:101:67: This simp argument is unused:
+12:49:37   Bool.not_true
+12:49:37 
+12:49:37 Hint: Omit it from the simp argument list.
+12:49:37   [apply] simp only [Bool.or_eq_true, beq_iff_eq, Bool.not_eq_eq_eq_not, decide_eq_false_iff_not] at h2
+12:49:37 
+12:49:37 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+12:49:37 Build completed successfully (2221 jobs).
+12:49:41 Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HappyChallenge.Wall3.HappyQEC.Tiling.mod_ne_of_lt, HappyChallenge.Wall3.HappyQEC.Tiling.wc_lt, HappyChallenge.Wall3.HappyQEC.Tiling.wc_ge, HappyChallenge.Wall3.HappyQEC.Tiling.ringCorners_length, HappyChallenge.Wall3.HappyQEC.Tiling.outerOf_ringOf_length, HappyChallenge.Wall3.HappyQEC.Tiling.cornerL_cons_cons, HappyChallenge.Wall3.HappyQEC.Tiling.cornerL_cons, HappyChallenge.Wall3.HappyQEC.Tiling.outer_corners, HappyChallenge.Wall3.HappyQEC.Tiling.inward_corners, HappyChallenge.Wall3.HappyQEC.Tiling.ringCorners_head, HappyChallenge.Wall3.HappyQEC.Tiling.ring_chain, HappyChallenge.Wall3.HappyQEC.Tiling.wne, HappyChallenge.Wall3.HappyQEC.Tiling.ring_shape, HappyChallenge.Wall3.HappyQEC.Tiling.cornerL_append_left, HappyChallenge.Wall3.HappyQEC.Tiling.cornerL_append_right, HappyChallenge.Wall3.HappyQEC.Tiling.succ_mod_ne, HappyChallenge.Wall3.HappyQEC.Tiling.radial_all, HappyChallenge.Wall3.HappyQEC.Tiling.tied_step, HappyChallenge.Wall3.HappyQEC.Tiling.tied_zero, HappyChallenge.Wall3.HappyQEC.Tiling.vpatch_tied, HappyChallenge.Wall3.HappyQEC.Tiling.noInteriorMax_of_lemmas, HappyChallenge.Wall3.HappyQEC.Tiling.adj_graphOf, HappyChallenge.Wall3.HappyQEC.Tiling.dist_eq_of_certOK, HappyChallenge.Wall3.HappyQEC.Tiling.VPatch.skel_eq, HappyChallenge.Wall3.HappyQEC.Tiling.nomaxOK_sound, HappyChallenge.Wall3.HappyQEC.Tiling.tilesAt_eq_zero_of_tied, HappyChallenge.Wall3.HappyQEC.Tiling.nomaxOK_1, HappyChallenge.Wall3.HappyQEC.Tiling.noInteriorMax_1, HappyChallenge.Wall3.HappyQEC.Tiling.mem_nbrsOf_of_adj, HappyChallenge.Wall3.HappyQEC.Tiling.adj_of_mem_nbrsOf, HappyChallenge.Wall3.HappyQEC.Tiling.noCommonTile_iff, HappyChallenge.Wall3.HappyQEC.Tiling.cert_endpoints, HappyChallenge.Wall3.HappyQEC.Tiling.cert_facts, HappyChallenge.Wall3.HappyQEC.Tiling.skelBipartite_of_lemmasOK, HappyChallenge.Wall3.HappyQEC.Tiling.hasOpposite_of_lemmasOK, HappyChallenge.Wall3.HappyQEC.Tiling.oppNotBothCloser_of_lemmasOK, HappyChallenge.Wall3.HappyQEC.Tiling.lemmasOK_1, HappyChallenge.Wall3.HappyQEC.Tiling.skelBipartite_1, HappyChallenge.Wall3.HappyQEC.Tiling.hasOpposite_1, HappyChallenge.Wall3.HappyQEC.Tiling.oppNotBothCloser_1, HappyChallenge.Wall3.HappyQEC.Tiling.noInteriorMax_1_via_lemmas, HappyChallenge.Wall3.HappyQEC.Tiling.ctrl4_boundary0, HappyChallenge.Wall3.HappyQEC.Tiling.ctrl4_interior2, HappyChallenge.Wall3.HappyQEC.Tiling.ctrl4_cert, HappyChallenge.Wall3.HappyQEC.Tiling.ctrl4_adj2, HappyChallenge.Wall3.HappyQEC.Tiling.ctrl4_not_noInteriorMax, HappyChallenge.Wall3.HappyQEC.Tiling.ctrl4_checker_rejects, HappyChallenge.Wall3.HappyQEC.Tiling.certs1bad_differs, HappyChallenge.Wall3.HappyQEC.Tiling.nomaxOK_1_bad, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution.Wall3
+12:49:41 Running Lean paranoid kernel on solution
+12:50:26 Lean paranoid kernel accepts the solution
+12:50:26 Running lean4lean kernel on solution
+12:51:08 [anonymous]:thmDecl HappyQEC.Tiling.nomaxOK_1._proof_1_1: lean4lean took 15593
+12:51:08 [anonymous]:thmDecl HappyQEC.Tiling.lemmasOK_1._proof_1_1: lean4lean took 15214
+12:51:08 checked 5136 declarations
+12:51:08 lean4lean kernel accepts the solution
+12:51:08 Running nanoda kernel on solution
+12:51:19 nanoda kernel accepts the solution
+12:51:19 Running con-leche kernel on solution
+12:51:20 con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+12:51:58 con-leche: accepted 5135 declarations (--verified)
+12:51:58 con-leche kernel accepts the solution
+12:51:58 Running con-ron kernel on solution
+12:51:59 con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+12:52:39 con-ron: accepted 5135 declarations (--verified)
+12:52:39 con-ron kernel accepts the solution
+12:52:39 Running Lean default kernel on solution
+12:53:09 Lean default kernel accepts the solution
+12:53:09 Your solution is okay!
+# exit 0 after 219 s, 2026-11-27T12:53:09-06:00

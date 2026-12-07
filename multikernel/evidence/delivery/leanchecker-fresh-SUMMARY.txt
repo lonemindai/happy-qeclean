@@ -1,0 +1,1 @@
+leanchecker --fresh HappyQEC.Boundary rc=124 replayed=0 wall=7612s maxrss_kb=? at=2026-11-28T17:02:49-06:00

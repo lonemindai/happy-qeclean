@@ -1,5 +1,6 @@
 \documentclass[11pt]{article}
-\usepackage[T1]{fontenc}
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.78]
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{url}
@@ -11,25 +12,37 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{definition}{Definition}
 \newcommand{\F}{\mathbb{F}_2}
+% \decl{Lean declaration}{lean/HappyQEC/File.lean:line}: a kernel-checked declaration in the
+% accompanying repository; \ev{path}: an evidence file in the accompanying repository.
+\newcommand{\decl}[2]{{\footnotesize[\path{#1}, \path{#2}]}}
+\newcommand{\ev}[1]{{\footnotesize[\path{#1}]}}
 
-\title{Exact Ryu--Takayanagi for a HaPPY Network, Machine-Checked on QECLean\\[4pt]
-\large Stabilizer contraction, a certified boundary state, and a kernel-checked min-cut formula
-for all contiguous regions of the 13-tile hexagon network}
+\title{Exact Ryu--Takayanagi with von Neumann Entropy for a HaPPY Network, Machine-Checked on QECLean\\[4pt]
+\large $S_{\mathrm{vN}}(\rho_A)=(\text{minimum cut of }A)\cdot\ln 2$ for all 1722 contiguous boundary
+regions of the 13-tile hexagon network, with stabilizer entropy as the bridge}
 \author{LoneMind AI}
-\date{}
+\date{Version 1.1.1, 6 December 2026 (version 1.1: 1 December 2026; version 1: 28 November 2026; changes in Appendix~\ref{app:changelog})}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-The HaPPY codes of Pastawski, Yoshida, Harlow and Preskill realise an exact, discrete
-Ryu--Takayanagi (RT) formula. In a network of perfect tensors, the entanglement entropy of a
-boundary region equals the number of legs cut by a minimal cut through the network. We
-formalise one complete instance of that statement, with the entropy taken to be the stabilizer
-entropy of the boundary state's stabilizer group, in Lean~4, on the definitions of the
-QECLean stabilizer-code library. The instance is the hexagon network of thirteen six-leg
-$[[5,1,3]]$ perfect tensors, with 42 boundary qubits and 18 internal edges.
-We prove four things. (i)~A stabilizer-contraction rule for arbitrary finite networks of
+We prove in Lean~4, on the definitions of the QECLean stabilizer-code library, that in one
+HaPPY network the von Neumann entropy of every contiguous boundary region equals its minimum
+cut times $\ln 2$. The network is the hexagon network of thirteen six-leg $[[5,1,3]]$ perfect
+tensors, with 42 boundary qubits and 18 internal edges. For each of its 1722 contiguous
+boundary regions $A$, the reduced state
+$\rho_A=\operatorname{tr}_{A^c}|\psi_H\rangle\langle\psi_H|/\langle\psi_H|\psi_H\rangle$ of the
+contracted boundary state $\psi_H$ has von Neumann entropy, in nats,
+$S_{\mathrm{vN}}(\rho_A)=(\text{minimum cut of }A)\cdot\ln 2$.
+This is one complete instance of the exact, discrete Ryu--Takayanagi (RT) formula that the HaPPY
+codes of Pastawski, Yoshida, Harlow and Preskill realise: entropy equals the legs cut by a minimal cut.
+The bridge is the stabilizer entropy $|A|-\log_2|S_A|$ of the boundary state's stabilizer
+group: we prove that it equals the minimum cut on every contiguous region, and that, for every
+pure stabilizer state, it equals $S_{\mathrm{vN}}(\rho_A)/\ln 2$.
+The von Neumann statement covers this one pure state and its contiguous regions only: no mixed
+states, no encoded logical qubits, no other network, and RT for every radius stays open.
+In detail, we prove five things. (i)~A stabilizer-contraction rule for arbitrary finite networks of
 integer-valued qubit tensors: a signed Pauli that fixes the product of the tile tensors, and whose $X$-part agrees on both ends of every
 internal edge and whose $Z$-part has even weight on every internal edge, restricts, with the same sign, to a Pauli that fixes the contracted state. (ii)~The
 contracted 42-qubit boundary state is nonzero, and the one-dimensional codespace of a QECLean
@@ -39,12 +52,22 @@ stabilizer entropy $|A|-\log_2|S_A|$ of that group equals the minimum cut. (iv)~
 results: a counting theorem for region subgroups of any stabilizer group, the resulting rank
 formula for the entropy, independence of the entropy from generator phases, the complement
 symmetry $S(A)=S(A^c)$ for pure stabilizer states, and RT for the one-tile family of every size,
-for codes whose stabilizer group is perfect.
-Every theorem cited here is checked by Lean's kernel, with no \texttt{sorry} and no
-\texttt{native\_decide}, and depends only on \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}. The step from stabilizer entropy to the von Neumann entropy of the reduced
-density matrix is only half formalised, and RT for HaPPY tilings of growing radius is open.
-We state both as limitations.
+for codes whose stabilizer group is perfect. (v)~New in version~1.1: for every QECLean
+stabilizer group $S$ on $n$ qubits with $|S|=2^n$, every nonzero vector $\psi$ in its codespace
+and every region $A$, the von Neumann entropy of the reduced state
+$\rho_A=\operatorname{tr}_{A^c}|\psi\rangle\langle\psi|/\langle\psi|\psi\rangle$ is
+$S(A)\ln 2$. Applied to the HaPPY boundary state, (iii) and (v) together give the von Neumann
+formula stated first, for all 1722 contiguous regions.
+Every result (i)--(v) above is checked by Lean's kernel, with no \texttt{sorry} and no
+\texttt{native\_decide}; every \texttt{\#print axioms} line in the artifact, which covers 96 of
+the 137 cited declarations, lists only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. We also report work towards HaPPY tilings of every radius: the tiling
+of radius $r$ is defined in Lean for every $r$, with structural lemmas for every $r$; the RT
+statement for every radius is written down as a Lean definition; uncertified computations find no
+counterexample in about 73 million regions at radii up to~4 and part of radius~5; and a
+curvature lemma that the HaPPY argument assumes is proved on paper for every radius, for the
+tiling as the proof describes it (tied to the Lean definition only at small radius), and in Lean
+for radius~1. RT for HaPPY tilings of every radius remains open, and we do not claim it.
 \end{abstract}
 
 \section{Introduction}
@@ -85,10 +108,22 @@ stabilizer entropy of a QECLean stabilizer group on one side and an exhaustively
 minimum cut on the other (Section~\ref{sec:rt}).
 \item Generic stabilizer-entropy results for any QECLean stabilizer group: the region-subgroup
 counting theorem, the rank formula, phase independence, complement symmetry, the spectral half
-of the identification with von Neumann entropy (for any density matrix that satisfies the
-stabilizer-projector identity, which we do not prove for the reduced state), and RT for the
+of the identification with von Neumann entropy, and RT for the
 one-tile family of every size, for codes whose stabilizer group is perfect
 (Section~\ref{sec:entropy}).
+\item \emph{New in version~1.1: the von Neumann identification for pure stabilizer states.} The
+reduced state of any nonzero codespace vector of a QECLean stabilizer group $S$ on $n$ qubits
+with $|S|=2^n$ has von Neumann entropy $S(A)\ln2$ on every region $A$. With
+contribution~3 this gives exact RT for the von Neumann entropy of all 1722 contiguous regions
+of the 13-tile network, and two consequences: operator pushing through a perfect stabilizer
+tensor, and the greedy algorithm of HaPPY computing the minimum cut on all 1722 regions
+(Sections~\ref{sec:vn} and~\ref{sec:push}).
+\item \emph{New in version~1.1: partial results towards every radius} (Section~\ref{sec:radius}).
+The radius-$r$ tiling is defined in Lean for every $r$, with structural lemmas for every $r$,
+and the RT statement for every radius is written as a Lean definition, which is not proved.
+Uncertified computations check that statement on all contiguous regions at radii 2, 3 and 4 and
+on part of radius~5. A curvature lemma that the HaPPY argument assumes is proved on paper for
+every radius and kernel-checked at radius~1.
 \item A certificate-plus-bridge method that makes these kernel computations feasible. On the
 42-generator commutation check it is about 355 times faster than QECLean's
 \texttt{decide} route on the same statement, and it finishes an independence check that the \texttt{decide} route
@@ -97,10 +132,14 @@ cannot complete on the test host (Section~\ref{sec:perf}).
 
 \paragraph{What is not claimed.} No new physics is claimed. The theorems formalised here are
 known on paper~\cite{happy,fattal}. Our RT statement is the kind of statement HaPPY's
-Theorem~2 proves on paper for connected regions, here checked exhaustively for one network. The entropy in our RT theorem is the stabilizer entropy,
-a defined quantity. We prove that any density matrix satisfying the stabilizer-projector
-identity has von Neumann entropy equal to it, but we do not prove that the reduced state of the
-boundary state satisfies that identity (Section~\ref{sec:limits}). The novelty claim is scoped
+Theorem~2 proves on paper for connected regions, here checked exhaustively for one network.
+In version~1 the entropy in our RT theorem was only the stabilizer entropy, a defined quantity.
+Version~1.1 proves that, for the HaPPY boundary state, it is the von Neumann entropy of the
+reduced density matrix divided by $\ln 2$ (Section~\ref{sec:vn}). That identification is
+known on paper~\cite{fattal}; we formalise it and claim no novelty for it
+(Section~\ref{sec:related}). RT for HaPPY tilings of every radius is \emph{not} claimed:
+Section~\ref{sec:radius} reports partial results only, and the statement for every radius is a
+Lean definition, not a theorem. The novelty claim is scoped
 in Section~\ref{sec:related} to exactly what our prior-art survey covers.
 
 \section{Background and definitions}\label{sec:background}
@@ -124,6 +163,7 @@ For a stabilizer group $S$ on $n$ qubits and a region $A\subseteq\{0,\dots,n-1\}
 $S_A=\{g\in S : g \text{ acts as } I \text{ on every qubit outside } A\}$, and
 $S(A)=|A|-\log_2|S_A|$ (in bits).
 \end{definition}
+In Lean: \decl{HappyQEC.regionSet}{lean/HappyQEC/Entropy.lean:80} and \decl{HappyQEC.stabEntropy}{lean/HappyQEC/Entropy.lean:141}.
 In Lean the definition uses \texttt{Nat.log} and truncated subtraction. Both are exact here:
 the counting theorem below makes $|S_A|$ a power of two, and for every region of our RT theorem
 the soundness proof derives $\log_2|S_A|\le|A|$ exactly.
@@ -134,22 +174,24 @@ $A$ and $A^c$ with $|A|\le|A^c|$, $T$ viewed as a map from $A$ to $A^c$ is propo
 isometry, i.e.\ its Gram matrix $T^\dagger T$ is a positive multiple of the identity.
 \end{definition}
 The integer-entry version \texttt{Perfect} has a decision procedure; the complex-entry version
-\texttt{PerfectC} uses the conjugate transpose.
+\texttt{PerfectC} uses the conjugate transpose \decl{HappyQEC.Tile.Perfect}{lean/HappyQEC/Tile.lean:46}, \decl{HappyQEC.Tile.PerfectC}{lean/HappyQEC/Tile.lean:225}.
 
 \begin{definition}[minimum cut]
 For a boundary region $A$ of the 13-tile network, join every boundary leg in $A$ to a source
 node and every boundary leg in $A^c$ to a sink node. A \emph{partition} puts each tile on the
 source side or the sink side. It cuts an internal edge or a boundary leg when the two ends lie
 on different sides. Then \texttt{IsMinCut}$(A,c)$ holds when every one of the $2^{13}$
-partitions cuts at least $c$ legs and some partition cuts exactly $c$.
+partitions cuts at least $c$ legs and some partition cuts exactly $c$
+\decl{HappyQEC.MinCut.IsMinCut}{lean/HappyQEC/MinCut.lean:79}.
 \end{definition}
 
 \paragraph{Tensors and Paulis.} In Section~\ref{sec:contract}, a tensor on a finite leg set
 $\iota$ is a function $(\iota\to\F)\to\mathbb{Z}$, and for $x,z\in\F^\iota$ the Pauli
-$Z^zX^x$ acts by $(W_{x,z}f)(a)=(-1)^{z\cdot a}f(a+x)$.
+$Z^zX^x$ acts by $(W_{x,z}f)(a)=(-1)^{z\cdot a}f(a+x)$ \decl{HappyQEC.TN.W}{lean/HappyQEC/TN.lean:50}.
 Contraction along a set $E$ of internal edges sums over one shared bit per edge. If each leg
 $l$ has a role, either boundary leg $b$ or an end of internal edge $k$, then
-$(\operatorname{contract}f)(y)=\sum_{w\in\F^E}f(\operatorname{assemble}(y,w))$.
+$(\operatorname{contract}f)(y)=\sum_{w\in\F^E}f(\operatorname{assemble}(y,w))$
+\decl{HappyQEC.TN.contract}{lean/HappyQEC/TN.lean:158}.
 
 \section{Methods: certificates, bridges and the trusted base}\label{sec:methods}
 
@@ -157,7 +199,9 @@ $(\operatorname{contract}f)(y)=\sum_{w\in\F^E}f(\operatorname{assemble}(y,w))$.
 kernel through \texttt{decide +kernel} or plain \texttt{decide}. No \texttt{native\_decide},
 \texttt{sorry}, \texttt{axiom}, \texttt{implemented\_by} or \texttt{extern} occurs in the
 project. Every
-\texttt{\#print axioms} line reports only the three standard axioms or a subset of them.
+\texttt{\#print axioms} line reports only the three standard axioms or a subset of them. The
+listings cover 96 of the 137 declarations cited in this paper; the other 41, definitions and
+lemmas, have no listing of their own \ev{evidence/axioms/axioms-summary.txt}.
 
 \paragraph{Untrusted proposers, trusted checkers.} Large searches are done outside Lean, and
 their output is a certificate that a small Boolean checker verifies inside the kernel. A wrong
@@ -167,27 +211,31 @@ kinds of certificate are used.
 \item \emph{Rank.} For a region's masked check matrix, a certificate names an independent row
 subset, checked by QECLean's own \texttt{RankCertificate}, and an XOR span certificate for the
 remaining rows. A passing check fixes mathlib's \texttt{Matrix.rank}; the Gauss--Jordan routine
-that proposes the certificates is untrusted.
+that proposes the certificates is untrusted \decl{HappyQEC.rank_of_certRankB}{lean/HappyQEC/Rank.lean:163}.
 \item \emph{Min-cut.} A certificate gives a tile partition that cuts $c$ legs, and $c$
 edge-disjoint walks from the source to the sink. Edge-disjoint walks force every partition to
 cut at least as many legs as there are walks (a Menger-type lower bound, proved for this graph
-type), so a passing certificate proves \texttt{IsMinCut}$(A,c)$.
+type), so a passing certificate proves \texttt{IsMinCut}$(A,c)$
+\decl{HappyQEC.MinCut.paths_le_cut}{lean/HappyQEC/MinCut.lean:159}, \decl{HappyQEC.MinCut.cutCertOK_sound}{lean/HappyQEC/MinCut.lean:233}.
 \item \emph{Contraction.} For each boundary generator, a certificate lists tile stabilizers
 whose ordered product, signs tracked, meets the edge conditions of
-Theorem~\ref{thm:contract} and restricts to the generator with a stated sign.
+Theorem~\ref{thm:contract} and restricts to the generator with a stated sign
+\decl{HappyQEC.HappyState.MaskOK}{lean/HappyQEC/HappyState.lean:112}, \decl{HappyQEC.Boundary.certs}{lean/HappyQEC/Boundary/Certs.lean:146}.
 \end{itemize}
 
 \paragraph{Bridges to QECLean.} The checkers work on bitmasks, natural numbers whose bits are
 the $X$ and $Z$ parts of a Pauli string. Each checker has a soundness theorem that turns
 \texttt{true} into a statement about QECLean's definitions, not about the bitmasks. The mask
-encoding is proved to be QECLean's own row layout:
-The mask parity is QECLean's commutation:
+encoding is proved to be QECLean's own row layout \decl{HappyQEC.rowMask_opOfMask}{lean/HappyQEC/Bitmask.lean:52}.
+The mask parity is QECLean's commutation \decl{HappyQEC.commute_iff_sympB}{lean/HappyQEC/Bitmask.lean:101}, \decl{HappyQEC.pairwise_commute_of_allCommuteB}{lean/HappyQEC/Bitmask.lean:114}.
 QECLean's check matrix of the mask elements, and its column-zeroed version for a region, are
-the bit matrices of the masks:
-The mask independence check gives QECLean's \texttt{rowsLinearIndependent}:
+the bit matrices of the masks \decl{HappyQEC.checkMatrix_map_elemOfMask}{lean/HappyQEC/Contracted.lean:29}, \decl{HappyQEC.zeroColsMat_map_elemOfMask}{lean/HappyQEC/RT.lean:58}.
+The mask independence check gives QECLean's \texttt{rowsLinearIndependent}
+\decl{HappyQEC.rowsLinearIndependent_of_check}{lean/HappyQEC/Contracted.lean:38}.
 QECLean's matrix of a mask is a phased, signed bit flip. The first bridge covers masks without
-$Y$ factors; the second covers all masks:
-The helper vectors equal QECLean's \texttt{F2Mask} definitions:
+$Y$ factors; the second covers all masks \decl{HappyQEC.Tile.mulVec_opOfMask}{lean/HappyQEC/Tile.lean:137}, \decl{HappyQEC.HappyState.mulVec_opOfMask_all}{lean/HappyQEC/HappyState.lean:135}.
+The helper vectors equal QECLean's \texttt{F2Mask} definitions
+\decl{HappyQEC.vecOf_eq_chainOfMask}{lean/HappyQEC/F2Bridge.lean:25}.
 
 \paragraph{Splitting large kernel computations.} One large decision procedure can exhaust
 memory, so the work is split into many small modules. The RT statement is checked in 42 row
@@ -195,26 +243,34 @@ modules, one per starting leg. Each row module took between 0:45 and 2:16 wall t
 5.3 and 6.9\,GB of resident memory. The amplitude of the
 boundary state at the all-zero configuration is a sum of $2^{18}$ terms, one per assignment of
 the 18 internal edges. It is reindexed over $\mathbb{N}$ and split into 512 blocks of 512
-terms. numpy proposes each block value and the kernel re-checks every one.
+terms. numpy proposes each block value and the kernel re-checks every one
+\decl{HappyQEC.Boundary.psiH_zero_eq}{lean/HappyQEC/Boundary/Base.lean:16}, \decl{HappyQEC.Boundary.chunks_all}{lean/HappyQEC/Boundary.lean:35}.
 \paragraph{Builds.} The first-round project's full build ran 6901 jobs and ended with
 ``Build completed successfully''. The extended project, which
-contains the first-round modules unchanged, ran a full build of 18791 jobs, exit status 0
-. Its axiom listing has 78 \texttt{\#print axioms} lines, every one of them standard.
+contains the first-round modules unchanged, ran a full build of 18791 jobs, exit status 0.
+Its axiom listing has 78 \texttt{\#print axioms} lines, every one of them standard. For
+version~1.1, the project with the von Neumann modules of Section~\ref{sec:vn} added ran a full
+build of 18799 jobs, exit status 0 \ev{evidence/vn/full-build-final.log}; its axiom listing
+for the new declarations has 46 lines, every one of them standard
+\ev{evidence/vn/AxiomsVN.log}. Section~\ref{sec:artifact} describes how the later modules were
+built and re-checked.
 
 \section{The tile: a perfect tensor that is QECLean's five-qubit code}\label{sec:tile}
 
 The tile is the six-leg tensor of~\cite[eq.~(A.5)]{happy}, the $[[5,1,3]]$ encoding map with
 the logical leg as a sixth leg. We represent it as an integer-valued function on the 64 basis
-configurations.
+configurations \decl{HappyQEC.Tile.T513}{lean/HappyQEC/Tile.lean:125}.
 
 \begin{theorem}[the tile is perfect]
 The six-leg $[[5,1,3]]$ tensor is a perfect tensor. So is every nonzero complex multiple of it,
 including the normalised state, in the complex sense of Definition~2.
+\decl{HappyQEC.Tile.T513_perfect}{lean/HappyQEC/Tile.lean:195}, \decl{HappyQEC.Tile.T513_perfectC}{lean/HappyQEC/Tile.lean:269}
 \end{theorem}
 The integer check is decided by \texttt{perfectB}, which is proved equivalent to
 \texttt{Perfect}; integer perfectness implies complex perfectness, and complex perfectness is
-invariant under nonzero scaling:
-As a negative control, three Bell pairs on six legs are not perfect:
+invariant under nonzero scaling \decl{HappyQEC.Tile.perfectB_iff}{lean/HappyQEC/Tile.lean:108}, \decl{HappyQEC.Tile.perfectC_of_perfect}{lean/HappyQEC/Tile.lean:243}, \decl{HappyQEC.Tile.perfectC_smul}{lean/HappyQEC/Tile.lean:252}.
+As a negative control, three Bell pairs on six legs are not perfect
+\decl{HappyQEC.Tile.Bell3_not_perfect}{lean/HappyQEC/Tile.lean:203}.
 
 \begin{proposition}[the tile is QECLean's code]
 On the five physical legs, the six tile generators are QECLean's \texttt{FiveQubit\_5\_1\_3}
@@ -223,16 +279,18 @@ $I,I,I,I,X,Z$. The tile tensor, as a QECLean six-qubit vector, is nonzero and is
 QECLean's matrix of each of the six generators. The tile code's distance three is QECLean's own
 theorem \texttt{FiveQubit\_5\_1\_3.code\_has\_distance\_three}, cited rather than re-proved
 (our \texttt{tile\_code\_distance} is that theorem applied).
+\decl{HappyQEC.Tile.tile_matches_fiveQubit}{lean/HappyQEC/Tile.lean:279}, \decl{HappyQEC.Tile.T513_is_stabilizer_state}{lean/HappyQEC/Tile.lean:178}, \decl{HappyQEC.Tile.tile_code_distance}{lean/HappyQEC/Tile.lean:297}
 \end{proposition}
 
 \section{The stabilizer-contraction rule}\label{sec:contract}
 
 \begin{proposition}[Pauli product rule]
-$W_{x_1,z_1}W_{x_2,z_2}=(-1)^{z_2\cdot x_1}W_{x_1+x_2,\,z_1+z_2}$.
+$W_{x_1,z_1}W_{x_2,z_2}=(-1)^{z_2\cdot x_1}W_{x_1+x_2,\,z_1+z_2}$
+\decl{HappyQEC.TN.W_W}{lean/HappyQEC/TN.lean:54}.
 \end{proposition}
 Folding this rule over any list of Paulis that fix $f$ gives a signed Pauli $s\,W_{X,Z}$ that
 still fixes $f$, with the sign $s$ tracked exactly. A tile stabilizer placed on its own tile
-fixes the product tensor $\prod_t g_t$:
+fixes the product tensor $\prod_t g_t$ \decl{HappyQEC.TN.fixes_foldRows}{lean/HappyQEC/TN.lean:94}, \decl{HappyQEC.TN.W_emb_prodTensor}{lean/HappyQEC/TN.lean:121}.
 
 \begin{theorem}[contraction rule]\label{thm:contract}
 Let a finite network assign every leg a role, boundary leg or end of an internal edge. Suppose
@@ -241,6 +299,7 @@ $x=\operatorname{assemble}(x_b,x_e)$), and its $Z$-part has even weight on every
 Then $\operatorname{contract}(W_{x,z}f)=W_{x_b,z_b}(\operatorname{contract}f)$, where $z_b$ is the
 $Z$-part on the boundary legs. Consequently, a signed Pauli that fixes $f$ restricts to a Pauli,
 with the same sign, that fixes $\operatorname{contract}f$.
+\decl{HappyQEC.TN.contract_W}{lean/HappyQEC/TN.lean:189}, \decl{HappyQEC.TN.contract_fixed}{lean/HappyQEC/TN.lean:199}
 \end{theorem}
 The theorem is generic in the leg set, the boundary and the edge set: it holds for every finite
 network of integer-valued qubit tensors, not only for HaPPY networks.
@@ -249,29 +308,35 @@ network of integer-valued qubit tensors, not only for HaPPY networks.
 
 \paragraph{The network.} The hexagon network has 13 tiles with six legs each, so 78 legs in
 total. Each leg is either one of the 42 boundary legs or one of the 36 ends of the 18 internal
-edges, and each leg is used exactly once. The role map is tied to the boundary and edge data:
-The boundary state is the contraction of the 13 tile tensors along the 18 internal edges:
+edges, and each leg is used exactly once \decl{HappyQEC.legs_partition}{lean/HappyQEC/Network.lean:54}. The role map is tied to the boundary and edge data
+\decl{HappyQEC.HappyState.role_spec}{lean/HappyQEC/HappyState.lean:72}.
+The boundary state is the contraction of the 13 tile tensors along the 18 internal edges
+\decl{HappyQEC.HappyState.psiH}{lean/HappyQEC/HappyState.lean:85}.
 
 \paragraph{Generators as tile products.} Each of the 42 boundary generators, written as a
 120-bit vector over $\F$, lies in the span of the 78 tile-generator rows (13 tiles $\times$ 6
 generators). Its 36 syndrome coordinates are zero, so the product agrees on both ends of every
 internal edge. Its other 84 coordinates are QECLean's symplectic vector of the generator. The
-tile rows are the generators of~\cite[eq.~(A.5)]{happy} placed on the tiles bit by bit:
+tile rows are the generators of~\cite[eq.~(A.5)]{happy} placed on the tiles bit by bit
+\decl{HappyQEC.contracted_from_tiles}{lean/HappyQEC/Network.lean:93}, \decl{HappyQEC.tileRows_layout}{lean/HappyQEC/Network.lean:86}.
 The same 42 generators, with phase $+1$, form a QECLean \texttt{Presentation} of a
-$[[42,0]]$ code: they are pairwise commuting and linearly independent by QECLean's predicates.
+$[[42,0]]$ code: they are pairwise commuting and linearly independent by QECLean's predicates
+\decl{HappyQEC.presentation}{lean/HappyQEC/Contracted.lean:108}.
 
 \paragraph{True signs.} A kernel certificate for each generator turns Theorem~\ref{thm:contract}
 into QECLean's statement that the matrix of the signed generator maps the boundary state to
-itself, with the $Y$-phase $(-i)^{\#Y}$ accounted for:
+itself, with the $Y$-phase $(-i)^{\#Y}$ accounted for
+\decl{HappyQEC.HappyState.maskOK_fixes}{lean/HappyQEC/HappyState.lean:194}, \decl{HappyQEC.Boundary.certs}{lean/HappyQEC/Boundary/Certs.lean:146}.
 Of the 42 generators, 18 have sign $-1$ and 24 have sign $+1$, as recorded in the certified flag
-list. A numeric
-contraction in numpy, evaluated at the all-zero boundary configuration, agrees with all 42 signs
-. Flipping the
+list \decl{HappyQEC.Boundary.negFlags}{lean/HappyQEC/Boundary/Certs.lean:17}. A numeric
+contraction in numpy, evaluated at the all-zero boundary configuration, agrees with all 42 signs.
+Flipping the
 sign of generator 0 makes the kernel reject its certificate.
 
 \begin{theorem}[the boundary state is nonzero]
 The boundary state $\psi_H$ has amplitude $-8$ at the all-zero boundary configuration; in
 particular $\psi_H\neq0$.
+\decl{HappyQEC.Boundary.psiH_zero}{lean/HappyQEC/Boundary.lean:55}, \decl{HappyQEC.Boundary.vecH_ne_zero}{lean/HappyQEC/Boundary.lean:61}
 \end{theorem}
 The numeric contraction gives the same value. Without this
 theorem every stabilizer claim about $\psi_H$ would hold trivially for the zero vector.
@@ -279,12 +344,14 @@ theorem every stabilizer claim about $\psi_H$ would hold trivially for the zero 
 \paragraph{A QECLean stabilizer group.} QECLean builds a stabilizer group from generators that
 commute pairwise and do not generate $-I$. Commutation follows from the phase-free check, since
 phases are central. The condition $-I\notin\langle L\rangle$ is not checked separately: it
-follows from $\psi_H\neq0$, since $-I$ would map $\psi_H$ to $-\psi_H$.
+follows from $\psi_H\neq0$, since $-I$ would map $\psi_H$ to $-\psi_H$
+\decl{HappyQEC.Boundary.trueGens_comm}{lean/HappyQEC/Boundary.lean:104}, \decl{HappyQEC.Boundary.trueGens_no_neg}{lean/HappyQEC/Boundary.lean:133}, \decl{HappyQEC.Boundary.happyGroup}{lean/HappyQEC/Boundary.lean:146}, \decl{HappyQEC.Boundary.vecH_mem_codespace}{lean/HappyQEC/Boundary.lean:150}.
 
 \begin{theorem}[codespace dimension]
 For every QECLean stabilizer group $S$ on $n$ qubits, $\dim(\text{codespace})\cdot|S|=2^n$. For
 the group of the boundary state, $|S|=2^{42}$, so its codespace is one-dimensional and every
 codespace vector is a multiple of $\psi_H$.
+\decl{HappyQEC.finrank_codespace_mul_card}{lean/HappyQEC/Codespace.lean:46}, \decl{HappyQEC.Pure.card_elems_happyGroup}{lean/HappyQEC/Pure.lean:39}, \decl{HappyQEC.Pure.happy_codespace_dim_one}{lean/HappyQEC/Pure.lean:49}, \decl{HappyQEC.Pure.happy_state_unique}{lean/HappyQEC/Pure.lean:53}
 \end{theorem}
 
 \section{Stabilizer entropy: generic results}\label{sec:entropy}
@@ -293,6 +360,7 @@ codespace vector is a multiple of $\psi_H$.
 For every QECLean stabilizer group $S$ on $n$ qubits and every region $A$,
 $|S_A|=2^{\dim V-\dim V'}$, where $V$ is QECLean's symplectic image of $S$ and $V'$ is its image
 under the map that zeroes the columns of $A$.
+\decl{HappyQEC.card_regionSet}{lean/HappyQEC/Entropy.lean:85}, \decl{HappyQEC.card_regionSet_presentation}{lean/HappyQEC/Entropy.lean:128}
 \end{theorem}
 
 \begin{theorem}[rank formula]
@@ -300,31 +368,38 @@ For every QECLean $[[n,0]]$ presentation and region $A$,
 $S(A)=|A|-(n-\operatorname{rank}M_A)$, where $M_A$ is the check matrix with the columns of $A$
 zeroed. Equivalently, $S(A)=|A|-\log_2|\{g\in S:\operatorname{support}(g)\subseteq A\}|$ in
 QECLean's \texttt{support} vocabulary.
+\decl{HappyQEC.stabEntropy_presentation}{lean/HappyQEC/Entropy.lean:147}, \decl{HappyQEC.regionSet_eq_support}{lean/HappyQEC/Support.lean:19}, \decl{HappyQEC.stabEntropy_eq_support}{lean/HappyQEC/Support.lean:31}
 \end{theorem}
 
 \begin{theorem}[phases do not matter]
 Any stabilizer group generated by the same Pauli operators as a QECLean presentation, with
 arbitrary phases, has the same stabilizer entropy on every region.
+\decl{HappyQEC.stabEntropy_any_phases}{lean/HappyQEC/Signs.lean:48}, \decl{HappyQEC.stabEntropy_boundary_any_phases}{lean/HappyQEC/Signs.lean:60}
 \end{theorem}
 
 \begin{theorem}[complement symmetry]
 For every QECLean $[[n,0]]$ code and every region $A$, $S(A)=S(A^c)$. The proof shows that the
 symplectic image of a pure stabilizer code equals its own symplectic orthogonal.
+\decl{HappyQEC.stabEntropy_compl}{lean/HappyQEC/Symmetry.lean:108}, \decl{HappyQEC.sympImage_lagrangian}{lean/HappyQEC/Symmetry.lean:98}
 \end{theorem}
 
-\begin{theorem}[von Neumann entropy, spectral half]
+\begin{theorem}[von Neumann entropy, spectral half]\label{thm:spectral}
 Let $S_{\mathrm{vN}}(\rho)=\sum_i-\lambda_i\ln\lambda_i$ over the eigenvalues of a Hermitian
 matrix $\rho$. If $\operatorname{tr}\rho=1$ and $\rho^2=c\rho$ with $c>0$, then
 $S_{\mathrm{vN}}(\rho)=-\ln c$ and $\operatorname{rank}\rho\cdot c=1$. If moreover
 $c=|S_A|/2^{|A|}$ for a stabilizer group $S$ and region $A$, then
 $S_{\mathrm{vN}}(\rho)=S(A)\ln 2$.
+\decl{HappyQEC.Spectral.vnEntropy}{lean/HappyQEC/Spectral.lean:27}, \decl{HappyQEC.Spectral.vnEntropy_of_sq}{lean/HappyQEC/Spectral.lean:52}, \decl{HappyQEC.Spectral.vnEntropy_eq_stabEntropy}{lean/HappyQEC/Spectral.lean:97}
 \end{theorem}
+In version~1 this was the only half proved. Version~1.1 proves the hypotheses for the reduced
+state of every pure stabilizer state (Theorem~\ref{thm:vn}, Section~\ref{sec:vn}).
 
 \begin{theorem}[RT for the one-tile family, every size]
 Call a stabilizer group \emph{perfect} if only its identity element is supported on a region of
 at most half the qubits. For every $n$, every QECLean $[[n,0]]$ code whose group is perfect, and
 every region $A$, $S(A)$ is the minimum cut of the one-tile network. That minimum is taken over
 its two partitions (tile with $A$, tile with $A^c$), and its value is $\min(|A|,n-|A|)$.
+\decl{HappyQEC.Family.IsPerfectStab}{lean/HappyQEC/Family.lean:29}, \decl{HappyQEC.Family.stabEntropy_one_tile}{lean/HappyQEC/Family.lean:77}, \decl{HappyQEC.Family.rt_one_tile}{lean/HappyQEC/Family.lean:88}
 \end{theorem}
 
 \section{Exact Ryu--Takayanagi for the 13-tile network}\label{sec:rt}
@@ -335,6 +410,7 @@ $0\le s\le41$, taken cyclically. There are $42\times41=1722$ such regions.
 \begin{theorem}[RT, phase-free presentation]\label{thm:rtP}
 For every start $s<42$ and every length $0<\ell<42$, the stabilizer entropy of the $[[42,0]]$
 presentation on the region of $\ell$ consecutive legs starting at $s$ is its minimum cut.
+\decl{HappyQEC.rt_all_contiguous}{lean/HappyQEC/RTAll.lean:61}, \decl{HappyQEC.regionOK_sound}{lean/HappyQEC/RT.lean:98}
 \end{theorem}
 Each of the 1722 regions is certified separately, with a rank certificate for the entropy and
 a cut-plus-walks certificate for the minimum. The definition of $S(A)$ uses truncated natural
@@ -347,9 +423,248 @@ $\psi_H\neq0$, and $\psi_H$ lies in the codespace of the QECLean stabilizer grou
 the 42 signed boundary generators, which have the same Pauli operators as the presentation of
 Theorem~\ref{thm:rtP}. For each of the 1722 contiguous boundary regions $A$, the stabilizer
 entropy of that group on $A$ equals the minimum cut of $A$.
+\decl{HappyQEC.Boundary.happy_rt_contracted}{lean/HappyQEC/Boundary.lean:169}, \decl{HappyQEC.Boundary.happyGroup_entropy}{lean/HappyQEC/Boundary.lean:160}
 \end{theorem}
 Theorem~\ref{thm:rt} follows from Theorem~\ref{thm:rtP} by phase independence, since the signed
 group and the phase-free presentation have the same symplectic image.
+
+\section{Von Neumann entropy of the reduced state (new in version 1.1)}\label{sec:vn}
+
+Version~1 stated RT for the stabilizer entropy and proved only the spectral half of its
+identification with von Neumann entropy (Theorem~\ref{thm:spectral}). This section closes the
+other half, for every pure stabilizer state, and applies it to the HaPPY boundary state.
+
+\paragraph{Definitions.} A basis label of $n$ qubits splits into its bits on $A$ and its bits
+outside $A$ \decl{HappyQEC.PartialTrace.split}{lean/HappyQEC/PartialTrace.lean:34}. The partial
+trace over the qubits outside $A$ sends a $2^n\times2^n$ matrix $M$ to the
+$2^{|A|}\times2^{|A|}$ matrix $(\operatorname{tr}_{A^c}M)_{a,a'}=\sum_c M_{(a,c),(a',c)}$
+\decl{HappyQEC.PartialTrace.ptrace}{lean/HappyQEC/PartialTrace.lean:52}. For a vector $\psi$, the
+normalised pure-state density matrix is $|\psi\rangle\langle\psi|/\langle\psi|\psi\rangle$
+\decl{HappyQEC.StabProjector.pureDensity}{lean/HappyQEC/StabProjector.lean:25}, and the reduced state is
+$\rho_A=\operatorname{tr}_{A^c}\bigl(|\psi\rangle\langle\psi|/\langle\psi|\psi\rangle\bigr)$
+\decl{HappyQEC.VonNeumann.reducedState}{lean/HappyQEC/VonNeumann.lean:23}, which is Hermitian
+\decl{HappyQEC.VonNeumann.reducedState_isHermitian}{lean/HappyQEC/VonNeumann.lean:27}. The von
+Neumann entropy is $S_{\mathrm{vN}}$ of Theorem~\ref{thm:spectral}, in nats. These definitions are
+part of the trusted statement.
+
+\begin{theorem}[stabilizer entropy is von Neumann entropy]\label{thm:vn}
+Let $S$ be a QECLean stabilizer group on $n$ qubits with $|S|=2^n$, let $\psi$ be a nonzero
+vector in the codespace of $S$, and let $A$ be any set of qubits. Then the von Neumann entropy,
+in nats, of the reduced state
+$\rho_A=\operatorname{tr}_{A^c}|\psi\rangle\langle\psi|/\langle\psi|\psi\rangle$ is
+\[
+S_{\mathrm{vN}}(\rho_A)=S(A)\cdot\ln 2,
+\]
+where $S(A)=|A|-\log_2|S_A|$ is the stabilizer entropy of $S$ on $A$ (Definition~1).
+\decl{HappyQEC.VonNeumann.vnEntropy_reducedState}{lean/HappyQEC/VonNeumann.lean:85}
+\end{theorem}
+The Lean statement is, verbatim:
+\begin{verbatim}
+theorem vnEntropy_reducedState (S : StabilizerGroup n) (hS : (elems S).card = 2 ^ n)
+    {ψ : NQubitVec n} (hψ : ψ ∈ codespaceSubmodule S) (h0 : ψ ≠ 0) (A : Finset (Fin n)) :
+    vnEntropy (reducedState_isHermitian A ψ) = (stabEntropy S A : ℝ) * Real.log 2
+\end{verbatim}
+The hypothesis $|S|=2^n$ says that $S$ is the stabilizer group of a pure state; the theorem says
+nothing about stabilizer groups with fewer elements (codes with logical qubits) or about mixed
+states. A variant states the hypothesis as QECLean's \texttt{Nat.card S.toSubgroup = 2\^{}n}
+\decl{HappyQEC.VonNeumann.vnEntropy_reducedState'}{lean/HappyQEC/VonNeumann.lean:100}.
+
+\paragraph{Proof summary.} The proof has three lemmas and then uses Theorem~\ref{thm:spectral}.
+\begin{enumerate}
+\item \emph{Partial trace of a Pauli.} For a Pauli $g$ on $n$ qubits,
+$\operatorname{tr}_{A^c}g=2^{\,n-|A|}\,g|_A$ if $g$ is the identity on every qubit outside $A$,
+and $0$ otherwise \decl{HappyQEC.PartialTrace.ptrace_pauli}{lean/HappyQEC/PartialTrace.lean:173}.
+\item \emph{Pure-state projector.} If $|S|=2^n$ and $0\ne\psi$ is in the codespace, then
+$|\psi\rangle\langle\psi|/\langle\psi|\psi\rangle=2^{-n}\sum_{g\in S}g$
+\decl{HappyQEC.StabProjector.pureDensity_eq_stabilizerSum}{lean/HappyQEC/StabProjector.lean:54}.
+\item \emph{Reduced projector.} By linearity and lemma~1,
+$\operatorname{tr}_{A^c}\bigl(2^{-n}\sum_{g\in S}g\bigr)=2^{-|A|}\sum_{g\in S_A}g|_A$
+\decl{HappyQEC.VonNeumann.ptrace_stabProj}{lean/HappyQEC/VonNeumann.lean:44}, and
+$\bigl(\sum_{g\in S_A}g|_A\bigr)^2=|S_A|\sum_{g\in S_A}g|_A$ because $S_A$ is a group
+\decl{HappyQEC.VonNeumann.regionSum_sq}{lean/HappyQEC/VonNeumann.lean:58}.
+\end{enumerate}
+So $\rho_A=2^{-|A|}\sum_{g\in S_A}g|_A$. Its trace is~1, since the partial trace preserves the
+trace \decl{HappyQEC.PartialTrace.trace_ptrace}{lean/HappyQEC/PartialTrace.lean:72} and only the identity contributes to the trace of $2^{-n}\sum_{g\in S}g$, as every other Pauli has a traceless factor \decl{HappyQEC.PartialTrace.trace_pauli}{lean/HappyQEC/PartialTrace.lean:167}; and
+$\rho_A^2=(|S_A|/2^{|A|})\rho_A$. Theorem~\ref{thm:spectral} then gives
+$S_{\mathrm{vN}}(\rho_A)=S(A)\ln2$. The counting of $S_A$ as a finite set is matched to
+Definition~1 by \decl{HappyQEC.VonNeumann.card_regionElems}{lean/HappyQEC/VonNeumann.lean:36}.
+
+\begin{theorem}[RT with von Neumann entropy, 13-tile network]\label{thm:rtvn}
+Let $\psi_H$ be the contracted 13-tile boundary state of Theorem~\ref{thm:rt}. For every start
+$s<42$ and length $0<\ell<42$, with $A$ the region of $\ell$ consecutive legs starting at $s$,
+\[
+S_{\mathrm{vN}}\bigl(\operatorname{tr}_{A^c}|\psi_H\rangle\langle\psi_H|/\langle\psi_H|\psi_H\rangle\bigr)
+=S(A)\ln2,
+\]
+with $S(A)$ the stabilizer entropy of the group of Theorem~\ref{thm:rt}, and $S(A)$ is the minimum
+cut of $A$. Equivalently, the von Neumann entropy is (minimum cut of $A$)$\,\cdot\ln2$.
+\decl{HappyQEC.HappyVN.happy_rt_vonNeumann}{lean/HappyQEC/HappyVN.lean:27}, \decl{HappyQEC.HappyVN.happy_rt_vonNeumann_mincut}{lean/HappyQEC/HappyVN.lean:38}
+\end{theorem}
+Theorem~\ref{thm:rtvn} is Theorem~\ref{thm:vn} applied to the group of Theorem~\ref{thm:rt},
+which has $2^{42}$ elements and contains $\psi_H\ne0$ in its codespace (Section~\ref{sec:state}),
+together with Theorem~\ref{thm:rt}. Because the minimum-cut value is unique
+\decl{HappyQEC.HappyVN.isMinCut_unique}{lean/HappyQEC/HappyVN.lean:48}, two negative controls are
+also kernel-checked: on every contiguous region, the claim that the von Neumann entropy is one
+bit more than $S(A)$ is false \decl{HappyQEC.HappyVN.happy_vn_off_by_one}{lean/HappyQEC/HappyVN.lean:57},
+and no value other than the minimum cut gives the entropy
+\decl{HappyQEC.HappyVN.happy_vn_wrong_cut}{lean/HappyQEC/HappyVN.lean:67}.
+The control files that state these on one region build and pass
+\ev{evidence/vn/NegControlPass.log}, and a file asserting the wrong value is rejected
+\ev{evidence/vn/NegControlFail.log}. Every \texttt{\#print axioms} line in this listing
+lists only standard axioms \ev{evidence/vn/AxiomsVN.log}.
+
+\section{Consequences: operator pushing and the greedy algorithm (new in version 1.1)}\label{sec:push}
+
+\paragraph{Operator pushing.} HaPPY's reconstruction argument pushes an operator through a
+perfect tensor from at most half of its legs to the rest~\cite{happy}. We prove it for any
+QECLean stabilizer group $S$ on $n$ qubits with $|S|=2^n$ that is perfect in the sense of the
+one-tile theorem of Section~\ref{sec:entropy}: for every set $A$ with $2|A|\le n$ and every Pauli
+$P$ supported on $A$, some $g\in S$ makes $Pg$ supported on $A^c$ and acting as $P$ on every
+codespace vector \decl{HappyQEC.Pushing.perfect_push}{lean/HappyQEC/Pushing.lean:456}; for $2|A|=n$ that
+$g$ is unique \decl{HappyQEC.Pushing.perfect_push_unique}{lean/HappyQEC/Pushing.lean:466}. Perfectness
+is equivalent to every such region having von Neumann entropy $|A|\ln2$
+\decl{HappyQEC.Pushing.perfect_iff_vnEntropy}{lean/HappyQEC/Pushing.lean:509}. For the HaPPY tile this gives
+pushing and maximal entropy on every set of at most three legs
+\decl{HappyQEC.TilePush.tile_push}{lean/HappyQEC/TilePush.lean:164}, \decl{HappyQEC.TilePush.tile_vnEntropy}{lean/HappyQEC/TilePush.lean:186}.
+For the 13-tile network: a contiguous region $A$ has $\rho_A=2^{-|A|}I$, so that the state is
+proportional to an isometry from $A$ to $A^c$, exactly when its minimum cut is $|A|$
+\decl{HappyQEC.NetPush.net_isometry_iff_mincut}{lean/HappyQEC/NetPush.lean:85}; this holds for exactly
+210 of the 1722 regions \decl{HappyQEC.NetPush.net_isometric_count}{lean/HappyQEC/NetPush.lean:122}. On a
+region with minimum cut $c$, exactly $2^{|A|+c}$ of the $4^{|A|}$ Paulis on $A$ (up to phase) can
+be pushed to $A^c$ \decl{HappyQEC.PushCount.net_push_count}{lean/HappyQEC/PushCount.lean:140}.
+
+\paragraph{The greedy algorithm.} HaPPY's greedy algorithm absorbs, one tile at a time, any tile
+that has at least half of its legs already held~\cite[Section~4]{happy}. For a general finite
+network we prove that the algorithm terminates, that every order of moves ends in the same set,
+the least closed set, and that the resulting cut separates the region from its complement
+\decl{HappyQEC.Greedy.Net.absorbable}{lean/HappyQEC/Greedy.lean:55}, \decl{HappyQEC.Greedy.Net.stuck_unique}{lean/HappyQEC/Greedy.lean:295}, \decl{HappyQEC.Greedy.Net.greedy_least}{lean/HappyQEC/Greedy.lean:310}, \decl{HappyQEC.Greedy.Net.cut_separates}{lean/HappyQEC/Greedy.lean:342}.
+On the 13-tile network, for all 1722 contiguous regions and every order of moves, the greedy cut
+is a minimum cut \decl{HappyQEC.GreedyHappy.greedy_eq_mincut}{lean/HappyQEC/GreedyAll.lean:73}, \decl{HappyQEC.GreedyHappy.greedy_any_order}{lean/HappyQEC/GreedyAll.lean:89}, so its
+length is the stabilizer entropy and (times $\ln2$) the von Neumann entropy of the region
+\decl{HappyQEC.GreedyHappy.greedy_entropy}{lean/HappyQEC/GreedyAll.lean:101}. As a negative control,
+the variant that absorbs only tiles with a strict majority of held legs does not give a minimum
+cut on the region of legs $0,\dots,5$ \decl{HappyQEC.GreedyHappy.strict_not_mincut}{lean/HappyQEC/GreedyNeg.lean:56},
+and fails on exactly 138 of the 1722 regions \decl{HappyQEC.GreedyHappy.strict_count}{lean/HappyQEC/GreedyNeg.lean:120}, \decl{HappyQEC.GreedyHappy.strictBad_iff}{lean/HappyQEC/GreedyAll.lean:113}.
+These are statements about one network and about the greedy procedure; they do not prove RT for
+larger tilings.
+
+\section{Towards every radius: partial results (new in version 1.1)}\label{sec:radius}
+
+This section reports work on HaPPY tilings of growing radius. \textbf{RT for every radius is not
+proved.} What is proved, what is only computed, and what is proved only on paper are kept apart
+below.
+
+\paragraph{The tiling of every radius, in Lean.} The radius-$r$ patch of the $\{6,4\}$ hexagon
+tiling is defined for every $r$, as a combinatorial recipe on tile legs that adds one layer of
+tiles at a time
+\decl{HappyQEC.Tiling.patch}{lean/HappyQEC/Tiling/Patch.lean:94}. Proved for every $r$: the
+boundary-leg, tile and edge counts obey one-layer recursions
+\decl{HappyQEC.Tiling.step_counts}{lean/HappyQEC/Tiling/Patch.lean:189}, \decl{HappyQEC.Tiling.patch_counts}{lean/HappyQEC/Tiling/Patch.lean:201}, and
+the boundary-leg count $b_r$ satisfies $b_{r+2}+b_r=6\,b_{r+1}$
+\decl{HappyQEC.Tiling.bLen_rec}{lean/HappyQEC/Tiling/Patch.lean:217}, with $b_0,\dots,b_5=6, 42, 246, 1434,
+8358, 48714$ and tile counts $1, 13, 85, 505, 2953, 17221$
+\decl{HappyQEC.Tiling.bLen_values}{lean/HappyQEC/Tiling/Patch.lean:220}; the radius-$r$ patch is
+contained in the radius-$(r+1)$ patch \decl{HappyQEC.Tiling.patch_succ_extends}{lean/HappyQEC/Tiling/Patch.lean:245};
+every leg of every tile is exactly one boundary leg or one end of one glued edge
+\decl{HappyQEC.Tiling.legsPartition_all}{lean/HappyQEC/Tiling/Partition.lean:212}; every tile index is
+in range and every tile is glued to at most three earlier tiles
+\decl{HappyQEC.Tiling.tilesOK_patch}{lean/HappyQEC/Tiling/Order.lean:84}, \decl{HappyQEC.Tiling.earlierCount_le_three}{lean/HappyQEC/Tiling/Order.lean:136}.
+The radius-1 patch is the 13-tile network of Sections~\ref{sec:state}--\ref{sec:rt}, up to a
+relabelling of tiles and cyclic leg rotations \decl{HappyQEC.Tiling.patch_one_matches_parent}{lean/HappyQEC/Tiling/Patch.lean:292},
+and the patches of radius 1, 2 and 3 equal those built by the instruments below
+\decl{HappyQEC.Tiling.patch_1_eq_instrument}{lean/HappyQEC/Tiling/InstrumentMatch.lean:16}, \decl{HappyQEC.Tiling.patch_2_eq_instrument}{lean/HappyQEC/Tiling/InstrumentMatch.lean:24}, \decl{HappyQEC.Tiling.patch_3_eq_instrument}{lean/HappyQEC/Tiling/InstrumentMatch.lean:32}.
+
+That the recipe is the geometric $\{6,4\}$ tiling for every $r$ is \emph{not} proved in Lean. The paper proof of the curvature lemma below argues it, for the recipe as that proof describes it (its Part~C) \ev{evidence/nomax/PROOF.md}; it is also
+checked by the instrument at the corner level for $r\le6$ (Euler characteristic~1 at every such
+radius) \ev{evidence/radius/struct_r0-6.jsonl}, by graph isomorphism with an independent
+Poincar\'e-disk construction at $r\le2$ \ev{evidence/radius/iso_geometric.jsonl}, and,
+through the equalities just cited, by the kernel against the instrument at $r\le3$.
+
+\paragraph{The statement for every radius, as a definition.} The RT statement for every radius is
+written in Lean as the proposition \texttt{HappyRTAllRadii}
+\decl{HappyQEC.Tiling.HappyRTAllRadii}{lean/HappyQEC/Tiling/Statement.lean:86}: for every $r$ and every contiguous
+boundary region of the radius-$r$ patch, the stabilizer entropy of the sign-free boundary
+group equals the minimum cut. That group is defined from the tile generators and the gluing
+\decl{HappyQEC.Tiling.bdyGroup}{lean/HappyQEC/Tiling/Statement.lean:52}:
+the boundary restrictions of all products of tile generators that agree on both ends of every
+glued edge. Showing that it is the stabilizer group of the contracted state, and that this
+state is nonzero, is stage S1 of Section~\ref{sec:limits}, which is open.
+\texttt{HappyRTAllRadii} is a definition;
+\textbf{no theorem in this work proves it.} It is equivalent to its statement radius by radius
+\decl{HappyQEC.Tiling.happyRTAllRadii_iff}{lean/HappyQEC/Tiling/Statement.lean:95}, and its radius-0 case
+is kernel-checked as a non-vacuity test \decl{HappyQEC.Tiling.happyRTAt_zero}{lean/HappyQEC/Tiling/Statement.lean:101}.
+Its radius-1 case is the content of Theorem~\ref{thm:rt} for the relabelled network, but we have
+not proved that implication in Lean.
+
+\paragraph{Computations (not kernel-checked).} A Python and C instrument
+\ev{evidence/code/wall3_rt.py} \ev{evidence/code/wall3_big.py} \ev{evidence/code/gf2_intervals.c}
+builds the radius-$r$ network, its boundary stabilizer group and its minimum cuts, and compares
+entropy with minimum cut on contiguous regions, in exact integer and $\F$ arithmetic. It found
+no violation:
+\begin{center}\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$r$ & tiles & boundary legs & regions checked & evidence, \path{evidence/radius/}\\
+\midrule
+1 & 13 & 42 & 1\,722 (all) & \path{rt_r1_family.jsonl}\\
+2 & 85 & 246 & 60\,270 (all) & \path{rt_r2_family.jsonl}\\
+3 & 505 & 1\,434 & 2\,054\,922 (all) & \path{rt_r3_family.jsonl}\\
+4 & 2\,953 & 8\,358 & 69\,847\,806 (all) & \path{big_r4_C.jsonl}\\
+5 & 17\,221 & 48\,714 & 1\,022\,973 (21 of 48 random starts) & \path{big_r5_partial.jsonl}\\
+\bottomrule
+\end{tabular}
+\end{center}
+That is 72\,987\,693 regions, with 0 violations. The minimum cuts were cross-checked against an
+independent max-flow computation on all regions at $r\le2$ \ev{evidence/radius/rt_r1_family.jsonl}
+\ev{evidence/radius/rt_r2_family.jsonl}, on 3\,000 regions at $r=3$
+\ev{evidence/radius/rt_r3_family.jsonl}, and on 300 regions at $r=4$ and 60 at $r=5$, with
+no mismatch \ev{evidence/radius/mincut_check_big.jsonl}. As a negative control, breaking one
+tile of the radius-1 network makes the same comparison fail on 588 or 108 of the 1722 regions,
+depending on the tile \ev{evidence/radius/negative_control.jsonl}. Radius~5 is partial: 48 of the
+48\,714 boundary legs were drawn at random (seed 5) as starting legs, and the run stopped after
+all regions from 21 of them were checked \ev{evidence/radius/big_r5_partial.jsonl}. These computations are evidence, not proof.
+
+\paragraph{The curvature lemma.} HaPPY's greedy-geodesic argument assumes that, in the tiling's
+graph, distance from a boundary point has no local maximum in the interior~\cite{happy}. We
+state this as \texttt{NoInteriorMax}$\,r$: in the corner-level mosaic of the radius-$r$ patch
+\decl{HappyQEC.Tiling.vpatch}{lean/HappyQEC/Tiling/Corner.lean:72}, \decl{HappyQEC.Tiling.vpatch_tied}{lean/HappyQEC/Tiling/Corner.lean:512}, for every
+boundary corner $u$ and interior corner $v$, some neighbour of $v$ is strictly farther from $u$
+\decl{HappyQEC.Tiling.NoInteriorMax}{lean/HappyQEC/Tiling/NoMax.lean:54}.
+\begin{itemize}
+\item \emph{On paper, every $r$.} A proof through mirror lines of the tiling and a convexity
+argument for the mosaic is in \ev{evidence/nomax/PROOF.md}. Five reviews of successive
+revisions, each by a fresh sub-session of the same automated system that wrote the proof, given
+only the statement and the proof, each found no gap \ev{evidence/nomax/REFEREE-ROUND1-VERDICT.txt}
+\ev{evidence/nomax/REFEREE-ROUND2-VERDICT.md} \ev{evidence/nomax/REFEREE-ROUND3-VERDICT.md}
+\ev{evidence/nomax/REFEREE-ROUND4-VERDICT.md}; the last revision is the delivered proof
+\ev{evidence/nomax/REFEREE-ROUND5-VERDICT.md}. The proof is about the tiling as its statement
+describes it. That the Lean mosaic \texttt{vpatch}$\,r$ is this object is an identification
+outside the proof (the fifth reviewer asks for this to be said, minor issue~1
+\ev{evidence/nomax/REFEREE-ROUND5-VERDICT.md}), and it is checked only at the
+radii listed above for the recipe, so the paper proof does not by itself give
+\texttt{NoInteriorMax}$\,r$ for the Lean definition. The survey of Bandelt and
+Chepoi~\cite{bandeltchepoi} states a maximum principle due to Lyndon~\cite{lyndon} for plane
+graphs with inner faces of length at least six, which may give a second route; we found it after
+our proof was written, could not obtain Lyndon's paper, and have not checked that its
+hypotheses match the mosaic. This is a paper proof, not a
+machine-checked one.
+\item \emph{In Lean, every $r$: a reduction.} \texttt{NoInteriorMax}$\,r$ follows from three
+lemmas about the mosaic's graph (it is bipartite; every interior corner has an opposite pair of
+neighbours; such a pair is never both closer to $u$)
+\decl{HappyQEC.Tiling.noInteriorMax_of_lemmas}{lean/HappyQEC/Tiling/NoMax.lean:82}. \textbf{The three
+lemmas are not proved in Lean for $r\ge2$.}
+\item \emph{In Lean, radius 1.} \texttt{NoInteriorMax}$\,1$ is kernel-checked from a distance
+certificate \decl{HappyQEC.Tiling.noInteriorMax_1}{lean/HappyQEC/Tiling/NoMaxSmall1.lean:63} and
+again through the three lemmas at $r=1$ \decl{HappyQEC.Tiling.noInteriorMax_1_via_lemmas}{lean/HappyQEC/Tiling/NoMaxLemmas1.lean:173}.
+A control graph with an interior peak fails the property and the checker, and a corrupted
+certificate is rejected \decl{HappyQEC.Tiling.ctrl4_not_noInteriorMax}{lean/HappyQEC/Tiling/NegControlNoMax.lean:39}, \decl{HappyQEC.Tiling.nomaxOK_1_bad}{lean/HappyQEC/Tiling/NegControlNoMax.lean:59}.
+\item \emph{Computed.} A C instrument \ev{evidence/code/nomax_c.c} found no interior peak for
+every boundary corner at every $r\le6$ (283\,926 boundary corners at $r=6$) and for 100\,000
+sampled corners at $r=7$ \ev{evidence/nomax/nomax_runs.jsonl}; on a control graph with a peak it
+reports the peak \ev{evidence/nomax/nomax_control_c.json}.
+\end{itemize}
+The curvature lemma is one of six stages in our plan towards \texttt{HappyRTAllRadii}. The
+others, which are open, are listed in Section~\ref{sec:limits}.
 
 \section{Cost of the certificate route}\label{sec:perf}
 
@@ -378,12 +693,9 @@ six tile generators commute & 0.376 s & 0.197 s\\
 
 For pairwise commutation of the 42 generators, the certificate route is about 355 times faster
 (115.427 s against 0.325 s); measured in user CPU, the \texttt{decide} route took 114.54 s and
-107.44 s in two passes
-. For independence of the 42 generators, the
+107.44 s in two passes. For independence of the 42 generators, the
 \texttt{decide} route did not finish. In two runs, \texttt{lean} itself grew past 12\,GB of
-resident memory within 1:31 and 2:20 of wall time and was killed by the host's memory guard
-
-. That route ranges over $2^{42}$ coefficient
+resident memory within 1:31 and 2:20 of wall time and was killed by the host's memory guard. That route ranges over $2^{42}$ coefficient
 vectors; we infer, but did not measure, that a larger machine would not rescue it. For the
 rank of each region's matrix there is no QECLean decision procedure to compare against, since
 \texttt{Matrix.rank} is not computable.
@@ -470,13 +782,21 @@ eight distinct queries; the rest, and every OpenAlex query, were refused by rate
 services are covered only by those two answers. We also cloned and grepped all 424 repositories returned by GitHub repository searches for quantum
 topics in Lean, Coq, Isabelle and Agda for the key terms;
 the 54 of them that mention stabilizers with entropy, or min-cuts, were searched further for a
-stabilizer-entropy or region-subgroup formalisation, with none found
-. Every search
+stabilizer-entropy or region-subgroup formalisation, with none found. Every search
 ran on 25 November 2026 against the then-current head of each repository. The search does not cover paper bodies outside arXiv
 metadata; code in repositories whose names, descriptions and READMEs never match our
 queries (GitHub's code search, which needs an account, was not used); other code hosts; or
 private repositories. These theorems are new only as far as that
 search reaches. The queries, hit counts and assessments are recorded in full.
+
+\paragraph{Version 1.1 additions.} The search above was not repeated for version~1.1, and no
+novelty is claimed for the additions. The von Neumann identification (Theorem~\ref{thm:vn}) is
+known on paper~\cite{fattal}, and libraries named above (TNLean, physlib, Lean-QuantumInfo)
+define partial traces and von Neumann entropy; we did not search them for this specific
+identification. Operator pushing and the greedy algorithm are from~\cite{happy}. For the curvature
+lemma of Section~\ref{sec:radius}, a maximum principle due to Lyndon, as stated in a
+survey~\cite{lyndon,bandeltchepoi}, may give a second route; we have not checked that its
+hypotheses match the mosaic.
 
 \section{Limitations and future work}\label{sec:limits}
 
@@ -487,55 +807,136 @@ follows.
 \paragraph{Item N, the contraction rule: closed for this network.} In the first-round work, the RT
 theorem was about the QECLean state generated by 42 certified tile products, and the rule that
 such products stabilize the contracted state was a stated hypothesis. The second round of the work proved the rule
-for every finite network (Theorem~\ref{thm:contract}). It applied the rule to the 13-tile
+for every finite network of integer-valued tensors with one qubit per leg (Theorem~\ref{thm:contract}). It applied the rule to the 13-tile
 network with certified signs, proved the contracted state nonzero, and transferred RT to the
-group of that state (Theorem~\ref{thm:rt})
-
-. The rule is
+group of that state (Theorem~\ref{thm:rt}). The rule is
 proved for integer-valued tensors with one qubit per leg, which covers the HaPPY tile. Networks
 with complex tile entries or higher bond dimension are not covered.
 
-\paragraph{Item 3a(i), stabilizer entropy versus von Neumann entropy: half open.} Our RT
-theorem is about the stabilizer entropy $|A|-\log_2|S_A|$. The spectral half of the
-identification is proved: a density matrix obeying $\rho^2=(|S_A|/2^{|A|})\rho$ with unit trace
-has von Neumann entropy $S(A)\ln2$
-. The missing
-half is that the reduced state
-$\rho_A=\operatorname{tr}_{A^c}|\psi_H\rangle\langle\psi_H|/\langle\psi_H|\psi_H\rangle$ equals
-$2^{-|A|}\sum_{g\in S_A}g|_A$ and so obeys that identity. That needs a partial trace over a
-subset of qubits, the pure-state projector identity, and the vanishing partial trace of
-non-identity Paulis. None of these exists in QECLean or mathlib at our pin. physlib and
-TNLean have partial traces, but on other pins. Until this closes, ``entropy''
-in our RT theorem means stabilizer entropy, and the paper does not claim a von Neumann RT
-formula.
+\paragraph{Item 3a(i), stabilizer entropy versus von Neumann entropy: closed in version 1.1.}
+Version~1 proved only the spectral half. Version~1.1 proves the missing half, the partial trace
+of a Pauli, the pure-state projector identity and the reduced projector, and with them
+Theorem~\ref{thm:vn} for every pure stabilizer state and Theorem~\ref{thm:rtvn} for the
+13-tile network. The remaining limit is scope: Theorem~\ref{thm:vn} needs $|S|=2^n$, a pure
+stabilizer state. It does not cover stabilizer codes with logical qubits, mixed states, or
+non-stabilizer states.
 
-\paragraph{Item 3d, general RT: open.} RT is proved for one network, and for the one-tile family
-when the code's stabilizer group is perfect
-. It is not proved for HaPPY tilings of growing radius. Two things are missing. First, a
-symbolic description of a radius-$r$ tiling, giving its generator list and min-cut as functions
-of $r$, so that the statement can be written at all. Second, a formal version of HaPPY's
-greedy-geodesic argument~\cite[Theorem~2]{happy} for the region-subgroup size on a negatively
-curved tiling. Neither exists in our development.
+\paragraph{Item 3d, RT for HaPPY tilings of every radius: open.} RT is proved for one network
+(Theorems~\ref{thm:rt} and~\ref{thm:rtvn}) and for the one-tile family when the code's
+stabilizer group is perfect. It is \emph{not} proved for HaPPY tilings of every radius.
+Version~1 named two missing pieces. The first, a symbolic description of the radius-$r$ tiling
+so that the statement can be written, now exists: the tiling is defined for every $r$ and the
+statement is the Lean definition \texttt{HappyRTAllRadii} (Section~\ref{sec:radius}). The
+second, a formal version of HaPPY's greedy-geodesic argument~\cite[Theorem~2]{happy} on a
+negatively curved tiling, is still missing. Our plan splits it into six stages:
+\begin{enumerate}
+\item[S1] the network, boundary state and stabilizer group for every $r$, with the state nonzero
+(Theorem~\ref{thm:vn} would then give the von Neumann form);
+\item[S2] entropy at most every cut, for every $r$;
+\item[S3] the curvature lemma \texttt{NoInteriorMax}$\,r$;
+\item[S4] an orientation of the tiling and the circuit built from it;
+\item[S5] the circuit implies entropy at least the minimum cut;
+\item[S6] assembly into \texttt{HappyRTAllRadii}.
+\end{enumerate}
+S1 and S2 are open: work on them was begun but nothing was completed, and no result is
+claimed for them. S3 is proved on paper for every $r$, for the tiling as the proof describes it
+(its identification with the Lean mosaic is checked only at small radius), and in Lean for $r=1$; in Lean for every $r$ it is reduced to three lemmas, which are not proved for $r\ge2$
+(Section~\ref{sec:radius}). S4--S6 are not started. The computations of
+Section~\ref{sec:radius} support the statement up to radius~4 and part of radius~5, but they
+are not a proof.
 
 \paragraph{Other limits.}
 \begin{itemize}
-\item Only contiguous regions are covered: 1722 of the $2^{42}-2$ nonempty proper regions
-. HaPPY's own theorem also covers
+\item Only contiguous regions are covered: 1722 of the $2^{42}-2$ nonempty proper regions.
+HaPPY's own theorem also covers
 only connected regions~\cite[Theorem~2]{happy}.
 \item The perfectness decision procedure is integer-only. No tensor with genuinely complex
 (not real-multiple) entries is shown perfect; the HaPPY tile does not need one.
 \item The definitions we add (stabilizer entropy, perfect tensor, minimum cut, contraction,
-von Neumann entropy, and the one-tile cut) are part of the trusted statement. They are given in
+von Neumann entropy, and the one-tile cut; in version~1.1 also the partial trace, the reduced
+state, the greedy procedure, the radius-$r$ patch and corner mosaic, \texttt{NoInteriorMax} and
+\texttt{HappyRTAllRadii}) are part of the trusted statement. They are given in
 Section~\ref{sec:background} or in the theorem that uses them, and a reader must check them.
 \item The timing figures come from one shared host and are reported as CPU and profiler time.
 \end{itemize}
 
 \section{Artifact}\label{sec:artifact}
 The Lean sources are in the \texttt{lean/} directory of the repository that accompanies this paper.
+In version~1.1 that directory holds every module cited here, imported by the root file
+\path{lean/HappyQEC.lean}; the declaration pointers in this paper are paths and line numbers in
+it. The negative-control files are the library \path{lean/Controls/}, and the axiom listings
+are \path{lean/Axioms.lean} and \path{lean/AxiomsNoMax.lean}, with their output in
+\path{evidence/axioms/}. The modules were built in the projects of the separate rounds of the
+work, not as one fresh project: the five curvature-lemma modules
+(\path{lean/HappyQEC/Tiling/Corner.lean} and the four that import it) were built against
+byte-identical copies of the modules they import \ev{evidence/build-provenance.txt}. All other modules, except the root file and the axiom listings, were identical, up to the comment edits described below, to those of one project, which was rebuilt as a whole
+\ev{evidence/build-provenance-mk.txt}, and its 143 headline theorems were re-checked by up to six kernels (Lean's default
+and paranoid modes, lean4lean, nanoda, con-leche and con-ron) through the \texttt{comparator}
+tool, with no rejection, no statement mismatch and no extra axiom. All six kernels finished for
+17 of the 143; on the other 126, the host's memory guard stopped some kernels, leaving 5 of 6
+accepting for 13 theorems, 4 of 6 for 25 and 3 of 6 for 88 (a separate run with Lean's default
+kernel alone accepted those 88). This is reported in full in \path{multikernel/REPORT.md}. The
+five curvature-lemma modules passed all six kernels in their own project
+\ev{evidence/nomax/comparator-six-kernels.log}. These runs were
+unsandboxed, which the checking tool itself flags as not trustworthy against a hostile build.
+After these builds, comments in some files were edited to replace internal project references
+with plain labels; no line was added or removed, and the text outside comments is unchanged.
+Eight comments naming internal work items remain in four files of the von Neumann and greedy
+work, so that those files
+stay byte-identical to the reviewed copies. The radius computations and their sources are in
+\path{evidence/radius/}, \path{evidence/nomax/} and \path{evidence/code/}.
 The build pins Lean \texttt{v4.36.0-rc2}, QECLean v0.2.0 at
 \texttt{47876ae4}, and QECLean's mathlib pin (\texttt{lean/lake-manifest.json}). The project sets the
 per-module option \texttt{weakLeanArgs = ["-j1"]}, which bounds memory and changes
 no build trace.
+
+\appendix
+\section{Changes in version 1.1.1 and from version 1}\label{app:changelog}
+\paragraph{Version 1.1.1 (6 December 2026).} The headline now states the von Neumann form.
+\begin{enumerate}
+\item \emph{Title and abstract:} the title and the first claim of the abstract now state the
+von Neumann result, $S_{\mathrm{vN}}(\rho_A)=(\text{minimum cut of }A)\cdot\ln 2$ for each of
+the 1722 contiguous boundary regions of the 13-tile network (Theorems~\ref{thm:vn}
+and~\ref{thm:rtvn}), with the stabilizer entropy named as the bridge to it. In version~1.1 the
+first claim was the stabilizer-entropy formula and the von Neumann form was item~(v). One
+sentence stating the scope (one pure state, contiguous regions, no mixed states, no logical
+qubits, every radius open) follows it.
+\item \emph{Receipt:} the four von Neumann modules (\path{lean/HappyQEC/PartialTrace.lean},
+\path{StabProjector.lean}, \path{VonNeumann.lean}, \path{HappyVN.lean}, byte-identical to
+version~1.1) were re-elaborated from source on 6 December 2026 with Lean \texttt{v4.36.0-rc2};
+\texttt{lake build} exited 0, and \texttt{\#print axioms} for
+\texttt{pureDensity\_eq\_stabilizerSum}, \texttt{ptrace\_stabProj},
+\texttt{vnEntropy\_reducedState} and \texttt{happy\_rt\_vonNeumann} lists only the standard
+three axioms. The negative control that claims an entropy one bit too large is still rejected.
+\end{enumerate}
+No theorem, definition or Lean file was changed; no claim was added beyond Theorems~\ref{thm:vn}
+and~\ref{thm:rtvn}.
+\paragraph{Version 1.1 (1 December 2026).}
+Version~1 (28 November 2026) is the version first placed in the public repository. Version~1.1
+(1 December 2026) changes the following.
+\begin{enumerate}
+\item \emph{New theorem:} the von Neumann entropy of the reduced state of a pure stabilizer state
+is $S(A)\ln2$ (Theorem~\ref{thm:vn}, Section~\ref{sec:vn}), with its proof summary, and RT with
+von Neumann entropy for all 1722 regions of the 13-tile network (Theorem~\ref{thm:rtvn}).
+\item \emph{New section:} operator pushing through perfect stabilizer tensors and the greedy
+algorithm on the 13-tile network (Section~\ref{sec:push}).
+\item \emph{New section:} partial results towards every radius (Section~\ref{sec:radius}): the
+tiling in Lean for every $r$, the statement \texttt{HappyRTAllRadii} as a definition only,
+computations up to radius~4 and part of radius~5, and the curvature lemma (paper proof for every
+$r$, Lean at $r=1$, Lean reduction for every $r$).
+\item \emph{Abstract, contributions, ``What is not claimed'', Limitations:} item 3a(i) is now
+closed; item 3d (RT for every radius) stays open, with its six stages listed and S1 and S2 marked as
+open, with nothing claimed.
+\item \emph{Pointers:} every theorem now cites its Lean declaration and file; several sentences of
+version~1 that ended in a colon where a pointer had been removed are completed.
+\item \emph{Related work:} a paragraph on the version~1.1 additions, with no new novelty claim;
+two references added~\cite{lyndon,bandeltchepoi}.
+\item \emph{Axiom scope:} the abstract and Section~\ref{sec:methods} now say that the
+\texttt{\#print axioms} listings cover 96 of the 137 cited declarations.
+\item \emph{Artifact:} the \path{lean/} directory now holds all cited modules, and the
+artifact section states how they were built and checked.
+\end{enumerate}
+No theorem of version~1 was changed or withdrawn.
 
 \begin{thebibliography}{99}
 \bibitem{happy} F.~Pastawski, B.~Yoshida, D.~Harlow, J.~Preskill. Holographic quantum
@@ -565,5 +966,10 @@ theory. arXiv:2607.09632 (2026).
 \bibitem{leanquantum} K.~Kasaura et al. Lean-Quantum: toward AI-assisted formalization of quantum
 information. arXiv:2607.05492 (2026).
 \bibitem{physlib} physlib (PhysLean), Lean library, \url{https://github.com/leanprover-community/physlib}.
+\bibitem{lyndon} R.~C.~Lyndon. A maximum principle for graphs. J.\ Combin.\ Theory 3 (1967)
+34--37. Not obtained by us; cited through~\cite{bandeltchepoi}.
+\bibitem{bandeltchepoi} H.-J.~Bandelt, V.~Chepoi. Metric graph theory and geometry: a survey.
+In: Surveys on Discrete and Computational Geometry, Contemp.\ Math.\ 453, AMS (2008).
+Author's preprint, p.~29 (the maximum principle).
 \end{thebibliography}
 \end{document}

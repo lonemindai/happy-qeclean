@@ -1,0 +1,3 @@
+{"kind": "honeycomb", "requested": 300, "seed": 1, "patches": 254, "skipped": 0, "checks": 1002754, "peaks": 0, "non_disc": 46}
+{"kind": "hyper", "requested": 60, "seed": 2, "patches": 60, "skipped": 0, "checks": 10472893, "peaks": 0, "non_disc": 0}
+{"kind": "hyper", "requested": 60, "seed": 2, "patches": 60, "skipped": 0, "checks": 10472893, "peaks": 0, "non_disc": 0, "patches_with_boundary_corner_in_3_tiles": 60}

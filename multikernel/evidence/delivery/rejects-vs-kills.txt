@@ -1,0 +1,9 @@
+evidence/comparator/Combined-attempt2/comparator.log 2026-11-28T03:25:31-06:00 nanoda: memguard KILL pid 2248367 9291 MB at 2026-11-28T03:25:29-06:00
+evidence/comparator/Combined-attempt2/comparator.log 2026-11-28T03:26:52-06:00 con-leche: memguard KILL pid 2288190 12495 MB at 2026-11-28T03:26:50-06:00
+evidence/comparator/Combined-attempt2/comparator.log 2026-11-28T03:28:04-06:00 con-ron: memguard KILL pid 2290218 12564 MB at 2026-11-28T03:28:02-06:00
+evidence/comparator/Combined/comparator.log 2026-11-28T12:01:06-06:00 con-leche: memguard KILL pid 2146826 11574 MB at 2026-11-28T12:01:04-06:00
+evidence/comparator/O25508675.attempt2-memguard-kill/comparator.log 2026-11-27T12:46:23-06:00 con-leche: memguard KILL pid 390760 9469 MB at 2026-11-27T12:46:22-06:00
+evidence/comparator/O25508675/comparator.log 2026-11-27T15:55:36-06:00 con-ron: memguard KILL pid 814404 11937 MB at 2026-11-27T15:55:34-06:00
+evidence/comparator/O288f7234/comparator.log 2026-11-27T19:27:51-06:00 con-leche: memguard KILL pid 1317919 12482 MB at 2026-11-27T19:27:49-06:00
+evidence/comparator/O288f7234/comparator.log 2026-11-27T19:28:35-06:00 con-ron: memguard KILL pid 1320041 11966 MB at 2026-11-27T19:28:34-06:00
+rejection lines 8; matched to a memguard kill 8; unmatched 0
