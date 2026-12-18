@@ -1,8 +1,8 @@
 # multikernel-check 2026-11-27T12:49:30-06:00
-# project /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-wall3-nomax/lean/mk
-# config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-wall3-nomax/lean/mk/comparator-wall3.json sha256 130e55b47ed55266606a0154dc8aab064dcba516b8f6c0e8e43c7a7d3aa5ba57
+# project /path/to/orders/curvature-lemma-round/lean/mk
+# config /path/to/orders/curvature-lemma-round/lean/mk/comparator-wall3.json sha256 130e55b47ed55266606a0154dc8aab064dcba516b8f6c0e8e43c7a7d3aa5ba57
 # toolchain leanprover--lean4---v4.36.0-rc2 (Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release))
-# cmd lake comparator --config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-wall3-nomax/lean/mk/comparator-wall3.json --paranoid --inadvisably-no-sandbox
+# cmd lake comparator --config /path/to/orders/curvature-lemma-round/lean/mk/comparator-wall3.json --paranoid --inadvisably-no-sandbox
 # memmax 9500M timeout 21600s
 12:49:30 WARNING: Sandbox disabled, this run is not trustworthy.
 12:49:31 Resolving dependencies

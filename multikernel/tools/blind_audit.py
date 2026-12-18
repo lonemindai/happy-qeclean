@@ -3,7 +3,7 @@
 outside the allowed set (blind/words own file, blind/defs, own output, third-party packages, ~/.elan, own tool-results)."""
 import json,sys,re,glob,os
 D,OUT=sys.argv[1],sys.argv[2]
-B="/home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/blind"
+B="/path/to/orders/multi-kernel-check/work/blind"
 rows=[];summary=[]
 for f in sorted(glob.glob(D+"/agent-*.jsonl")):
     code=None;calls=[]
@@ -21,7 +21,7 @@ for f in sorted(glob.glob(D+"/agent-*.jsonl")):
     for n,i in calls:
         s=json.dumps({k:v for k,v in i.items() if k not in("content","new_string","old_string","description")})
         bad=[]
-        for p in re.findall(r"(?:/home/openclaw|~)/[\w./*{}-]+",s):
+        for p in re.findall(r"(?:~|~)/[\w./*{}-]+",s):
             ok=(p.startswith(B+"/defs") or p==B+f"/words/{code}.md" or p==B+f"/out/{code}.lean" or p.rstrip("/") in (B,B+"/out",B+"/words")
                 or "/happy-mk/.lake/packages" in p or p.startswith("~/.elan") or "/.elan/" in p or "/tool-results/" in p)
             if not ok: bad.append(p)

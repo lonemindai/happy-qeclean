@@ -1,0 +1,16 @@
+PASS  Data.lean parsed: 18 internal edges, 42 boundary legs  [18 internal, 42 boundary]
+PASS  Data.lean network embeds in the {6,4} tiling (internal edges = shared sides; boundary legs in cyclic order)
+PASS  isometric regions (min cut = |A|): 210 of 1722, as net_isometric_count  [210]
+PASS  complement symmetry: min cut of A equals min cut of its complement
+PASS  drawn radius-0 patch has 1 tiles (struct_r0-6.jsonl)  [drawn 1]
+PASS  drawn radius-1 patch has 13 tiles (struct_r0-6.jsonl)  [drawn 13]
+PASS  drawn radius-2 patch has 85 tiles (struct_r0-6.jsonl)  [drawn 85]
+PASS  drawn radius-3 patch has 505 tiles (struct_r0-6.jsonl)  [drawn 505]
+PASS  struct_r0-6.jsonl boundary legs obey b_{r+2}+b_r = 6 b_{r+1} (bLen_rec)  [[6, 42, 246, 1434, 8358, 48714, 283926]]
+PASS  b_6/b_5 near 3+2*sqrt2  [5.828427]
+PASS  greedy cut = minimum cut on all 1722 regions (greedy_eq_mincut)
+PASS  figure-3 greedy region (legs 1..21) cut equals its minimum cut  [greedy 7, min 7]
+PASS  corner mosaic of radius 1: 48 corners, 60 sides, 6 interior corners (struct_r0-6.jsonl)  [V=48 E=60 interior=6]
+PASS  NoInteriorMax at radius 1: no interior corner is a local maximum of distance from any boundary corner  [42 boundary corners x 6 interior corners, peaks 0]
+figure-3 greedy region: legs 1..21 (|A| = 21), absorption order [2, 3, 7, 1, 0, 9, 10, 4]
+checks: 14 of 14 pass

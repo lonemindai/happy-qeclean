@@ -1,5 +1,5 @@
 2026-11-27T16:01:53-06:00
-TREE /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-core FILE /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-core/AxiomsInventory.lean
+TREE /path/to/orders/multi-kernel-check/work/happy-core FILE /path/to/orders/multi-kernel-check/work/happy-core/AxiomsInventory.lean
 'Happy.Perfect.perfectB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Happy.Perfect.perfectB_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Happy.Perfect.perfectB_complete' depends on axioms: [propext, Quot.sound]
@@ -13,7 +13,7 @@ TREE /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy
 'Happy.RT.entropy_no_truncation' depends on axioms: [propext, Quot.sound]
 'Happy.RT.certs_nonempty' does not depend on any axioms
 'Happy.RT.rt_all_contiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
-	Command being timed: "lean /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-core/AxiomsInventory.lean"
+	Command being timed: "lean /path/to/orders/multi-kernel-check/work/happy-core/AxiomsInventory.lean"
 	User time (seconds): 0.33
 	System time (seconds): 0.90
 	Percent of CPU this job got: 2%

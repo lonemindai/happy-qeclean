@@ -1,2 +1,2 @@
-# 2026-11-28T14:55:57-06:00 cmd: LEAN_NUM_THREADS=1 leanchecker --fresh -v HappyQEC.Boundary   (timeout 7743s, cwd /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk, LEAN_PATH from lake env)
+# 2026-11-28T14:55:57-06:00 cmd: LEAN_NUM_THREADS=1 leanchecker --fresh -v HappyQEC.Boundary   (timeout 7743s, cwd /path/to/orders/multi-kernel-check/work/happy-mk, LEAN_PATH from lake env)
 # exit 124

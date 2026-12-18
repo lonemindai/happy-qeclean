@@ -1,9 +1,9 @@
 #!/bin/bash
 # combined_default.sh : Lean default kernel ONLY on the Combined export (2026-11-28). The three --paranoid attempts never
 # reached it. Separate run, separate log dir; its result is not merged into any six-kernel verdict.
-K=/home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel; P=$K/work/happy-mk
+K=/path/to/orders/multi-kernel-check; P=$K/work/happy-mk
 log(){ echo "$(date -Is) $*" >> $K/evidence/PIPELINE.log; }
-wake(){ /home/openclaw/.openclaw/workspace-toolsmith/bin/wake-enqueue agent:einstein:ticket-happy-multikernel "[happy-multikernel pipeline] $*" 5 happy-multikernel >> $K/evidence/PIPELINE.log 2>&1; log "wake rc=$? : $*"; }
+wake(){ /path/to/host-tools/bin/wake-enqueue session:multi-kernel-check "[multi-kernel-check pipeline] $*" 5 multi-kernel-check >> $K/evidence/PIPELINE.log 2>&1; log "wake rc=$? : $*"; }
 D=$K/evidence/comparator/Combined-default-only
 to=$(( $(date -d 'today 16:30' +%s) - $(date +%s) ))
 log "combined default-only start, timeout ${to}s"

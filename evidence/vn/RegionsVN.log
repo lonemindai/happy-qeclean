@@ -2,7 +2,7 @@
 lean -j1 RegionsVN.lean
 'RegionsVN.vn_0_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RegionsVN.vn_41_41' depends on axioms: [propext, Classical.choice, Quot.sound]
-	Command being timed: "/home/openclaw/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean -j1 RegionsVN.lean"
+	Command being timed: "~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean -j1 RegionsVN.lean"
 	User time (seconds): 41.95
 	System time (seconds): 22.82
 	Percent of CPU this job got: 31%

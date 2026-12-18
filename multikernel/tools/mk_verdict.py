@@ -17,7 +17,7 @@ for k in K:
 COMM={"leanchecker":"Lean default","leanchecker-paranoid":"Lean paranoid","lean4lean":"lean4lean","nanoda_bin":"nanoda","con-leche":"con-leche","con-ron":"con-ron"}
 killed=[]
 try:
-    for l in open(os.environ.get("MEMGUARD_LOG","/home/openclaw/.openclaw/workspace-toolsmith/memguard/kills.jsonl")):
+    for l in open(os.environ.get("MEMGUARD_LOG","/path/to/host-tools/memguard/kills.jsonl")):
         r=json.loads(l)
         t=datetime.datetime.strptime(r["t"],"%Y-%m-%dT%H:%M:%S%z").timestamp()
         if t0-5<=t<=t1+5 and r.get("action")=="KILL":

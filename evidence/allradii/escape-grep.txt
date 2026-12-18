@@ -1,0 +1,3 @@
+# Search of every .lean file under lean/ (not .lake/) for sorry, admit, native_decide, implemented_by,
+# extern, and axiom declarations. Hits inside comments are listed too; a hit in code would be a failure.
+files searched: 161; lines matching (any): 0; matches in code (comments removed): 0

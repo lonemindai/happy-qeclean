@@ -1,6 +1,6 @@
-# 2026-11-28T13:15:52-06:00 cmd: LEAN_NUM_THREADS=1 lean --run /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/tools/replay-one.lean HappyQEC.Boundary.Chunks3   (cwd /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk, LEAN_PATH from lake env)
+# 2026-11-28T13:15:52-06:00 cmd: LEAN_NUM_THREADS=1 lean --run /path/to/orders/multi-kernel-check/tools/replay-one.lean HappyQEC.Boundary.Chunks3   (cwd /path/to/orders/multi-kernel-check/work/happy-mk, LEAN_PATH from lake env)
 replay-one OK HappyQEC.Boundary.Chunks3 constants=129
-	Command being timed: "lean --run /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/tools/replay-one.lean HappyQEC.Boundary.Chunks3"
+	Command being timed: "lean --run /path/to/orders/multi-kernel-check/tools/replay-one.lean HappyQEC.Boundary.Chunks3"
 	User time (seconds): 690.65
 	System time (seconds): 144.47
 	Percent of CPU this job got: 69%

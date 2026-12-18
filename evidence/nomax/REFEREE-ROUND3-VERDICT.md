@@ -52,7 +52,7 @@ None found.
 - m6: The Part A cross-check (b) cites Davis theorem/lemma numbers that I did not verify. They are explicitly marked "not used in the proof" and do not affect the verdict. Likewise the references to PRIOR-ART.md, REPORT.md and the instruments are outside the proof and were not read.
 
 ## Referee's own checks (evidence, not proof)
-I wrote my own throwaway builder of the recipe complex X_r (STATEMENT item 3) in /tmp, independent of the author's tools, and checked r = 0..3:
+I wrote my own throwaway builder of the recipe complex X_r (STATEMENT item 3) in a scratch directory, independent of the author's tools, and checked r = 0..3:
 - F = 1, 13, 85, 505
 - χ = 1 at every r
 - boundary vertices distinct, each in k ∈ {1,2} hexagons, with k matching the recipe's counts

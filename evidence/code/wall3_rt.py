@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""wall3_rt.py - falsification instrument for Wall-3 S0 (ticket 20261126-einstein-bf4d88d6-r4).
+"""wall3_rt.py - falsification instrument for Wall-3 S0 (work item Obf4d88d6_r4).
 
 Checks  stabEntropy(A) = mincut(A)  for EVERY contiguous boundary region A of the holographic
 hexagon state (HaPPY arXiv:1503.06237 Fig. 4a: {6,4} tiling, one 6-leg perfect tensor per
@@ -41,7 +41,7 @@ import time
 from collections import deque
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-WS_TOOLS = "/home/openclaw/.openclaw/workspace-einstein/tools"
+WS_TOOLS = "/path/to/work/tools"
 
 FIVE_QUBIT = ["XZZXI", "IXZZX", "XIXZZ", "ZXIXZ"]
 SIX_PERFECT = [s + "I" for s in FIVE_QUBIT] + ["XXXXXX", "ZZZZZZ"]  # HaPPY eq. (A.5)
@@ -388,7 +388,7 @@ def maxflow_cut(nT, internal, bnd_tiles, A):
 def parent_network():
     """Data.lean lists of the parent 5b4fd229 (kernel-checked RT, 1722 regions)."""
     import re
-    src = open("/home/openclaw/.openclaw/workspace-einstein/happy-qec/HappyQEC/Data.lean").read()
+    src = open("/path/to/work/happy-qec/HappyQEC/Data.lean").read()
     m = re.search(r"def internal : List \(Nat × Nat × Nat × Nat\) := \[(.*?)\]\n", src)
     internal = [tuple(int(v) for v in g) for g in re.findall(r"\((\d+), (\d+), (\d+), (\d+)\)", m.group(1))]
     m = re.search(r"def boundary : List \(Nat × Nat\) := \[(.*?)\]\n", src)

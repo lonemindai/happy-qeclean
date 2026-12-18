@@ -1,4 +1,4 @@
 #!/bin/bash
-for c in O288f7234 O5b4fd229 Oaa67a1c7_r2 O40aeb8dc_b; do /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/tools/lean_ro.sh /home/openclaw/.openclaw/workspace-einstein/happy-greedy /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/draft/Pre_$c.lean /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/draft/Pre_$c.log; done
-/home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/tools/lean_ro.sh /home/openclaw/.openclaw/workspace-einstein/happy-push /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/draft/Pre_O40aeb8dc_a.lean /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/draft/Pre_O40aeb8dc_a.log
-date -Is > /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/draft/PRE_DONE
+for c in O288f7234 O5b4fd229 Oaa67a1c7_r2 O40aeb8dc_b; do /path/to/orders/multi-kernel-check/tools/lean_ro.sh /path/to/work/happy-greedy /path/to/orders/multi-kernel-check/work/draft/Pre_$c.lean /path/to/orders/multi-kernel-check/work/draft/Pre_$c.log; done
+/path/to/orders/multi-kernel-check/tools/lean_ro.sh /path/to/work/happy-push /path/to/orders/multi-kernel-check/work/draft/Pre_O40aeb8dc_a.lean /path/to/orders/multi-kernel-check/work/draft/Pre_O40aeb8dc_a.log
+date -Is > /path/to/orders/multi-kernel-check/work/draft/PRE_DONE

@@ -2,9 +2,9 @@
 """List the .lean (and lakefile/manifest/toolchain) artifacts of each delivered HaPPY order's
 latest delivery record, with sha256, and check the file on disk still matches."""
 import json, glob, hashlib, os, sys
-D = "/home/openclaw/.openclaw/shared/cadre-ops/flow/deliveries"
-ORDERS = sys.argv[1:] or ["20261125-einstein-25508675","20261125-einstein-288f7234","20261125-einstein-5b4fd229",
-  "20261126-einstein-aa67a1c7-r2","20261126-einstein-bf4d88d6-r4","20261126-einstein-40aeb8dc-a","20261126-einstein-40aeb8dc-b"]
+D = "/path/to/ledger/flow/deliveries"
+ORDERS = sys.argv[1:] or ["25508675","288f7234","5b4fd229",
+  "aa67a1c7-r2","bf4d88d6-r4","40aeb8dc-a","40aeb8dc-b"]
 def sha(p):
     h=hashlib.sha256(); h.update(open(p,'rb').read()); return h.hexdigest()
 for o in ORDERS:
@@ -19,5 +19,5 @@ for o in ORDERS:
         n+=1
         cur = sha(p) if os.path.exists(p) else "MISSING"
         m = cur==a["sha256"]; ok+=m
-        print(f"{'OK ' if m else 'BAD'} {a['sha256'][:16]} {a['bytes']:>8} {p.replace('/home/openclaw/.openclaw/workspace-einstein/','')}")
+        print(f"{'OK ' if m else 'BAD'} {a['sha256'][:16]} {a['bytes']:>8} {p.replace('/path/to/work/','')}")
     print(f"# {o}: {ok}/{n} lean-related artifacts match on disk\n")

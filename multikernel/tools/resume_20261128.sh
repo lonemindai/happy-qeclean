@@ -9,11 +9,11 @@
 #   1. replay-one HappyQEC.Boundary (the parent: the one module no other call replayed)
 #   2. Combined attempt 3 (timeout so it ends by 15:30 CST)
 #   3. replay-one Boundary.Chunks0..7 (duplicates of the per-module leanchecker calls) while before 16:30 CST
-K=/home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel
+K=/path/to/orders/multi-kernel-check
 P=$K/work/happy-mk; D=$K/evidence/leanchecker-boundary
 export PATH=$HOME/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin:$PATH
 log(){ echo "$(date -Is) $*" >> $K/evidence/PIPELINE.log; }
-wake(){ /home/openclaw/.openclaw/workspace-toolsmith/bin/wake-enqueue agent:einstein:ticket-happy-multikernel "[happy-multikernel pipeline] $*" 5 happy-multikernel >> $K/evidence/PIPELINE.log 2>&1; log "wake rc=$? : $*"; }
+wake(){ /path/to/host-tools/bin/wake-enqueue session:multi-kernel-check "[multi-kernel-check pipeline] $*" 5 multi-kernel-check >> $K/evidence/PIPELINE.log 2>&1; log "wake rc=$? : $*"; }
 trap 'rc=$?; [ -f $K/evidence/RESUME28_DONE ] || wake "resume_20261128.sh EXITED rc=$rc before finishing; see evidence/PIPELINE.log"' EXIT
 log "resume_20261128 start (host up since $(uptime -s))"
 cd $P || exit 99

@@ -21,7 +21,7 @@
 #   theorem  statement  axioms  Lean-default  Lean-paranoid  lean4lean  nanoda  con-leche  con-ron  verdict
 #   statement/axioms: match/MISMATCH, ok/FORBIDDEN, or not-reached.  kernel cells: accept / REJECT / not-reached.
 #   verdict: PASS only when comparator exited 0 and all six kernels printed "accepts".  A run that was killed
-#   (signal, OOM, timeout, host freeze; memguard kills are read from workspace-toolsmith/memguard/kills.jsonl)
+#   (signal, OOM, timeout, host freeze; memguard kills are read from host-tools/memguard/kills.jsonl)
 #   or that stopped early is PARTIAL with the kernels completed so far;
 #   it is never written as PASS.
 # Kernel verdicts are per export: comparator exports all CONFIG theorems (with their dependency closure) into

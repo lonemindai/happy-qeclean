@@ -1,4 +1,4 @@
-/* nomax_c.c - bar 4 instrument (ticket 20261127-einstein-wall3-nomax).
+/* nomax_c.c - bar 4 instrument (work item curvature-lemma-round).
  * Builds the corner-level {6,4} mosaic exactly as tools/wall3_rt.py:vertex_tiling (same vertex
  * ids, same tile order), then for a set of sources u checks, in the skeleton Gamma_r of B_r:
  *   - NoInteriorMax: interior corners v != u with no strictly farther neighbour (the S0 count);

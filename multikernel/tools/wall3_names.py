@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""wall3_names.py [--write] : every theorem of 20261127-einstein-wall3-nomax named in its delivered REPORT.md
+"""wall3_names.py [--write] : every theorem of work item curvature-lemma-round named in its delivered REPORT.md
 (anywhere in the file), with report line, file:line, delivery sha256 and its row in that order's verdict.tsv."""
 import re,json,sys,glob,hashlib
-T="/home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-wall3-nomax/"
-rec=open("/home/openclaw/.openclaw/shared/cadre-ops/flow/deliveries/20261127-einstein-wall3-nomax/sub1-pass1-1.json").read()
+T="/path/to/orders/curvature-lemma-round/"
+rec=open("/path/to/ledger/flow/deliveries/curvature-lemma-round/sub1-pass1-1.json").read()
 d=json.loads(rec); shas={}
 def walk(x):
     if isinstance(x,dict):
@@ -30,16 +30,16 @@ for s,n in sorted(seen.items(),key=lambda x:(x[1],x[0])):
     full,f,i=decl[s]; h=shas.get(f); assert h==hashlib.sha256(open(f,'rb').read()).hexdigest(),f
     out.append(f"| {n} | `HappyQEC.Tiling.{full}` | {f.split('/lean/')[1]}:{i} | {h[:16]} | no, left out | {ver.get(s,'NOT IN verdict.tsv')} |")
 rsha=shas[T+"REPORT.md"][:16]
-sec=f"""## Left out by name: 20261127-einstein-wall3-nomax headline theorems
+sec=f"""## Left out by name: work item curvature-lemma-round headline theorems
 
-Order 20261127-einstein-wall3-nomax was delivered on 2026-11-27 at 13:39, after this ticket's run set was frozen. None of its theorems is part of this ticket's 143 or of its comparator, axiom or leanchecker runs. Reason for leaving each one out: delivered after the freeze, and checked by that order's own bar 8 with this ticket's instrument (last column, read from its evidence/multikernel/main/verdict.tsv; not re-run here). The list is every theorem of that order named anywhere in its delivered REPORT.md (sha256 {rsha}), made by tools/wall3_names.py. Paths are relative to that order's folder, lean/. The commit column of the main table is replaced, as there, by the delivery sha256.
+Order work item curvature-lemma-round was delivered on 2026-11-27 at 13:39, after this ticket's run set was frozen. None of its theorems is part of this ticket's 143 or of its comparator, axiom or leanchecker runs. Reason for leaving each one out: delivered after the freeze, and checked by that order's own bar 8 with this ticket's instrument (last column, read from its evidence/multikernel/main/verdict.tsv; not re-run here). The list is every theorem of that order named anywhere in its delivered REPORT.md (sha256 {rsha}), made by tools/wall3_names.py. Paths are relative to that order's folder, lean/. The commit column of the main table is replaced, as there, by the delivery sha256.
 
 """+"\n".join(out)+f"""
 
 Names listed: {len(seen)}. That report's main claim, `NoInteriorMax r` for every r, is proved on paper only (its PROOF.md); there is no Lean theorem of that statement for every r to inventory. The Lean theorem for r = 1 is in the table.
 """
 if '--write' in sys.argv:
-    p=T.replace('wall3-nomax','happy-multikernel')+"INVENTORY.md"; t=open(p).read()
+    p=T.replace('curvature-lemma-round','multi-kernel-check')+"INVENTORY.md"; t=open(p).read()
     t=t.split("\n## Left out by name: 20261127")[0].rstrip()+"\n\n"+sec
     open(p,'w').write(t)
 print(sec)

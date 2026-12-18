@@ -1,5 +1,5 @@
 /* gf2_intervals.c - exact GF(2) interval entropies for a pure stabilizer state on a ring.
- * Ticket 20261126-einstein-bf4d88d6-r4 (Wall-3 S0).  Same algorithm as
+ * Work item Obf4d88d6_r4 (Wall-3 S0).  Same algorithm as
  * wall3_rt.entropies_from_start (incremental column-space basis keyed by highest bit),
  * in C for radius 4.  Input file (little-endian uint64):
  *   nb, W, then 2*nb columns of W words (column 2q = X part of qubit q, 2q+1 = Z part,

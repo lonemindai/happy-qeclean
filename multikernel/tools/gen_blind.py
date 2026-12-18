@@ -5,7 +5,7 @@ the delivered theorem of that name. Default proof: `by exact @_root_.<full>`; a 
 work/blind/bridges/<code>/<full>.lean (the term or `by` block only) replaces it. Prints the theorem count and which
 names use a hand-written bridge. Writes into work/blind/gen/<project>/ ; nothing in the lake projects is touched."""
 import os,re,glob,sys
-K="/home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/"; B=K+"work/blind/"
+K="/path/to/orders/multi-kernel-check/"; B=K+"work/blind/"
 mod={l.split("\t")[1]:l.split("\t")[2] for l in open(K+"work/deps.tsv") if l.startswith("DEPS\t")}
 inv=[l.split("\t") for l in open(K+"work/inventory.tsv")]
 total=0;hand=[]

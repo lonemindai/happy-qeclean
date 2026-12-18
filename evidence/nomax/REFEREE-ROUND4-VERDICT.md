@@ -65,4 +65,4 @@ Results:
 - Strong-form violations (u ≠ v with fewer than 2 ascending neighbours): 0.
 - d_r = d_{B_4} on all vertex pairs of B_r for r = 0, 1, 2: 0 mismatches.
 
-The r = 1 count of 13 tiles also matches the recipe (1 + 6 vertex tiles + 6 edge tiles). Scripts were scratch files in /tmp/ref4 and are not part of the review.
+The r = 1 count of 13 tiles also matches the recipe (1 + 6 vertex tiles + 6 edge tiles). Scripts were scratch files in <scratch-dir> and are not part of the review.

@@ -1,0 +1,6 @@
+# leanchecker replay, 2026-12-16, working project; module T1.X there is lean/HappyQEC/Tiling/T1/X.lean here (code-identical up to imports)
+T1.Basic rc=0 2026-12-16T14:21:21-06:00 0:09.30
+T1.Fan rc=0 2026-12-16T14:21:27-06:00 0:06.63
+T1.Tiling64 rc=0 2026-12-16T14:21:34-06:00 0:06.84
+T1.Cover rc=0 2026-12-16T14:21:44-06:00 0:09.68
+T1.Inj rc=0 2026-12-16T14:21:53-06:00 0:08.66

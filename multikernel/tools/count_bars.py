@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""count_bars.py BAR : the denominator check for an every/all/each bar of order 20261127-einstein-happy-multikernel.
+"""count_bars.py BAR : the denominator check for an every/all/each bar of work item multi-kernel-check.
   1  every theorem cited in a headline/statement section (work/candidates.tsv) is inventoried or excluded with a reason
   2  every inventoried theorem has a challenge block (sorry), a report quote and a one-line why in CHALLENGE-FIDELITY.md
   3  every order's comparator run has a verdict row for each of its theorems, with all six kernel cells
@@ -10,7 +10,7 @@ import os, re, sys, json
 K = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); W = K + "/work/"
 bar = sys.argv[1]
 def code(o): return "O" + o.split("einstein-")[1].replace("-", "_")
-def proj(o): return W + ("happy-core" if o == "20261125-einstein-25508675" else "happy-mk")
+def proj(o): return W + ("happy-core" if o == "25508675" else "happy-mk")
 inv = [l.rstrip("\n").split("\t") for l in open(W + "inventory.tsv")]
 bad = 0
 if bar == "1":

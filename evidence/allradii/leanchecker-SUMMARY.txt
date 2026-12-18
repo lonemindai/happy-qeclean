@@ -1,0 +1,10 @@
+# leanchecker replay, 2026-12-08, working project (modules code-identical to lean/HappyQEC/S4; RTC = comparator challenge/solution files)
+HappyQEC.S4.Ring rc=0 replayed=1 wall=178s maxrss_kb=3089460 at=2026-12-08T15:03:43-06:00
+HappyQEC.S4.Arc rc=0 replayed=1 wall=218s maxrss_kb=3018516 at=2026-12-08T15:07:21-06:00
+HappyQEC.S4.Local rc=0 replayed=1 wall=54s maxrss_kb=1676732 at=2026-12-08T15:08:15-06:00
+HappyQEC.S4.Peel rc=0 replayed=1 wall=26s maxrss_kb=3071468 at=2026-12-08T15:08:41-06:00
+HappyQEC.S4.Window rc=0 replayed=1 wall=113s maxrss_kb=3035136 at=2026-12-08T15:10:34-06:00
+HappyQEC.S4.Step rc=0 replayed=1 wall=96s maxrss_kb=3049304 at=2026-12-08T15:12:10-06:00
+HappyQEC.S4.Main rc=0 replayed=1 wall=28s maxrss_kb=2876440 at=2026-12-08T15:12:38-06:00
+HappyQEC.RTC.Challenge rc=0 replayed=1 wall=137s maxrss_kb=2860872 at=2026-12-08T15:14:55-06:00
+HappyQEC.RTC.Solution rc=0 replayed=1 wall=78s maxrss_kb=2777180 at=2026-12-08T15:16:13-06:00

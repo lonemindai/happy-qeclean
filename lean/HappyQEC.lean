@@ -1,4 +1,4 @@
--- HappyQEC v1.1: union of every delivered HaPPY module (orders 288f7234, 5b4fd229, aa67a1c7-r2, bf4d88d6-r4, 40aeb8dc-a, 40aeb8dc-b, wall3-nomax)
+-- HappyQEC v1.1: union of every delivered HaPPY module (batches B to G of VERIFICATION.md, and the curvature-lemma round)
 import HappyQEC.Bitmask
 import HappyQEC.Rank
 import HappyQEC.Entropy
@@ -43,3 +43,21 @@ import HappyQEC.Tiling.NoMax
 import HappyQEC.Tiling.NoMaxSmall1
 import HappyQEC.Tiling.NoMaxLemmas1
 import HappyQEC.Tiling.NegControlNoMax
+-- version 1.2: RT for every radius (stages S2, S4, S5, S6)
+import HappyQEC.S2.CutBound
+import HappyQEC.S2.CutBoundPatch
+import HappyQEC.S5.LowerBound
+import HappyQEC.S6.Assembly
+import HappyQEC.S4.Arc
+import HappyQEC.S4.Local
+import HappyQEC.S4.Ring
+import HappyQEC.S4.Peel
+import HappyQEC.S4.Window
+import HappyQEC.S4.Step
+import HappyQEC.S4.Main
+-- version 1.2: the patch is the radius-r ball of the {6,4} tiling
+import HappyQEC.Tiling.T1.Basic
+import HappyQEC.Tiling.T1.Fan
+import HappyQEC.Tiling.T1.Tiling64
+import HappyQEC.Tiling.T1.Cover
+import HappyQEC.Tiling.T1.Inj

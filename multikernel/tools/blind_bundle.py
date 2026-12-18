@@ -3,7 +3,7 @@
 defs/  = delivered Lean sources with every theorem/lemma/example, every comment and #-command removed and long data elided.
 words/ = per order: each theorem's name and plain-words quote from the report, plus the report's prose (no code blocks, no tables)."""
 import os,re,glob,hashlib
-T="/home/openclaw/.openclaw/workspace-einstein/tickets/"; K=T+"20261127-einstein-happy-multikernel/"; B=K+"work/blind/"
+T="/path/to/orders/"; K=T+"multi-kernel-check/"; B=K+"work/blind/"
 def uncomment(s):
     out=[];i=0;d=0;n=len(s)
     while i<n:
@@ -54,7 +54,7 @@ for proj,sub in (("happy-mk","HappyQEC"),("happy-core","LeanLab/Happy")):
             keep.append(b);stats[1]+=1
         dst=B+"defs/"+proj+"/"+rel; os.makedirs(os.path.dirname(dst),exist_ok=True)
         txt="\n\n".join(keep)+"\n"; open(dst,"w").write(txt); man.append(dst)
-TK={"20261126-einstein-aa67a1c7-r2":"20261126-einstein-aa67a1c7"}
+TK={"aa67a1c7-r2":"aa67a1c7"}
 rows={}
 for l in open(K+"work/quotes.tsv"):
     o,line,full,q=l.rstrip("\n").split("\t",3); rows.setdefault(o,[]).append((int(line),full,q))

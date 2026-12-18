@@ -6,7 +6,7 @@ K = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMM = {"Lean default": "leanchecker", "Lean paranoid": "leanchecker-paranoid", "lean4lean": "lean4lean", "nanoda": "nanoda_bin", "con-leche": "con-leche", "con-ron": "con-ron"}
 raw, matched = {}, []   # the matched memguard records themselves, saved so the match can be checked from the delivery
 kills = []
-for l in open("/home/openclaw/.openclaw/workspace-toolsmith/memguard/kills.jsonl"):
+for l in open("/path/to/host-tools/memguard/kills.jsonl"):
     r = json.loads(l)
     if r.get("action") == "KILL":
         kills.append((datetime.datetime.strptime(r["t"], "%Y-%m-%dT%H:%M:%S%z"), r["victim"]["comm"], r["victim"]["tot_mb"], r["victim"]["pid"]))

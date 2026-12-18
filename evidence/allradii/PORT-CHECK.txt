@@ -1,0 +1,33 @@
+# Port check, version 1.2. Each ported module is compared with its source in the working project after
+# removing comments (block and line) and blank lines. "code-identical" = no difference at all;
+# for the five tiling modules the only allowed difference is the import lines (T1.X -> HappyQEC.Tiling.T1.X).
+
+code-identical  lean/HappyQEC/S2/CutBound.lean  <- working project HappyQEC/S2/CutBound.lean  (370 code lines)
+code-identical  lean/HappyQEC/S2/CutBoundPatch.lean  <- working project HappyQEC/S2/CutBoundPatch.lean  (72 code lines)
+code-identical  lean/HappyQEC/S4/Arc.lean  <- working project HappyQEC/S4/Arc.lean  (133 code lines)
+code-identical  lean/HappyQEC/S4/Local.lean  <- working project HappyQEC/S4/Local.lean  (52 code lines)
+code-identical  lean/HappyQEC/S4/Main.lean  <- working project HappyQEC/S4/Main.lean  (309 code lines)
+code-identical  lean/HappyQEC/S4/Peel.lean  <- working project HappyQEC/S4/Peel.lean  (235 code lines)
+code-identical  lean/HappyQEC/S4/Ring.lean  <- working project HappyQEC/S4/Ring.lean  (145 code lines)
+code-identical  lean/HappyQEC/S4/Step.lean  <- working project HappyQEC/S4/Step.lean  (212 code lines)
+code-identical  lean/HappyQEC/S4/Window.lean  <- working project HappyQEC/S4/Window.lean  (153 code lines)
+code-identical  lean/HappyQEC/S5/LowerBound.lean  <- working project HappyQEC/S5/LowerBound.lean  (536 code lines)
+code-identical  lean/HappyQEC/S6/Assembly.lean  <- working project HappyQEC/S6/Assembly.lean  (97 code lines)
+code-identical up to imports  lean/HappyQEC/Tiling/T1/Basic.lean  <- working project T1/Basic.lean  (467 code lines; import lines changed: 0)
+code-identical up to imports  lean/HappyQEC/Tiling/T1/Fan.lean  <- working project T1/Fan.lean  (283 code lines; import lines changed: 1)
+    import T1.Basic  ->  import HappyQEC.Tiling.T1.Basic
+code-identical up to imports  lean/HappyQEC/Tiling/T1/Tiling64.lean  <- working project T1/Tiling64.lean  (101 code lines; import lines changed: 0)
+code-identical up to imports  lean/HappyQEC/Tiling/T1/Cover.lean  <- working project T1/Cover.lean  (306 code lines; import lines changed: 2)
+    import T1.Fan  ->  import HappyQEC.Tiling.T1.Fan
+    import T1.Tiling64  ->  import HappyQEC.Tiling.T1.Tiling64
+code-identical up to imports  lean/HappyQEC/Tiling/T1/Inj.lean  <- working project T1/Inj.lean  (253 code lines; import lines changed: 1)
+    import T1.Cover  ->  import HappyQEC.Tiling.T1.Cover
+
+Statement.lean sha256 31618250aaf6f8161a4599ec238b5fac2cd816b474388c2e6276d5b426d67523  == v1.1 31618250aaf6f8161a4599ec238b5fac2cd816b474388c2e6276d5b426d67523
+Statement.lean sha256 31618250aaf6f8161a4599ec238b5fac2cd816b474388c2e6276d5b426d67523  == v1.1.2 31618250aaf6f8161a4599ec238b5fac2cd816b474388c2e6276d5b426d67523
+
+Changes under lean/ against v1.1.2 other than added files (git diff --name-status):
+    M	lean/HappyQEC.lean
+added files under lean/: 17
+
+RESULT bad=0

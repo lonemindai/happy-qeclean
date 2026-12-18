@@ -1,5 +1,5 @@
 2026-11-27T18:11:51-06:00
-TREE /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk FILE /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/AxiomsInventory.lean
+TREE /path/to/orders/multi-kernel-check/work/happy-mk FILE /path/to/orders/multi-kernel-check/work/happy-mk/AxiomsInventory.lean
 'HappyQEC.Tile.mulVec_opOfMask' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HappyQEC.rt_all_contiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HappyQEC.happy_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -130,7 +130,7 @@ TREE /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy
 'HappyQEC.GreedyHappy.strictBad_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HappyQEC.Tiling.legsPartition_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HappyQEC.Tiling.legsPartition_2' depends on axioms: [propext, Classical.choice, Quot.sound]
-	Command being timed: "lean /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/AxiomsInventory.lean"
+	Command being timed: "lean /path/to/orders/multi-kernel-check/work/happy-mk/AxiomsInventory.lean"
 	User time (seconds): 2.56
 	System time (seconds): 2.50
 	Percent of CPU this job got: 88%

@@ -1,0 +1,24 @@
+# Six-kernel check (lake comparator --paranoid, unsandboxed: no bwrap on the host), 2026-12-08, in the working project
+# whose modules are code-identical to lean/HappyQEC/S2, S4, S5, S6 (see PORT-CHECK.txt). Eight challenge statements:
+theorem	statement	axioms	Lean default	Lean paranoid	lean4lean	nanoda	con-leche	con-ron	verdict
+HappyRTChallenge.s2_le_cut	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyRTChallenge.s5_cut_le	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyRTChallenge.isMinCut_of_split	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyRTChallenge.happyRTAllRadii_of_split	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyRTChallenge.happyRTAllRadii_iff_attained	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyRTChallenge.peelSplit_zero	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyRTChallenge.happyRTAllRadii	match	ok	accept	accept	accept	accept	accept	accept	PASS
+HappyRTChallenge.peelSplit_all	match	ok	accept	accept	accept	accept	accept	accept	PASS
+# Negative control 1: altered challenge (S5 without its cover hypothesis; statement with len <= n): refused before any kernel
+theorem	statement	axioms	Lean default	Lean paranoid	lean4lean	nanoda	con-leche	con-ron	verdict
+HappyRTChallenge.s2_le_cut	MISMATCH(HappyRTChallenge.s5_cut_le)	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	REFUSED
+HappyRTChallenge.s5_cut_le	MISMATCH(HappyRTChallenge.s5_cut_le)	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	REFUSED
+HappyRTChallenge.isMinCut_of_split	MISMATCH(HappyRTChallenge.s5_cut_le)	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	REFUSED
+HappyRTChallenge.happyRTAllRadii_of_split	MISMATCH(HappyRTChallenge.s5_cut_le)	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	REFUSED
+HappyRTChallenge.happyRTAllRadii_iff_attained	MISMATCH(HappyRTChallenge.s5_cut_le)	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	REFUSED
+HappyRTChallenge.peelSplit_zero	MISMATCH(HappyRTChallenge.s5_cut_le)	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	REFUSED
+HappyRTChallenge.happyRTAllRadii	MISMATCH(HappyRTChallenge.s5_cut_le)	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	REFUSED
+HappyRTChallenge.peelSplit_all	MISMATCH(HappyRTChallenge.s5_cut_le)	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	REFUSED
+# Negative control 2: altered headline alone (len <= n in place of len < n): refused
+theorem	statement	axioms	Lean default	Lean paranoid	lean4lean	nanoda	con-leche	con-ron	verdict
+HappyRTChallenge.happyRTAllRadii	MISMATCH(HappyRTChallenge.happyRTAllRadii)	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	not-reached	REFUSED

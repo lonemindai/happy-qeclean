@@ -10,7 +10,7 @@ NegControlFail.lean:11:83: error: unsolved goals
 ⊢ ↑(stabEntropy happyGroup (regionOf (interval 0 1))) * Real.log 2 =
     ↑(stabEntropy happyGroup (regionOf (interval 0 1))) * Real.log 2 + Real.log 2
 Command exited with non-zero status 1
-	Command being timed: "/home/openclaw/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean NegControlFail.lean"
+	Command being timed: "~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean NegControlFail.lean"
 	User time (seconds): 3.64
 	System time (seconds): 3.38
 	Percent of CPU this job got: 91%

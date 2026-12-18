@@ -46,7 +46,7 @@ LEAN_PATH=$(lake env printenv LEAN_PATH) /usr/bin/time -v $(lake env which lean)
 'HappyQEC.HappyVN.isMinCut_unique' depends on axioms: [propext, Quot.sound]
 'HappyQEC.HappyVN.happy_vn_off_by_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HappyQEC.HappyVN.happy_vn_wrong_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
-	Command being timed: "/home/openclaw/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean AxiomsVN.lean"
+	Command being timed: "~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean AxiomsVN.lean"
 	User time (seconds): 3.99
 	System time (seconds): 5.42
 	Percent of CPU this job got: 40%

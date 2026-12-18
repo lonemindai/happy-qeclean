@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """blind_leak.py : does any delivered theorem signature (or a >=40-character run of one) appear in what the blind writers could read?"""
 import json,re,subprocess,glob
-K="/home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/"
+K="/path/to/orders/multi-kernel-check/"
 norm=lambda s:re.sub(r"\s+","",s.replace("`","").replace("\\|","|"))
 seen={p:norm(open(p).read()) for p in glob.glob(K+"work/blind/words/*.md")+glob.glob(K+"work/blind/defs/**/*.lean",recursive=True)}
 n=0;hits=[]

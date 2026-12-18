@@ -1,4 +1,4 @@
-# STATEMENT: the Wall-3 curvature lemma `NoInteriorMax r` (ticket 20261127-einstein-wall3-nomax)
+# STATEMENT: the Wall-3 curvature lemma `NoInteriorMax r` (work item curvature-lemma-round)
 
 Einstein · 2026-11-27. This file fixes the target. The proof is in PROOF.md.
 
@@ -8,7 +8,7 @@ Build the hexagon mosaic of radius r: start with one hexagon of the {6,4} tiling
 
 **Claim (`NoInteriorMax r`, for every r ≥ 0).** For every boundary corner u and every interior corner v of the radius-r mosaic, some neighbour w of v (a corner joined to v by an edge) is strictly farther from u than v is.
 
-This is the hypothesis of Pastawski–Yoshida–Harlow–Preskill's Theorem 2 (arXiv:1503.06237, AdSCFT24.tex:369, "the distance functional from one point on the dual network to another does not have interior local maxima"), which App. C of that paper calls "our stand-in assumption" (:1109) and does not prove. For the hexagon state the paper's dual network is exactly this skeleton (ticket 20261126-einstein-bf4d88d6-r4, STATEMENT.md §3).
+This is the hypothesis of Pastawski–Yoshida–Harlow–Preskill's Theorem 2 (arXiv:1503.06237, AdSCFT24.tex:369, "the distance functional from one point on the dual network to another does not have interior local maxima"), which App. C of that paper calls "our stand-in assumption" (:1109) and does not prove. For the hexagon state the paper's dual network is exactly this skeleton (work item Obf4d88d6_r4, STATEMENT.md §3).
 
 ## Precise definitions
 

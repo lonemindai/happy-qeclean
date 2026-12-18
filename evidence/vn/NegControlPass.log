@@ -1,7 +1,7 @@
 2026-11-26T09:51:59-06:00
 LEAN_PATH=$(lake env printenv LEAN_PATH) /usr/bin/time -v $(lake env which lean) NegControlPass.lean
 'wrong_entropy_region0_false' depends on axioms: [propext, Classical.choice, Quot.sound]
-	Command being timed: "/home/openclaw/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean NegControlPass.lean"
+	Command being timed: "~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean NegControlPass.lean"
 	User time (seconds): 3.88
 	System time (seconds): 3.45
 	Percent of CPU this job got: 86%

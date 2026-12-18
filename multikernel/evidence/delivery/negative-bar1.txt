@@ -3,5 +3,5 @@ $ count_bars.py 1  -> exit 0
 cited 148; inventoried 143; excluded 7; missing 0
 == broken copy: first inventory row removed
 $ count_bars.py 1  -> exit 1
-20261125-einstein-25508675 line 50 Happy.Perfect.perfectB_iff: MISSING
+work item O25508675 line 50 Happy.Perfect.perfectB_iff: MISSING
 cited 148; inventoried 142; excluded 7; missing 1

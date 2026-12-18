@@ -1,0 +1,46 @@
+# lake env lean AxiomsAllRadii.lean (in lean/), on the clean build above
+S4.happyRTAllRadii : HappyRTAllRadii
+patch_iso_ball : ∀ (r : ℕ),
+  (∀ (x y : ℕ × ℕ), IsLeg r x → IsLeg r y → dart (tau r) x = dart (tau r) y → x = y) ∧
+    {g | ∃ x, IsLeg r x ∧ g = dart (tau r) x} = Ball64 r ∧
+      (∀ (x : ℕ × ℕ), IsLeg r x → dart (tau r) (rot x) = dart (tau r) x * ga ∧ IsLeg r (rot x)) ∧
+        (∀ (x y : ℕ × ℕ), IsLeg r x → IsLeg r y → (Glued (patch r) x y ↔ dart (tau r) y = dart (tau r) x * gs)) ∧
+          (∀ b ∈ (patch r).bnd, IsLeg r (leg b) ∧ dart (tau r) (leg b) * gs ∉ Ball64 r) ∧
+            ∀ (x : ℕ × ℕ), IsLeg r x → (∃ b ∈ (patch r).bnd, leg b = x) ∨ ∃ y, IsLeg r y ∧ Glued (patch r) x y
+'HappyQEC.Tiling.S4.happyRTAllRadii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.T1.patch_iso_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.S4.peelSplit_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.S4.table' does not depend on any axioms
+'HappyQEC.Tiling.CutBound.stabEntropyP_le_cutValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.CutBound.cut_le_stabEntropyP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.CutBound.happyRTAllRadii_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.T1.patch_covers_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.T1.nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.T1.vc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.T1.connected64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.T1.simplyConnected64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.T1.Ball64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HappyQEC.Tiling.T1.G64' depends on axioms: [propext, Classical.choice, Quot.sound]
+	Command being timed: "lake env lean AxiomsAllRadii.lean"
+	User time (seconds): 1.96
+	System time (seconds): 1.49
+	Percent of CPU this job got: 71%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.81
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3469528
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1504
+	Minor (reclaiming a frame) page faults: 120221
+	Voluntary context switches: 3224
+	Involuntary context switches: 212
+	Swaps: 0
+	File system inputs: 503184
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

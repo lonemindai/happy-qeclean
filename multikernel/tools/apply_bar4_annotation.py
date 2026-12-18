@@ -3,7 +3,7 @@
 in the report draft and proof list. Refuses if the brief carries no such annotation."""
 import pathlib, re
 K = pathlib.Path(__file__).resolve().parent.parent
-brief = pathlib.Path('/home/openclaw/.openclaw/shared/tickets/briefs/20261127-einstein-happy-multikernel.md').read_text()
+brief = pathlib.Path('/path/to/ledger/briefs/multi-kernel-check.md').read_text()
 a = brief[brief.index('\n4. `leanchecker` replays'):]
 a = a[:a.index('\n5. ')]
 assert 'reported-not-met' in a, 'no bar 4 annotation logged in the brief yet'

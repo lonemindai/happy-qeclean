@@ -1,4 +1,4 @@
 #!/bin/bash
-/home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/tools/lean_ro.sh /home/openclaw/.openclaw/workspace-einstein/happy-greedy /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/draft/Deps_greedy.lean /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/draft/Deps_greedy.log
-/home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/tools/lean_ro.sh /home/openclaw/.openclaw/workspace-einstein/happy-push /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/draft/Deps_push.lean /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/draft/Deps_push.log
-date -Is > /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/draft/PROBE_DONE
+/path/to/orders/multi-kernel-check/tools/lean_ro.sh /path/to/work/happy-greedy /path/to/orders/multi-kernel-check/work/draft/Deps_greedy.lean /path/to/orders/multi-kernel-check/work/draft/Deps_greedy.log
+/path/to/orders/multi-kernel-check/tools/lean_ro.sh /path/to/work/happy-push /path/to/orders/multi-kernel-check/work/draft/Deps_push.lean /path/to/orders/multi-kernel-check/work/draft/Deps_push.log
+date -Is > /path/to/orders/multi-kernel-check/work/draft/PROBE_DONE

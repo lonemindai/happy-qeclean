@@ -2,13 +2,13 @@
 """gen_inventory.py : build INVENTORY.md from work/inventory.tsv + work/excluded.tsv + comparator verdicts.
 
 Commit column: the delivered ticket folders are not tracked in git (git ls-files shows none), so the
-pin is the content fingerprint recorded by shared/bin/deliver (sha256 prefix, deliver record name), and
+pin is the content fingerprint recorded by the delivery tool (sha256 prefix, deliver record name), and
 this script re-hashes the copy that the comparator actually built (work/happy-core or work/happy-mk) and
 the delivered file, and requires all three to agree. Any disagreement is printed as DRIFT, not hidden.
 """
 import os, re, hashlib, glob, sys
 K = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-T = os.path.dirname(K)  # tickets/
+T = os.path.dirname(K)  # orders/
 E = K + "/evidence"
 
 def sha(p):
@@ -89,36 +89,36 @@ for l in open(K + "/work/excluded.tsv"):
     f = (l.rstrip("\n").split("\t") + [""] * 5)[:5]
     exc.append("| " + " | ".join(f) + " |")
 
-# ledger sweep (shared/cadre-ops/open-orders.json, einstein orders whose record mentions HaPPY)
+# ledger sweep (ledger/open-orders.json, einstein orders whose record mentions HaPPY)
 import json, collections
-L = json.load(open("/home/openclaw/.openclaw/shared/cadre-ops/open-orders.json"))["orders"]
-w3 = T + "/20261127-einstein-wall3-nomax/evidence/multikernel/"
+L = json.load(open("/path/to/ledger/open-orders.json"))["orders"]
+w3 = T + "/curvature-lemma-round/evidence/multikernel/"
 w3v = collections.Counter(r.split("\t")[-1] for r in open(w3 + "main/verdict.tsv").read().splitlines()[1:])
 w3l = [r for r in open(w3 + "leanchecker/SUMMARY").read().splitlines() if r.strip()]
 w3ok = sum(" rc=0 " in r + " " for r in w3l)
-inscope = {"20261125-einstein-25508675", "20261125-einstein-288f7234", "20261125-einstein-5b4fd229",
-           "20261126-einstein-aa67a1c7-r2", "20261126-einstein-bf4d88d6-r4", "20261126-einstein-40aeb8dc-a",
-           "20261126-einstein-40aeb8dc-b"}
+inscope = {"25508675", "288f7234", "5b4fd229",
+           "aa67a1c7-r2", "bf4d88d6-r4", "40aeb8dc-a",
+           "40aeb8dc-b"}
 sweep = ["", "## Ledger sweep (bar 1: any other delivered HaPPY order)", "",
-         "Source: shared/cadre-ops/open-orders.json, einstein orders whose record mentions HaPPY, read when this file was generated.", "",
+         "Source: ledger/open-orders.json, einstein orders whose record mentions HaPPY, read when this file was generated.", "",
          "| order | ledger status | handling |", "|---|---|---|"]
 for k, o in sorted(L.items()):
     s = json.dumps(o).lower()
-    if "einstein" not in k or "happy" not in s or k == "20261127-einstein-happy-multikernel":
+    if "einstein" not in k or "happy" not in s or k == "multi-kernel-check":
         continue
     st = o.get("status")
     if k in inscope:
         h = "in scope; inventoried above"
     elif st == "superseded":
         h = "superseded; its delivered successor is in scope"
-    elif k == "20261125-einstein-happy-paper":
+    elif k == "happy-paper":
         nl = len(glob.glob(T + "/" + k + "/**/*.lean", recursive=True))
         h = f"paper draft; {nl} Lean files in its folder; no theorem to inventory"
-    elif k == "20261127-einstein-wall3-nomax":
+    elif k == "curvature-lemma-round":
         h = (f"LEFT OUT of this re-run: it was delivered 13:39 on 2026-11-27, after this ticket's run set was frozen, and its own bar 8 "
              f"already ran this ticket's instrument (same six kernels, `--paranoid --inadvisably-no-sandbox`): verdicts "
              + ", ".join(f"{v} {c}" for c, v in w3v.items())
-             + f" (tickets/{k}/evidence/multikernel/main/verdict.tsv); leanchecker {w3ok}/{len(w3l)} of its new modules rc=0 "
+             + f" (orders/{k}/evidence/multikernel/main/verdict.tsv); leanchecker {w3ok}/{len(w3l)} of its new modules rc=0 "
              f"(…/multikernel/leanchecker/SUMMARY). Its inherited modules come from bf4d88d6-r4, replayed here.")
     elif st in ("done", "delivered"):
         h = "DELIVERED BUT NOT HANDLED — check"
@@ -134,12 +134,12 @@ hdr = [
     f"Fingerprint drift between the built copy, the delivered file and the deliver record: **{drift}**.",
     "",
     "Commit column: the delivered ticket folders are not tracked in git (`git ls-files` lists none of them),",
-    "so each file is pinned by the content fingerprint shared/bin/deliver recorded at delivery (sha256, first",
+    "so each file is pinned by the content fingerprint the delivery tool recorded at delivery (sha256, first",
     "16 hex) and the deliver record name. tools/gen_inventory.py re-hashes the copy the comparator built and",
     "the delivered file and requires both to equal the recorded fingerprint. Exception: the rows marked "not in deliver record (generated file)" (three patch_N_eq_instrument theorems) have no recorded fingerprint; they are pinned only by the built copy and the delivered-folder copy hashing equal.",
-    "Orders in scope: 20261125-einstein-25508675, 20261125-einstein-288f7234, 20261125-einstein-5b4fd229,",
-    "20261126-einstein-aa67a1c7-r2, 20261126-einstein-bf4d88d6-r4, 20261126-einstein-40aeb8dc-a,",
-    "20261126-einstein-40aeb8dc-b (the ledger's delivered HaPPY orders; the ledger sweep is in REPORT.md bar 1).",
+    "Orders in scope: work item O25508675, work item O288f7234, work item O5b4fd229,",
+    "aa67a1c7-r2, work item Obf4d88d6_r4, work item O40aeb8dc_a,",
+    "40aeb8dc-b (the ledger's delivered HaPPY orders; the ledger sweep is in REPORT.md bar 1).",
     "",
 ]
 open(K + "/INVENTORY.md", "w").write("\n".join(hdr + out + exc + sweep) + "\n")

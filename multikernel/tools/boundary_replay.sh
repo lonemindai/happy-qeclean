@@ -7,10 +7,10 @@
 #   - all 11 (including the parent, which leanchecker cannot select alone): tools/replay-one.lean, a verbatim
 #     copy of leanchecker's replayFromImports restricted to exactly one module.
 # Waits for mk-after (comparators, up to 12G) to finish first, so the two never compete for memory.
-K=/home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel
+K=/path/to/orders/multi-kernel-check
 P=$K/work/happy-mk; D=$K/evidence/leanchecker-boundary; mkdir -p $D
 log(){ echo "$(date -Is) $*" >> $K/evidence/PIPELINE.log; }
-wake(){ /home/openclaw/.openclaw/workspace-toolsmith/bin/wake-enqueue agent:einstein:ticket-happy-multikernel "[happy-multikernel pipeline] $*" 5 happy-multikernel >> $K/evidence/PIPELINE.log 2>&1; log "wake rc=$? : $*"; }
+wake(){ /path/to/host-tools/bin/wake-enqueue session:multi-kernel-check "[multi-kernel-check pipeline] $*" 5 multi-kernel-check >> $K/evidence/PIPELINE.log 2>&1; log "wake rc=$? : $*"; }
 trap 'rc=$?; [ -f $D/DONE ] || wake "boundary_replay.sh EXITED rc=$rc before finishing"' EXIT
 while systemctl --user is-active -q mk-after; do sleep 60; done
 log "boundary_replay start"

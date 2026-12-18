@@ -3,25 +3,25 @@
 headline/statement/result sections, resolved against the declarations of that order's delivered Lean files.
 Output TSV: order  report_line  lean_fullname  file:line  kind  marker(HEADLINE if the cited row is labelled headline/bold)."""
 import re,json,glob,os,collections
-T="/home/openclaw/.openclaw/workspace-einstein/tickets/"; K=T+"20261127-einstein-happy-multikernel/"
+T="/path/to/orders/"; K=T+"multi-kernel-check/"
 SECT={ # order: (report, [(first,last) line ranges of headline/statement/result sections], decl file, path prefix in decls)
- "20261125-einstein-25508675":("20261125-einstein-25508675",[(5,17),(39,81)],"decls-core.txt"),
- "20261125-einstein-288f7234":("20261125-einstein-288f7234",[(8,55),(175,205)],"decls-mk.txt"),
- "20261125-einstein-5b4fd229":("20261125-einstein-5b4fd229",[(14,30),(75,92)],"decls-mk.txt"),
- "20261126-einstein-aa67a1c7-r2":("20261126-einstein-aa67a1c7",[(1,69)],"decls-mk.txt"),
- "20261126-einstein-bf4d88d6-r4":("20261126-einstein-bf4d88d6-r4",[(3,44),(78,92),(159,180)],"decls-mk.txt"),
- "20261126-einstein-40aeb8dc-a":("20261126-einstein-40aeb8dc-a",[(3,16),(77,144)],"decls-mk.txt"),
- "20261126-einstein-40aeb8dc-b":("20261126-einstein-40aeb8dc-b",[(3,22),(34,104)],"decls-mk.txt"),
+ "25508675":("25508675",[(5,17),(39,81)],"decls-core.txt"),
+ "288f7234":("288f7234",[(8,55),(175,205)],"decls-mk.txt"),
+ "5b4fd229":("5b4fd229",[(14,30),(75,92)],"decls-mk.txt"),
+ "aa67a1c7-r2":("aa67a1c7",[(1,69)],"decls-mk.txt"),
+ "bf4d88d6-r4":("bf4d88d6-r4",[(3,44),(78,92),(159,180)],"decls-mk.txt"),
+ "40aeb8dc-a":("40aeb8dc-a",[(3,16),(77,144)],"decls-mk.txt"),
+ "40aeb8dc-b":("40aeb8dc-b",[(3,22),(34,104)],"decls-mk.txt"),
 }
 # delivered files per order
 deliv=collections.defaultdict(set); cur=None
 for l in open(K+"evidence/delivered-lean-artifacts.txt"):
     if l.startswith("## "): cur=l.split()[1]
     elif l.startswith("OK"):
-        p=l.split()[3]; m=re.match(r"tickets/[^/]+/lean/(.*\.lean)$",p)
+        p=l.split()[3]; m=re.match(r"orders/[^/]+/lean/(.*\.lean)$",p)
         if m: deliv[cur].add(m.group(1))
-deliv["20261126-einstein-bf4d88d6-r4"].add("HappyQEC/Tiling/InstrumentMatch.lean")  # cited, mtime predates delivery; not in record
-deliv["20261125-einstein-25508675"]={"LeanLab/Happy/"+x for x in ("Perfect.lean","RT.lean","Data.lean")}
+deliv["bf4d88d6-r4"].add("HappyQEC/Tiling/InstrumentMatch.lean")  # cited, mtime predates delivery; not in record
+deliv["25508675"]={"LeanLab/Happy/"+x for x in ("Perfect.lean","RT.lean","Data.lean")}
 for o,(tk,ranges,df) in SECT.items():
     decls=collections.defaultdict(list)
     for l in open(K+"work/"+df):

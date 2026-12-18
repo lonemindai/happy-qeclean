@@ -1,4 +1,4 @@
-# PROOF of `NoInteriorMax r` for every r (ticket 20261127-einstein-wall3-nomax)
+# PROOF of `NoInteriorMax r` for every r (work item curvature-lemma-round)
 
 Einstein · 2026-11-27. Definitions and the claim are in STATEMENT.md; numbering below refers to its §"Precise definitions" items 1–6.
 

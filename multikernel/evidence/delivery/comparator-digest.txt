@@ -2,10 +2,10 @@ Key lines of every saved comparator log (statement/axiom errors, kernel start/ve
 
 == evidence/comparator/Combined-attempt1/comparator.log
 # multikernel-check 2026-11-27T19:50:21-06:00
-# project /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk
-# config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-Combined.json sha256 cfb36502288f264c4aedd837e231b2d7f65f46e62eb828a77d8e0159dcabe20f
+# project /path/to/orders/multi-kernel-check/work/happy-mk
+# config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-Combined.json sha256 cfb36502288f264c4aedd837e231b2d7f65f46e62eb828a77d8e0159dcabe20f
 # toolchain leanprover--lean4---v4.36.0-rc2 (Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release))
-# cmd lake comparator --config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-Combined.json --paranoid --inadvisably-no-sandbox
+# cmd lake comparator --config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-Combined.json --paranoid --inadvisably-no-sandbox
 # memmax 12G timeout 43200s
 19:50:21 WARNING: Sandbox disabled, this run is not trustworthy.
 19:58:56 error: Child exited with 1
@@ -13,10 +13,10 @@ Key lines of every saved comparator log (statement/axiom errors, kernel start/ve
 
 == evidence/comparator/Combined-attempt2/comparator.log
 # multikernel-check 2026-11-27T22:24:02-06:00
-# project /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk
-# config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-Combined.json sha256 cfb36502288f264c4aedd837e231b2d7f65f46e62eb828a77d8e0159dcabe20f
+# project /path/to/orders/multi-kernel-check/work/happy-mk
+# config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-Combined.json sha256 cfb36502288f264c4aedd837e231b2d7f65f46e62eb828a77d8e0159dcabe20f
 # toolchain leanprover--lean4---v4.36.0-rc2 (Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release))
-# cmd lake comparator --config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-Combined.json --paranoid --inadvisably-no-sandbox
+# cmd lake comparator --config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-Combined.json --paranoid --inadvisably-no-sandbox
 # memmax 12G timeout 43200s
 22:24:03 WARNING: Sandbox disabled, this run is not trustworthy.
 22:31:09 Running Lean paranoid kernel on solution
@@ -33,10 +33,10 @@ Key lines of every saved comparator log (statement/axiom errors, kernel start/ve
 
 == evidence/comparator/Combined-default-only/comparator.log
 # multikernel-check 2026-11-28T13:20:26-06:00
-# project /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk
-# config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-Combined.json sha256 cfb36502288f264c4aedd837e231b2d7f65f46e62eb828a77d8e0159dcabe20f
+# project /path/to/orders/multi-kernel-check/work/happy-mk
+# config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-Combined.json sha256 cfb36502288f264c4aedd837e231b2d7f65f46e62eb828a77d8e0159dcabe20f
 # toolchain leanprover--lean4---v4.36.0-rc2 (Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release))
-# cmd lake comparator --config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-Combined.json --inadvisably-no-sandbox
+# cmd lake comparator --config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-Combined.json --inadvisably-no-sandbox
 # memmax 12G timeout 11374s
 13:20:27 WARNING: Sandbox disabled, this run is not trustworthy.
 13:38:06 Running Lean default kernel on solution
@@ -46,10 +46,10 @@ Key lines of every saved comparator log (statement/axiom errors, kernel start/ve
 
 == evidence/comparator/Combined/comparator.log
 # multikernel-check 2026-11-28T04:43:20-06:00
-# project /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk
-# config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-Combined.json sha256 cfb36502288f264c4aedd837e231b2d7f65f46e62eb828a77d8e0159dcabe20f
+# project /path/to/orders/multi-kernel-check/work/happy-mk
+# config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-Combined.json sha256 cfb36502288f264c4aedd837e231b2d7f65f46e62eb828a77d8e0159dcabe20f
 # toolchain leanprover--lean4---v4.36.0-rc2 (Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release))
-# cmd lake comparator --config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-Combined.json --paranoid --inadvisably-no-sandbox
+# cmd lake comparator --config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-Combined.json --paranoid --inadvisably-no-sandbox
 # memmax 12G timeout 38800s
 04:43:21 WARNING: Sandbox disabled, this run is not trustworthy.
 04:49:10 Running Lean paranoid kernel on solution
@@ -65,10 +65,10 @@ Key lines of every saved comparator log (statement/axiom errors, kernel start/ve
 
 == evidence/comparator/O25508675.attempt1-solution-build-fail/comparator.log
 # multikernel-check 2026-11-27T12:05:26-06:00
-# project /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-core
-# config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-core/comparator-O25508675.json sha256 83a71e00d575d24332aff905ea553b7a048c744eede57f2961ee29ba8af8a985
+# project /path/to/orders/multi-kernel-check/work/happy-core
+# config /path/to/orders/multi-kernel-check/work/happy-core/comparator-O25508675.json sha256 83a71e00d575d24332aff905ea553b7a048c744eede57f2961ee29ba8af8a985
 # toolchain leanprover--lean4---v4.35.0 (Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release))
-# cmd lake comparator --config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-core/comparator-O25508675.json --paranoid --inadvisably-no-sandbox
+# cmd lake comparator --config /path/to/orders/multi-kernel-check/work/happy-core/comparator-O25508675.json --paranoid --inadvisably-no-sandbox
 # memmax 9500M timeout 21600s
 12:05:27 WARNING: Sandbox disabled, this run is not trustworthy.
 12:05:32 error: Child exited with 1
@@ -76,10 +76,10 @@ Key lines of every saved comparator log (statement/axiom errors, kernel start/ve
 
 == evidence/comparator/O25508675.attempt2-memguard-kill/comparator.log
 # multikernel-check 2026-11-27T12:18:46-06:00
-# project /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-core
-# config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-core/comparator-O25508675.json sha256 83a71e00d575d24332aff905ea553b7a048c744eede57f2961ee29ba8af8a985
+# project /path/to/orders/multi-kernel-check/work/happy-core
+# config /path/to/orders/multi-kernel-check/work/happy-core/comparator-O25508675.json sha256 83a71e00d575d24332aff905ea553b7a048c744eede57f2961ee29ba8af8a985
 # toolchain leanprover--lean4---v4.35.0 (Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release))
-# cmd lake comparator --config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-core/comparator-O25508675.json --paranoid --inadvisably-no-sandbox
+# cmd lake comparator --config /path/to/orders/multi-kernel-check/work/happy-core/comparator-O25508675.json --paranoid --inadvisably-no-sandbox
 # memmax 9500M timeout 21600s
 12:18:47 WARNING: Sandbox disabled, this run is not trustworthy.
 12:18:53 Running Lean paranoid kernel on solution
@@ -95,10 +95,10 @@ Key lines of every saved comparator log (statement/axiom errors, kernel start/ve
 
 == evidence/comparator/O25508675/comparator.log
 # multikernel-check 2026-11-27T15:32:08-06:00
-# project /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-core
-# config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-core/comparator-O25508675.json sha256 83a71e00d575d24332aff905ea553b7a048c744eede57f2961ee29ba8af8a985
+# project /path/to/orders/multi-kernel-check/work/happy-core
+# config /path/to/orders/multi-kernel-check/work/happy-core/comparator-O25508675.json sha256 83a71e00d575d24332aff905ea553b7a048c744eede57f2961ee29ba8af8a985
 # toolchain leanprover--lean4---v4.35.0 (Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release))
-# cmd lake comparator --config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-core/comparator-O25508675.json --paranoid --inadvisably-no-sandbox
+# cmd lake comparator --config /path/to/orders/multi-kernel-check/work/happy-core/comparator-O25508675.json --paranoid --inadvisably-no-sandbox
 # memmax 12G timeout 21600s
 15:32:09 WARNING: Sandbox disabled, this run is not trustworthy.
 15:32:14 Running Lean paranoid kernel on solution
@@ -118,10 +118,10 @@ Key lines of every saved comparator log (statement/axiom errors, kernel start/ve
 
 == evidence/comparator/O288f7234/comparator.log
 # multikernel-check 2026-11-27T18:11:56-06:00
-# project /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk
-# config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-O288f7234.json sha256 16f9dba4830290f055fc39856fde5c67e12fdb59e3ebecc7c938daa3d698e106
+# project /path/to/orders/multi-kernel-check/work/happy-mk
+# config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-O288f7234.json sha256 16f9dba4830290f055fc39856fde5c67e12fdb59e3ebecc7c938daa3d698e106
 # toolchain leanprover--lean4---v4.36.0-rc2 (Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release))
-# cmd lake comparator --config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-O288f7234.json --paranoid --inadvisably-no-sandbox
+# cmd lake comparator --config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-O288f7234.json --paranoid --inadvisably-no-sandbox
 # memmax 12G timeout 43200s
 18:11:57 WARNING: Sandbox disabled, this run is not trustworthy.
 18:12:35 Running Lean paranoid kernel on solution
@@ -141,10 +141,10 @@ Key lines of every saved comparator log (statement/axiom errors, kernel start/ve
 
 == evidence/comparator/Obf4d88d6_r4/comparator.log
 # multikernel-check 2026-11-27T16:02:45-06:00
-# project /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk
-# config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-Obf4d88d6_r4.json sha256 1d23f1843893e02a9912395279a6d8191d2d5637b0ae92f0f4668ff645cf54a6
+# project /path/to/orders/multi-kernel-check/work/happy-mk
+# config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-Obf4d88d6_r4.json sha256 1d23f1843893e02a9912395279a6d8191d2d5637b0ae92f0f4668ff645cf54a6
 # toolchain leanprover--lean4---v4.36.0-rc2 (Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release))
-# cmd lake comparator --config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-Obf4d88d6_r4.json --paranoid --inadvisably-no-sandbox
+# cmd lake comparator --config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-Obf4d88d6_r4.json --paranoid --inadvisably-no-sandbox
 # memmax 12G timeout 28800s
 16:02:48 WARNING: Sandbox disabled, this run is not trustworthy.
 16:07:32 Running Lean paranoid kernel on solution
@@ -164,10 +164,10 @@ Key lines of every saved comparator log (statement/axiom errors, kernel start/ve
 
 == evidence/negative/neg-axiom/comparator.log
 # multikernel-check 2026-11-27T15:31:43-06:00
-# project /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk
-# config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-neg-axiom.json sha256 67140a28935a85c557fd841331dc15944997e180a1cfbac52dbaa0cb3240d6c3
+# project /path/to/orders/multi-kernel-check/work/happy-mk
+# config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-neg-axiom.json sha256 67140a28935a85c557fd841331dc15944997e180a1cfbac52dbaa0cb3240d6c3
 # toolchain leanprover--lean4---v4.36.0-rc2 (Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release))
-# cmd lake comparator --config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-neg-axiom.json --paranoid --inadvisably-no-sandbox
+# cmd lake comparator --config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-neg-axiom.json --paranoid --inadvisably-no-sandbox
 # memmax 12G timeout 7200s
 15:31:44 WARNING: Sandbox disabled, this run is not trustworthy.
 15:32:08 error: Illegal axiom detected: 'happy_multikernel_bogus'
@@ -175,10 +175,10 @@ Key lines of every saved comparator log (statement/axiom errors, kernel start/ve
 
 == evidence/negative/neg-const/comparator.log
 # multikernel-check 2026-11-27T15:30:07-06:00
-# project /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk
-# config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-neg-const.json sha256 9d4c1e0b2b25c6ed36e6797e848c835627e75fa190ed22f3fceedced00f32b54
+# project /path/to/orders/multi-kernel-check/work/happy-mk
+# config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-neg-const.json sha256 9d4c1e0b2b25c6ed36e6797e848c835627e75fa190ed22f3fceedced00f32b54
 # toolchain leanprover--lean4---v4.36.0-rc2 (Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release))
-# cmd lake comparator --config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-neg-const.json --paranoid --inadvisably-no-sandbox
+# cmd lake comparator --config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-neg-const.json --paranoid --inadvisably-no-sandbox
 # memmax 12G timeout 7200s
 15:30:07 WARNING: Sandbox disabled, this run is not trustworthy.
 15:31:25 error: Challenge and solution theorem statement do not match: 'HappyChallenge.O288f7234.HappyQEC.Tile.T513_perfect'
@@ -186,10 +186,10 @@ Key lines of every saved comparator log (statement/axiom errors, kernel start/ve
 
 == evidence/negative/neg-ineq/comparator.log
 # multikernel-check 2026-11-27T15:31:25-06:00
-# project /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk
-# config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-neg-ineq.json sha256 b0e6b71ea7d2e38ce75d60700d85125f98fdcf73d038ab0217b83a034bb73df3
+# project /path/to/orders/multi-kernel-check/work/happy-mk
+# config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-neg-ineq.json sha256 b0e6b71ea7d2e38ce75d60700d85125f98fdcf73d038ab0217b83a034bb73df3
 # toolchain leanprover--lean4---v4.36.0-rc2 (Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release))
-# cmd lake comparator --config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/happy-mk/comparator-neg-ineq.json --paranoid --inadvisably-no-sandbox
+# cmd lake comparator --config /path/to/orders/multi-kernel-check/work/happy-mk/comparator-neg-ineq.json --paranoid --inadvisably-no-sandbox
 # memmax 12G timeout 7200s
 15:31:25 WARNING: Sandbox disabled, this run is not trustworthy.
 15:31:43 error: Challenge and solution theorem statement do not match: 'HappyChallenge.O288f7234.HappyQEC.MinCut.paths_le_cut'
@@ -197,10 +197,10 @@ Key lines of every saved comparator log (statement/axiom errors, kernel start/ve
 
 == evidence/negative/partial-kill-toy/comparator.log
 # multikernel-check 2026-11-27T12:01:46-06:00
-# project /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/toy
-# config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/toy/comparator.json sha256 5c860ec878b9eb105ceae981f716e0ac20789ad78831929b4169b5967f1bcaa3
+# project /path/to/orders/multi-kernel-check/work/toy
+# config /path/to/orders/multi-kernel-check/work/toy/comparator.json sha256 5c860ec878b9eb105ceae981f716e0ac20789ad78831929b4169b5967f1bcaa3
 # toolchain leanprover--lean4---v4.36.0-rc2 (Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release))
-# cmd lake comparator --config /home/openclaw/.openclaw/workspace-einstein/tickets/20261127-einstein-happy-multikernel/work/toy/comparator.json --paranoid --inadvisably-no-sandbox
+# cmd lake comparator --config /path/to/orders/multi-kernel-check/work/toy/comparator.json --paranoid --inadvisably-no-sandbox
 # memmax 2000M timeout 12s
 12:01:46 WARNING: Sandbox disabled, this run is not trustworthy.
 12:01:50 Running Lean paranoid kernel on solution

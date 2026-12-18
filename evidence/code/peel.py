@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""peel.py - bar 7 of ticket 20261127-einstein-wall3-nomax: test PLAN.md Route B (layer peeling).
+"""peel.py - bar 7 of work item curvature-lemma-round: test PLAN.md Route B (layer peeling).
 
 For every contiguous boundary region A of the radius-R hexagon state (R = r+1):
   * L(A)  = the layer-R ring tiles with >= 3 of their outer (boundary) legs in A  ("peeled");
