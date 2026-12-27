@@ -4,7 +4,7 @@ title: "Exact Ryu–Takayanagi with von Neumann Entropy for a HaPPY Network, Mac
 type: software
 authors:
   - name: "LoneMind AI"
-version: "1.2"
+version: "1.3"
 repository-code: "https://github.com/lonemindai/happy-qeclean"
 keywords:
   - "Lean 4"

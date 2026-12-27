@@ -1,6 +1,6 @@
 # Multi-kernel check of the HaPPY Lean theorems
 
-*This report accompanies version 1.2 of the paper. The check it reports ran on 27 and 28 November 2026 and has not been re-run since. It does not cover the two theorems new in version 1.2; their checks are in the addendum at the end.*
+*This report accompanies version 1.3 of the paper. The check it reports ran on 27 and 28 November 2026 and has not been re-run since. It does not cover the two theorems new in version 1.2; their checks are in the addendum at the end.*
 
 Result of 28 November 2026. **This is a partial result.** All six kernels finished for 17 of the 143 theorems; the other 126 are partial, not passes. No kernel that finished rejected anything. Checks 2, 3 and 4 below are **not met**, and every comparator run was unsandboxed. No re-run of those checks has been done.
 
@@ -129,3 +129,9 @@ Version 1.2 adds two theorems. They were checked separately from the 143 theorem
 - **Replay (16 December 2026, in the working project, modules code-identical up to import lines):** `leanchecker` replayed the five modules, rc = 0 for each ([`evidence/allradii/leanchecker-tiling-SUMMARY.txt`](evidence/allradii/leanchecker-tiling-SUMMARY.txt)).
 
 **This repository.** The sixteen new modules are ported with no change outside comments except four import lines ([`evidence/allradii/PORT-CHECK.txt`](evidence/allradii/PORT-CHECK.txt)). The whole project was built from an empty build directory with Lake, exit code 0 ([`evidence/allradii/lake-build.log`](evidence/allradii/lake-build.log)), and [`lean/AxiomsAllRadii.lean`](lean/AxiomsAllRadii.lean) prints `propext`, `Classical.choice` and `Quot.sound` for both theorems ([`evidence/allradii/print-axioms-allradii.log`](evidence/allradii/print-axioms-allradii.log)). No `sorry`, `admit`, `native_decide` or `axiom` declaration occurs in the Lean sources ([`evidence/allradii/escape-grep.txt`](evidence/allradii/escape-grep.txt)).
+
+---
+
+## Addendum for version 1.3
+
+Version 1.3 (27 December 2026) changes the presentation of the paper only; no theorem, proposition or definition statement was reworded. No file under `lean/` differs from version 1.2, so no check was re-run for it. The report above and the addendum for version 1.2 stand as written.
